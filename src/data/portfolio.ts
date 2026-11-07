@@ -199,6 +199,11 @@ export const domainesCouleurs: Record<Domaine, string> = {
 
 /*  Projets  */
 
+/*
+   Les fiches restent volontairement sommaires : elles disent *quoi*,
+   jamais *comment* (pas d'architecture, de règles métier, de protocoles
+   ni de chiffres internes), pour ne pas exposer les projets à la copie.
+*/
 export const projets: Projet[] = ([
   {
     id: "agrivision",
@@ -232,88 +237,30 @@ export const projets: Projet[] = ([
       "SQLite",
     ],
     description: {
-      fr: "Plateforme de biosécurité agricole pour Madagascar : une application web de détection précoce et de suivi des maladies des cultures. Les techniciens diagnostiquent une plante à partir d'une photo grâce à un modèle d'IA, les foyers sont cartographiés en temps réel et les décideurs pilotent alertes, protocoles de traitement et impact économique depuis un tableau de bord unique.",
-      en: "An agricultural biosecurity platform for Madagascar: a web application for early detection and monitoring of crop diseases. Technicians diagnose a plant from a photo with an AI model, outbreaks are mapped in real time, and decision-makers manage alerts, treatment protocols and economic impact from a single dashboard.",
+      fr: "Plateforme de biosécurité agricole pour Madagascar : détection précoce et suivi des maladies des cultures, du terrain jusqu'à l'aide à la décision.",
+      en: "An agricultural biosecurity platform for Madagascar: early detection and monitoring of crop diseases, from the field to decision support.",
     },
     probleme: {
-      fr: "Le réseau agricole malgache — coopératives, techniciens de terrain, agronomes et décideurs du ministère — a besoin de trois choses que l'on trouve rarement ensemble : le diagnostic par IA sur le terrain, la cartographie des risques et l'aide à la décision.",
-      en: "Madagascar's agricultural network — cooperatives, field technicians, agronomists and ministry decision-makers — needs three things rarely found together: AI diagnosis in the field, risk mapping and decision support.",
+      fr: "Le réseau agricole malgache manque d'un outil unique pour repérer, suivre et traiter les maladies des cultures.",
+      en: "Madagascar's agricultural network lacks a single tool to spot, track and treat crop diseases.",
     },
     gesteTechnique: {
-      fr: "Un frontend Next.js 16 / React 19 en TypeScript, une API REST Express 5 organisée en modules selon une architecture en couches (domaine, application, infrastructure, présentation), PostgreSQL et PostGIS via Prisma pour les requêtes spatiales, et un service d'inférence IA séparé, appelé par l'API.",
-      en: "A Next.js 16 / React 19 front end in TypeScript, an Express 5 REST API organised in modules following a layered architecture (domain, application, infrastructure, presentation), PostgreSQL and PostGIS through Prisma for spatial queries, and a separate AI inference service called by the API.",
+      fr: "Une plateforme web et mobile qui associe intelligence artificielle et cartographie.",
+      en: "A web and mobile platform combining artificial intelligence and mapping.",
     },
     resultat: {
-      fr: "Une plateforme de surveillance épidémiologique des cultures qui relie le diagnostic photo par IA, la carte des foyers en temps réel et le pilotage des alertes, des protocoles de traitement et de l'impact économique.",
-      en: "A crop epidemiological surveillance platform that ties together AI photo diagnosis, a real-time outbreak map, and the management of alerts, treatment protocols and economic impact.",
+      fr: "Un outil de surveillance des cultures pensé aussi bien pour les techniciens de terrain que pour les décideurs.",
+      en: "A crop surveillance tool designed for field technicians and decision-makers alike.",
     },
     role: {
-      fr: "Développement full-stack : intégration frontend–backend, modules API, design system, RBAC et traçabilité ; développement de l'application mobile et entraînement des modèles d'IA.",
-      en: "Full-stack development: frontend–backend integration, API modules, design system, RBAC and audit trail; mobile app development and AI model training.",
+      fr: "Développement full-stack, application mobile et modèles d'IA.",
+      en: "Full-stack development, mobile app and AI models.",
     },
-    fonctionnalites: [
-      {
-        fr: "Diagnostic photo par IA : une photo de feuille suffit. Un modèle de vision identifie la pathologie et donne un indice de confiance. En dessous d'un seuil de fiabilité, une vérification par un technicien est demandée. Les analyses sont historisées et alimentent un jeu de données d'entraînement.",
-        en: "AI photo diagnosis: a single leaf photo is enough. A vision model identifies the disease and gives a confidence score. Below a reliability threshold, a technician is asked to verify. Analyses are logged and feed a training dataset.",
-      },
-      {
-        fr: "Carte épidémiologique : les zones agricoles sont représentées par leurs vraies géométries (PostGIS) et colorées selon le niveau de risque. Une frise temporelle montre l'évolution sur plusieurs semaines.",
-        en: "Epidemiological map: farming areas are drawn with their real geometries (PostGIS) and coloured by risk level. A timeline shows how things evolve over several weeks.",
-      },
-      {
-        fr: "Alertes phytosanitaires : priorisation, prise en charge, résolution et historique complet de chaque intervention.",
-        en: "Plant-health alerts: prioritisation, assignment, resolution and a full history of every intervention.",
-      },
-      {
-        fr: "Fiches de traitement : protocoles validés par des agronomes, versionnés, avec leurs étapes de traitement.",
-        en: "Treatment sheets: protocols validated by agronomists, versioned, with their treatment steps.",
-      },
-      {
-        fr: "Analytique : impact économique estimé (pertes, surfaces et producteurs touchés) et étude territoriale (sols, biodiversité, ressources, zones voisines).",
-        en: "Analytics: estimated economic impact (losses, affected areas and producers) and territorial study (soils, biodiversity, resources, neighbouring areas).",
-      },
-      {
-        fr: "Gouvernance : contrôle d'accès par rôles (RBAC) à six niveaux, jusqu'au super administrateur ; matrice de permissions modifiable ; journal d'audit de toutes les actions (qui, quoi, quand, d'où), avec les secrets expurgés et un export CSV.",
-        en: "Governance: six-level role-based access control (RBAC), up to super administrator; an editable permission matrix; an audit log of every action (who, what, when, from where), with secrets redacted and CSV export.",
-      },
-    ],
     pointsCles: [
-      {
-        fr: "Frontend : Next.js 16, React 19, TypeScript, Tailwind CSS 4 ; TanStack Query pour le cache des données, Zustand pour l'état ; Leaflet pour la cartographie, Recharts pour les graphiques, Framer Motion pour les animations.",
-        en: "Front end: Next.js 16, React 19, TypeScript, Tailwind CSS 4; TanStack Query for data caching, Zustand for state; Leaflet for mapping, Recharts for charts, Framer Motion for animation.",
-      },
-      {
-        fr: "Design system « Aurora Glass » : verre dépoli, fond animé, thèmes clair et sombre de même qualité, respect des préférences d'accessibilité (réduction des animations).",
-        en: "“Aurora Glass” design system: frosted glass, animated background, light and dark themes of equal quality, and respect for accessibility preferences (reduced motion).",
-      },
-      {
-        fr: "Backend : API REST Express 5 en TypeScript, organisée en modules suivant une architecture en couches (domaine, application, infrastructure, présentation).",
-        en: "Back end: Express 5 REST API in TypeScript, organised in modules following a layered architecture (domain, application, infrastructure, presentation).",
-      },
-      {
-        fr: "Validation systématique des entrées avec Zod et documentation Swagger.",
-        en: "Systematic input validation with Zod and Swagger documentation.",
-      },
-      {
-        fr: "Données : PostgreSQL et PostGIS via Prisma, avec des requêtes spatiales (centroïdes, surfaces, voisinages).",
-        en: "Data: PostgreSQL and PostGIS through Prisma, with spatial queries (centroids, areas, neighbourhoods).",
-      },
-      {
-        fr: "Règles métier garanties côté serveur, par exemple une seule fiche validée par pathologie et un seul modèle déployé par cible.",
-        en: "Business rules enforced on the server, for example a single validated sheet per disease and a single deployed model per target.",
-      },
-      {
-        fr: "Sécurité : jetons JWT de courte durée avec rotation du jeton de rafraîchissement, mots de passe hachés avec scrypt et limitation du nombre de tentatives de connexion.",
-        en: "Security: short-lived JWTs with refresh-token rotation, passwords hashed with scrypt, and login rate limiting.",
-      },
-      {
-        fr: "Permissions relues en base à chaque requête, pour qu'une révocation prenne effet immédiatement.",
-        en: "Permissions re-read from the database on every request, so that a revocation takes effect immediately.",
-      },
-      {
-        fr: "IA : service d'inférence séparé, appelé par l'API.",
-        en: "AI: a separate inference service, called by the API.",
-      },
+      { fr: "Diagnostic des cultures assisté par IA", en: "AI-assisted crop diagnosis" },
+      { fr: "Cartographie des risques", en: "Risk mapping" },
+      { fr: "Tableau de bord d'aide à la décision", en: "Decision-support dashboard" },
+      { fr: "Accès sécurisé par rôles", en: "Secure role-based access" },
     ],
     visuels: [
       {
@@ -345,37 +292,10 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      {
-        titre: { fr: "Observer", en: "Observe" },
-        elements: [
-          { fr: "Photo de feuille sur le terrain", en: "Leaf photo in the field" },
-          { fr: "Techniciens · coopératives", en: "Technicians · cooperatives" },
-        ],
-      },
-      {
-        titre: { fr: "Analyser", en: "Analyse" },
-        elements: [
-          { fr: "Service d'inférence IA", en: "AI inference service" },
-          { fr: "Indice de confiance", en: "Confidence score" },
-          { fr: "Vérification sous le seuil", en: "Review below threshold" },
-        ],
-      },
-      {
-        titre: { fr: "Cartographier", en: "Map" },
-        elements: [
-          "PostgreSQL · PostGIS",
-          { fr: "Niveau de risque par zone", en: "Risk level per area" },
-          { fr: "Frise temporelle", en: "Timeline" },
-        ],
-      },
-      {
-        titre: { fr: "Agir", en: "Act" },
-        elements: [
-          { fr: "Alertes phytosanitaires", en: "Plant-health alerts" },
-          { fr: "Fiches de traitement", en: "Treatment sheets" },
-          { fr: "Impact économique", en: "Economic impact" },
-        ],
-      },
+      { titre: { fr: "Observer", en: "Observe" }, elements: [{ fr: "Terrain", en: "Field" }] },
+      { titre: { fr: "Analyser", en: "Analyse" }, elements: [{ fr: "IA", en: "AI" }] },
+      { titre: { fr: "Cartographier", en: "Map" }, elements: [{ fr: "Carte des risques", en: "Risk map" }] },
+      { titre: { fr: "Agir", en: "Act" }, elements: [{ fr: "Aide à la décision", en: "Decision support" }] },
     ],
   },
   {
@@ -394,103 +314,27 @@ export const projets: Projet[] = ([
     domaines: ["Full-Stack"],
     stack: ["Java 25", "Jakarta Servlet 6", "JAX-WS", "JAXB", "Maven", "Jetty 12 / Tomcat 10", "Tailwind CSS", "JavaScript", "Leaflet"],
     description: {
-      fr: "Plateforme de réservation de taxis-brousse à Madagascar en Java 25 / Jakarta EE, sans framework. Le web, les guichets (sockets TCP) et les partenaires (SOAP) vendent les mêmes sièges en temps réel, sans double vente, grâce à un dépôt partagé thread-safe et des verrous de sièges avec expiration.",
-      en: "A taxi-brousse booking platform for Madagascar, built in Java 25 / Jakarta EE without a framework. The web, ticket offices (TCP sockets) and partners (SOAP) sell the same seats in real time, with no double booking, thanks to a shared thread-safe repository and expiring seat locks.",
+      fr: "Plateforme de réservation de taxis-brousse à Madagascar, où plusieurs canaux de vente partagent les mêmes places en temps réel.",
+      en: "A taxi-brousse booking platform for Madagascar, where several sales channels share the same seats in real time.",
     },
     probleme: {
-      fr: "Trois canaux vendent les mêmes sièges en même temps : les voyageurs en ligne, les guichets d'agence au comptoir et les partenaires externes par service web. Il faut empêcher la double vente d'un siège.",
-      en: "Three channels sell the same seats at the same time: travellers online, agency ticket offices at the counter and external partners through a web service. A seat must never be sold twice.",
+      fr: "Plusieurs canaux vendent les mêmes places au même moment : aucune ne doit être vendue deux fois.",
+      en: "Several channels sell the same seats at the same time: none may be sold twice.",
     },
     gesteTechnique: {
-      fr: "Les trois canaux tournent dans une seule JVM — API REST en servlets Jakarta, serveur socket TCP pour les guichets, service SOAP (JAX-WS) pour les partenaires — et partagent un dépôt en mémoire thread-safe, source de vérité. Un siège suit le cycle DISPONIBLE → VERROUILLÉ → RÉSERVÉ, et seul le titulaire du verrou peut confirmer la réservation.",
-      en: "The three channels run in a single JVM — a REST API built with Jakarta servlets, a TCP socket server for ticket offices, a SOAP service (JAX-WS) for partners — and share a thread-safe in-memory repository as the source of truth. A seat follows the AVAILABLE → LOCKED → BOOKED cycle, and only the lock holder can confirm the booking.",
+      fr: "Une application Java sans framework qui synchronise ses canaux de vente en temps réel.",
+      en: "A framework-free Java application that keeps its sales channels in sync in real time.",
     },
     resultat: {
-      fr: "Une réservation faite sur le web ou par SOAP est diffusée aussitôt à tous les guichets connectés, comme si un autre guichet l'avait faite : les trois canaux vendent les mêmes sièges en temps réel, sans double vente.",
-      en: "A booking made on the web or through SOAP is instantly broadcast to every connected ticket office, as if another office had made it: the three channels sell the same seats in real time, with no double booking.",
+      fr: "Des réservations cohérentes, visibles instantanément sur tous les canaux.",
+      en: "Consistent bookings, instantly visible on every channel.",
     },
-    fonctionnalites: [
-      {
-        fr: "Recherche de trajets par ville, date et nombre de voyageurs, avec des filtres (VIP, direct, horaires, budget, compagnie), un tri et un calendrier des prix sur 7 jours.",
-        en: "Trip search by city, date and number of travellers, with filters (VIP, direct, departure times, budget, company), sorting and a 7-day price calendar.",
-      },
-      {
-        fr: "Plan des sièges en temps réel : la sélection bloque les sièges 10 minutes, avec un compte à rebours. Les sièges pris par un guichet ou un partenaire apparaissent en direct.",
-        en: "Real-time seat map: selecting seats holds them for 10 minutes, with a countdown. Seats taken by a ticket office or a partner appear live.",
-      },
-      {
-        fr: "Paiement simulé par MVola, Orange Money, Airtel Money ou carte bancaire. Le numéro doit correspondre à l'opérateur, un plafond s'applique et les cas de refus (solde insuffisant, carte refusée) sont gérés.",
-        en: "Simulated payment by MVola, Orange Money, Airtel Money or bank card. The number must match the operator, a ceiling applies, and rejections (insufficient balance, declined card) are handled.",
-      },
-      {
-        fr: "Tarification calculée par le serveur : −25 % pour les enfants, supplément pour les sièges cabine, frais carte de 2 %, codes promo avec conditions (minimum d'achat, expiration, départs de nuit).",
-        en: "Server-side pricing: −25% for children, a surcharge for cabin seats, a 2% card fee, and promo codes with conditions (minimum spend, expiry, night departures).",
-      },
-      {
-        fr: "Billet électronique avec QR code, ajout à l'agenda (.ics) et partage.",
-        en: "E-ticket with QR code, add-to-calendar (.ics) and sharing.",
-      },
-      {
-        fr: "Espace « Mes billets » : historique et annulation avec aperçu du remboursement (90 %, 50 % ou 0 % selon le délai avant le départ).",
-        en: "“My tickets” area: history and cancellation with a refund preview (90%, 50% or 0% depending on the time left before departure).",
-      },
-      {
-        fr: "Suivi GPS simulé du véhicule sur une carte (Leaflet / OpenStreetMap), avec un lien de suivi partageable.",
-        en: "Simulated GPS tracking of the vehicle on a map (Leaflet / OpenStreetMap), with a shareable tracking link.",
-      },
-      {
-        fr: "Back-office guichet : indicateurs du jour, occupation des départs, vente au comptoir, blocage de sièges et contrôle d'embarquement.",
-        en: "Ticket-office back office: daily indicators, departure occupancy, counter sales, seat holds and boarding control.",
-      },
-      {
-        fr: "Comptes utilisateurs (voyageur et agent) et avis vérifiés sur les compagnies.",
-        en: "User accounts (traveller and agent) and verified reviews of the companies.",
-      },
-    ],
     pointsCles: [
-      {
-        fr: "Concurrence : ConcurrentHashMap, sections synchronized et verrous de sièges avec expiration (DISPONIBLE → VERROUILLÉ → RÉSERVÉ) ; seul le titulaire du verrou peut confirmer.",
-        en: "Concurrency: ConcurrentHashMap, synchronized sections and expiring seat locks (AVAILABLE → LOCKED → BOOKED); only the lock holder can confirm.",
-      },
-      {
-        fr: "Sockets Java : serveur TCP multi-thread (ServerSocket, ExecutorService), un thread par guichet, diffusion des mises à jour via CopyOnWriteArrayList ; protocole texte HELLO, ETAT, VERROUILLER, CONFIRMER, LIBERER.",
-        en: "Java sockets: multi-threaded TCP server (ServerSocket, ExecutorService), one thread per ticket office, updates broadcast via CopyOnWriteArrayList; text protocol HELLO, ETAT, VERROUILLER, CONFIRMER, LIBERER.",
-      },
-      {
-        fr: "Service web SOAP (JAX-WS) avec WSDL publié et exception métier typée, qui réutilise exactement les mêmes règles que le web.",
-        en: "SOAP web service (JAX-WS) with a published WSDL and a typed business exception, reusing exactly the same rules as the web.",
-      },
-      {
-        fr: "XML / JAXB : export et import du catalogue des départs.",
-        en: "XML / JAXB: export and import of the departure catalogue.",
-      },
-      {
-        fr: "API REST JSON de plus de 30 endpoints en servlets Jakarta, avec des erreurs uniformes ({erreur, message}) et les bons codes HTTP (400, 401, 402, 403, 404, 409).",
-        en: "JSON REST API with 30+ endpoints written as Jakarta servlets, with uniform errors ({erreur, message}) and the right HTTP codes (400, 401, 402, 403, 404, 409).",
-      },
-      {
-        fr: "Sécurité : mots de passe hachés en SHA-256 avec sel aléatoire, et contrôle d'accès par rôle (voyageur / agent).",
-        en: "Security: passwords hashed with SHA-256 and a random salt, and role-based access control (traveller / agent).",
-      },
-      {
-        fr: "Règles horaires évaluées dans le fuseau Indian/Antananarivo (clôture des ventes 15 min avant le départ, annulation, embarquement), avec une horloge remplaçable pour les démonstrations.",
-        en: "Time rules evaluated in the Indian/Antananarivo time zone (sales close 15 min before departure, cancellation, boarding), with a replaceable clock for demos.",
-      },
-      {
-        fr: "Front-end : 10 pages en HTML, Tailwind CSS et JavaScript vanilla, construites à partir de maquettes Google Stitch et reliées à l'API par fetch().",
-        en: "Front end: 10 pages in HTML, Tailwind CSS and vanilla JavaScript, built from Google Stitch mock-ups and wired to the API with fetch().",
-      },
+      { fr: "Synchronisation temps réel entre canaux de vente", en: "Real-time sync across sales channels" },
+      { fr: "Réservation, paiement simulé et billet électronique", en: "Booking, simulated payment and e-ticket" },
+      { fr: "Suivi du trajet sur carte", en: "Trip tracking on a map" },
+      { fr: "Espace de gestion pour les agences", en: "Back office for agencies" },
     ],
-    metriques: [
-      { valeur: "57", label: { fr: "classes Java (≈ 3 100 lignes)", en: "Java classes (≈ 3,100 lines)" } },
-      { valeur: "≈ 5 000", label: { fr: "lignes de JavaScript", en: "lines of JavaScript" } },
-      { valeur: "10", label: { fr: "écrans", en: "screens" } },
-      { valeur: "3", label: { fr: "canaux de vente synchronisés", en: "synchronised sales channels" } },
-    ],
-    aRefaire: {
-      fr: "C'est un projet de démonstration : les données sont en mémoire, sans base de données, et le paiement est simulé, sans vraie passerelle Mobile Money. Pistes d'évolution : persistance en base (JPA / PostgreSQL), WebSocket côté navigateur (le plan des sièges se rafraîchit aujourd'hui toutes les 4 s), tests automatisés et hachage des mots de passe avec bcrypt ou Argon2.",
-      en: "This is a demonstration project: data lives in memory, with no database, and payment is simulated, with no real Mobile Money gateway. Next steps: database persistence (JPA / PostgreSQL), WebSocket in the browser (the seat map currently refreshes every 4 s), automated tests, and password hashing with bcrypt or Argon2.",
-    },
     visuels: [
       {
         src: "/projets/route-mada/route-mada0.png",
@@ -542,34 +386,9 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      {
-        titre: { fr: "Canaux de vente", en: "Sales channels" },
-        elements: [
-          { fr: "Voyageurs (navigateur)", en: "Travellers (browser)" },
-          { fr: "Guichets d'agence", en: "Ticket offices" },
-          { fr: "Partenaires externes", en: "External partners" },
-        ],
-      },
-      {
-        titre: { fr: "Points d'entrée", en: "Entry points" },
-        elements: ["API REST (Servlets)", { fr: "Socket TCP · port 5000", en: "TCP socket · port 5000" }, "SOAP (JAX-WS)"],
-      },
-      {
-        titre: { fr: "Couche service métier", en: "Business service layer" },
-        elements: [
-          { fr: "Tarification", en: "Pricing" },
-          { fr: "Règles horaires", en: "Time rules" },
-          { fr: "Contrôle d'accès par rôle", en: "Role-based access" },
-        ],
-      },
-      {
-        titre: { fr: "Dépôt partagé thread-safe", en: "Shared thread-safe repository" },
-        elements: [
-          { fr: "Trajets", en: "Trips" },
-          { fr: "Sièges & verrous", en: "Seats & locks" },
-          { fr: "Réservations", en: "Bookings" },
-        ],
-      },
+      { titre: { fr: "Canaux de vente", en: "Sales channels" }, elements: [{ fr: "Web · agences · partenaires", en: "Web · agencies · partners" }] },
+      { titre: { fr: "Plateforme Java", en: "Java platform" }, elements: [{ fr: "Synchronisation temps réel", en: "Real-time sync" }] },
+      { titre: { fr: "Voyageur", en: "Traveller" }, elements: [{ fr: "Billet électronique", en: "E-ticket" }] },
     ],
   },
   {
@@ -585,38 +404,25 @@ export const projets: Projet[] = ([
     domaines: ["GIS", "Data"],
     stack: ["Next.js", "React", "Leaflet.js", "PostGIS", "OpenStreetMap", "OpenWeatherMap", "OpenRouteService"],
     description: {
-      fr: "Carte interactive et centre météo avancé de Madagascar pour l'analyse agricole multi-filière. Visualisation interactive avec Leaflet.js, PostGIS et APIs météo.",
-      en: "Interactive map and advanced Madagascar weather center for multi-sector agricultural analysis. High-resolution visualization built with Leaflet.js, PostGIS, and weather APIs.",
+      fr: "Carte interactive et centre météo de Madagascar au service de l'analyse agricole.",
+      en: "An interactive map and weather center for Madagascar, supporting agricultural analysis.",
     },
     probleme: {
-      fr: "Les vastes données multi-filières de Bionexx devaient devenir lisibles, et les études agricoles manquaient d'un suivi météo pensé pour Madagascar.",
-      en: "Bionexx's extensive multi-sector data had to become legible, and agricultural studies lacked weather monitoring designed for Madagascar.",
+      fr: "Des données agricoles multi-filières à rendre lisibles, et un besoin de suivi météo adapté à Madagascar.",
+      en: "Multi-sector agricultural data to make legible, and a need for weather monitoring suited to Madagascar.",
     },
     gesteTechnique: {
-      fr: "Une cartographie Leaflet multi-couches sur OpenStreetMap, des requêtes spatiales PostGIS, et OpenWeatherMap et OpenRouteService réunis dans un centre météo sous Next.js.",
-      en: "Multi-layer Leaflet cartography on OpenStreetMap, PostGIS spatial queries, and OpenWeatherMap and OpenRouteService combined into a Next.js weather center.",
+      fr: "Une cartographie web multi-couches et des données météo réunies dans une même application.",
+      en: "Multi-layer web mapping and weather data brought together in a single application.",
     },
     resultat: {
-      fr: "Une carte interactive et un centre météo avancé de Madagascar au service de l'analyse agricole multi-filière.",
-      en: "An interactive map and an advanced Madagascar weather center serving multi-sector agricultural analysis.",
+      fr: "Un outil visuel d'aide à l'analyse agricole.",
+      en: "A visual tool supporting agricultural analysis.",
     },
     pointsCles: [
-      {
-        fr: "Cartographie interactive multi-couches avec Leaflet et OpenStreetMap",
-        en: "Interactive multi-layer geospatial cartography with Leaflet & OpenStreetMap",
-      },
-      {
-        fr: "Traitement des données spatiales complexes avec PostGIS",
-        en: "High-performance spatial data queries using PostGIS",
-      },
-      {
-        fr: "Centre météo avancé pour l'analyse agricole multi-filières",
-        en: "Advanced weather center for multi-crop agricultural monitoring",
-      },
-      {
-        fr: "Intégration d'APIs tierces (OpenWeatherMap & OpenRouteService)",
-        en: "Seamless integration of external APIs (OpenWeatherMap & OpenRouteService)",
-      },
+      { fr: "Cartographie interactive multi-couches", en: "Interactive multi-layer mapping" },
+      { fr: "Données géospatiales", en: "Geospatial data" },
+      { fr: "Centre météo pour l'agriculture", en: "Weather center for agriculture" },
     ],
     visuels: [
       {
@@ -639,30 +445,9 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      {
-        titre: { fr: "Sources", en: "Sources" },
-        elements: [
-          { fr: "Données multi-filières Bionexx", en: "Bionexx multi-sector data" },
-          "OpenStreetMap",
-          "OpenWeatherMap",
-          "OpenRouteService",
-        ],
-      },
-      {
-        titre: { fr: "Traitement spatial", en: "Spatial processing" },
-        elements: ["PostGIS", { fr: "Requêtes spatiales", en: "Spatial queries" }],
-      },
-      {
-        titre: { fr: "Application Next.js", en: "Next.js app" },
-        elements: [
-          { fr: "Carte Leaflet multi-couches", en: "Multi-layer Leaflet map" },
-          { fr: "Centre météo", en: "Weather center" },
-        ],
-      },
-      {
-        titre: { fr: "Usage", en: "Use" },
-        elements: [{ fr: "Analyse agricole multi-filière", en: "Multi-sector agricultural analysis" }],
-      },
+      { titre: { fr: "Sources", en: "Sources" }, elements: [{ fr: "Données agricoles · météo", en: "Agricultural · weather data" }] },
+      { titre: { fr: "Application web", en: "Web app" }, elements: [{ fr: "Carte · centre météo", en: "Map · weather center" }] },
+      { titre: { fr: "Usage", en: "Use" }, elements: [{ fr: "Analyse agricole", en: "Agricultural analysis" }] },
     ],
   },
   {
@@ -678,38 +463,25 @@ export const projets: Projet[] = ([
     domaines: ["Full-Stack", "Data"],
     stack: ["FastAPI", "Python", "React", "PostgreSQL", "Scheduling"],
     description: {
-      fr: "Générateur automatique de planning de chantier avec optimisation des algorithmes et visualisation temps réel.",
-      en: "Automatic construction schedule generator with optimized planning algorithms and real-time task visualization.",
+      fr: "Générateur automatique de plannings de chantier, avec visualisation des tâches.",
+      en: "An automatic construction schedule generator, with task visualization.",
     },
     probleme: {
-      fr: "Planifier un chantier à la main, c'est jongler avec des contraintes entre tâches qui évoluent sans cesse.",
-      en: "Planning a construction site by hand means juggling ever-changing constraints between tasks.",
+      fr: "Planifier un chantier à la main prend du temps et s'adapte mal aux changements.",
+      en: "Planning a construction site by hand is slow and copes poorly with change.",
     },
     gesteTechnique: {
-      fr: "Des algorithmes d'ordonnancement sous contraintes servis par une API FastAPI, une base PostgreSQL optimisée et un tableau de bord React avec timeline Gantt dynamique.",
-      en: "Constraint-based scheduling algorithms served by a FastAPI backend, an optimized PostgreSQL database and a React dashboard with a dynamic Gantt timeline.",
+      fr: "Une API Python et un tableau de bord React avec vue Gantt.",
+      en: "A Python API and a React dashboard with a Gantt view.",
     },
     resultat: {
-      fr: "Des plannings de chantier générés automatiquement et des tâches visualisées en temps réel.",
-      en: "Construction schedules generated automatically, with tasks visualized in real time.",
+      fr: "Des plannings générés automatiquement et suivis visuellement.",
+      en: "Schedules generated automatically and tracked visually.",
     },
     pointsCles: [
-      {
-        fr: "Algorithmes d'ordonnancement automatique sous contraintes",
-        en: "Constraint-satisfaction scheduling algorithms for complex timelines",
-      },
-      {
-        fr: "API backend ultra-rapide développée avec FastAPI & Python",
-        en: "High-performance backend API built with FastAPI & Python",
-      },
-      {
-        fr: "Dashboard React interactif avec timeline Gantt dynamique",
-        en: "Interactive React Gantt chart UI with real-time state updates",
-      },
-      {
-        fr: "Base de données PostgreSQL optimisée pour les requêtes complexes",
-        en: "PostgreSQL database optimized for complex relational queries",
-      },
+      { fr: "Génération automatique de plannings", en: "Automatic schedule generation" },
+      { fr: "Vue Gantt interactive", en: "Interactive Gantt view" },
+      { fr: "Suivi des tâches", en: "Task tracking" },
     ],
     visuels: [
       {
@@ -732,24 +504,9 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      {
-        titre: { fr: "Entrée", en: "Input" },
-        elements: [
-          { fr: "Tâches du chantier", en: "Site tasks" },
-          { fr: "Contraintes entre tâches", en: "Task constraints" },
-        ],
-      },
-      {
-        titre: { fr: "API FastAPI", en: "FastAPI backend" },
-        elements: [{ fr: "Ordonnancement sous contraintes", en: "Constraint-based scheduling" }, "Python", "PostgreSQL"],
-      },
-      {
-        titre: { fr: "Tableau de bord React", en: "React dashboard" },
-        elements: [
-          { fr: "Timeline Gantt dynamique", en: "Dynamic Gantt timeline" },
-          { fr: "Tâches en temps réel", en: "Real-time tasks" },
-        ],
-      },
+      { titre: { fr: "Entrée", en: "Input" }, elements: [{ fr: "Tâches du chantier", en: "Site tasks" }] },
+      { titre: { fr: "Planification", en: "Planning" }, elements: [{ fr: "Génération automatique", en: "Automatic generation" }] },
+      { titre: { fr: "Restitution", en: "Output" }, elements: [{ fr: "Vue Gantt", en: "Gantt view" }] },
     ],
   },
   {
@@ -765,38 +522,25 @@ export const projets: Projet[] = ([
     domaines: ["IA", "Data"],
     stack: ["Python", "BERT", "LLMs", "NLP", "Dashboarding"],
     description: {
-      fr: "Pipeline NLP combinant modèles classiques et LLM pour analyser les retours étudiants, avec dashboard de visualisation.",
-      en: "NLP pipeline combining classical models and LLMs to analyze student feedback, supported by a visualization dashboard.",
+      fr: "Analyse automatique des retours étudiants par NLP et LLM, avec un tableau de bord.",
+      en: "Automated analysis of student feedback using NLP and LLMs, with a dashboard.",
     },
     probleme: {
-      fr: "Les retours étudiants en texte libre sont trop nombreux pour être lus un à un, et trop riches pour être réduits à une note.",
-      en: "Free-text student feedback is too abundant to read one by one, and too rich to reduce to a score.",
+      fr: "Les retours étudiants en texte libre sont trop nombreux pour être lus un à un.",
+      en: "Free-text student feedback is too abundant to read one by one.",
     },
     gesteTechnique: {
-      fr: "Un pipeline hybride combinant BERT, modèles statistiques et LLM pour l'analyse de sentiments et l'extraction de thématiques.",
-      en: "A hybrid pipeline combining BERT, statistical models and LLMs for sentiment analysis and topic extraction.",
+      fr: "Une approche hybride mêlant modèles de langage classiques et LLM.",
+      en: "A hybrid approach mixing classical language models and LLMs.",
     },
     resultat: {
-      fr: "Une classification automatique et un dashboard interactif qui transforment les feedbacks en reporting décisionnel.",
-      en: "Automated classification and an interactive dashboard that turn feedback into decision-ready reporting.",
+      fr: "Des retours transformés en indicateurs exploitables.",
+      en: "Feedback turned into actionable indicators.",
     },
     pointsCles: [
-      {
-        fr: "Pipeline d'analyse de sentiments et d'extraction de thématiques",
-        en: "Sentiment analysis & thematic extraction pipeline",
-      },
-      {
-        fr: "Combinaison de BERT, modèles statistiques et LLMs modernisés",
-        en: "Hybrid architecture leveraging BERT, statistical models & modern LLMs",
-      },
-      {
-        fr: "Dashboard interactif de visualisation des feedbacks",
-        en: "Interactive visualization dashboard for institutional feedback",
-      },
-      {
-        fr: "Classification automatique et reporting décisionnel",
-        en: "Automated categorization and executive decision reporting",
-      },
+      { fr: "Analyse de sentiments", en: "Sentiment analysis" },
+      { fr: "Extraction de thématiques", en: "Topic extraction" },
+      { fr: "Tableau de bord de restitution", en: "Reporting dashboard" },
     ],
     visuels: [
       {
@@ -819,29 +563,9 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      {
-        titre: { fr: "Entrée", en: "Input" },
-        elements: [{ fr: "Retours étudiants en texte libre", en: "Free-text student feedback" }],
-      },
-      {
-        titre: { fr: "Pipeline hybride", en: "Hybrid pipeline" },
-        elements: ["BERT", { fr: "Modèles statistiques", en: "Statistical models" }, "LLM"],
-      },
-      {
-        titre: { fr: "Analyse", en: "Analysis" },
-        elements: [
-          { fr: "Sentiments", en: "Sentiment" },
-          { fr: "Thématiques", en: "Topics" },
-          { fr: "Classification", en: "Classification" },
-        ],
-      },
-      {
-        titre: { fr: "Restitution", en: "Output" },
-        elements: [
-          { fr: "Dashboard interactif", en: "Interactive dashboard" },
-          { fr: "Reporting décisionnel", en: "Decision reporting" },
-        ],
-      },
+      { titre: { fr: "Entrée", en: "Input" }, elements: [{ fr: "Retours étudiants", en: "Student feedback" }] },
+      { titre: { fr: "Analyse", en: "Analysis" }, elements: ["NLP · LLM"] },
+      { titre: { fr: "Restitution", en: "Output" }, elements: [{ fr: "Tableau de bord", en: "Dashboard" }] },
     ],
   },
   {
@@ -859,57 +583,31 @@ export const projets: Projet[] = ([
     domaines: ["Full-Stack"],
     stack: ["Next.js", "TypeScript", "NextAuth", "Prisma", "PostgreSQL", "Recharts"],
     description: {
-      fr: "Application Next.js et TypeScript avec authentification sécurisée, alertes temps réel et graphiques dynamiques.",
-      en: "Next.js and TypeScript application with secure authentication, real-time alerts and dynamic charts.",
+      fr: "Application web de suivi des devises, avec alertes et graphiques.",
+      en: "A currency tracking web application, with alerts and charts.",
     },
     probleme: {
-      fr: "Suivre les devises exige des données à jour, des alertes au bon moment et un accès sécurisé.",
-      en: "Tracking currencies demands up-to-date data, timely alerts and secure access.",
+      fr: "Suivre les devises demande des données à jour et des alertes au bon moment.",
+      en: "Tracking currencies requires up-to-date data and timely alerts.",
     },
     gesteTechnique: {
-      fr: "Next.js App Router et TypeScript, authentification NextAuth.js avec l'ORM Prisma sur PostgreSQL, graphiques dynamiques Recharts.",
-      en: "Next.js App Router and TypeScript, NextAuth.js authentication with the Prisma ORM on PostgreSQL, dynamic Recharts charts.",
+      fr: "Une application Next.js avec authentification et base de données.",
+      en: "A Next.js application with authentication and a database.",
     },
     resultat: {
-      fr: "Des graphiques monétaires en temps réel et un système d'alertes et de notifications personnalisées.",
-      en: "Real-time currency charts and a custom alert and notification system.",
+      fr: "Un suivi des devises personnalisé et sécurisé.",
+      en: "Personalised, secure currency tracking.",
     },
     pointsCles: [
-      {
-        fr: "Architecture moderne Next.js App Router & TypeScript",
-        en: "Modern Next.js App Router architecture powered by TypeScript",
-      },
-      {
-        fr: "Authentification sécurisée avec NextAuth.js et ORM Prisma",
-        en: "Secure authentication with NextAuth.js & Prisma ORM",
-      },
-      {
-        fr: "Graphiques boursiers et monétaires temps réel interactifs",
-        en: "Real-time dynamic currency charts & market monitoring",
-      },
-      {
-        fr: "Système de notifications et d'alertes personnalisées",
-        en: "Custom user notification & alert engine",
-      },
+      { fr: "Graphiques de suivi des devises", en: "Currency tracking charts" },
+      { fr: "Alertes personnalisées", en: "Custom alerts" },
+      { fr: "Accès sécurisé", en: "Secure access" },
     ],
     visuels: [],
     schema: [
-      {
-        titre: { fr: "Utilisateur", en: "User" },
-        elements: [{ fr: "Connexion sécurisée", en: "Secure sign-in" }],
-      },
-      {
-        titre: "Next.js · TypeScript",
-        elements: [
-          "NextAuth.js",
-          { fr: "Graphiques Recharts", en: "Recharts charts" },
-          { fr: "Alertes & notifications", en: "Alerts & notifications" },
-        ],
-      },
-      {
-        titre: { fr: "Données", en: "Data" },
-        elements: [{ fr: "ORM Prisma", en: "Prisma ORM" }, "PostgreSQL"],
-      },
+      { titre: { fr: "Utilisateur", en: "User" }, elements: [{ fr: "Connexion", en: "Sign-in" }] },
+      { titre: { fr: "Application", en: "Application" }, elements: [{ fr: "Graphiques · alertes", en: "Charts · alerts" }] },
+      { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Base de données", en: "Database" }] },
     ],
   },
   {
@@ -927,58 +625,31 @@ export const projets: Projet[] = ([
     domaines: ["Data"],
     stack: ["Python", "Streamlit", "Wilson model", "EOQ", "Data Analysis"],
     description: {
-      fr: "Application intelligente de gestion des stocks calculant l'EOQ et des indicateurs décisionnels avec Streamlit et Python.",
-      en: "Intelligent stock management application calculating EOQ and decision indicators with Streamlit and Python.",
+      fr: "Outil d'aide à la décision pour optimiser le réapprovisionnement des stocks.",
+      en: "A decision-support tool for optimizing stock replenishment.",
     },
     probleme: {
-      fr: "Commander trop coûte en stockage, commander trop peu coûte en ruptures : le réapprovisionnement est un arbitrage.",
-      en: "Ordering too much costs storage, ordering too little costs stock-outs: replenishment is a trade-off.",
+      fr: "Commander trop coûte en stockage, commander trop peu coûte en ruptures.",
+      en: "Ordering too much costs storage, ordering too little costs stock-outs.",
     },
     gesteTechnique: {
-      fr: "Le modèle de Wilson (EOQ) implémenté en Python, avec calcul automatique des seuils de réapprovisionnement et des coûts d'acquisition, dans une interface Streamlit.",
-      en: "The Wilson model (EOQ) implemented in Python, with automated reorder points and acquisition costs, inside a Streamlit interface.",
+      fr: "Un modèle d'optimisation des commandes dans une interface interactive.",
+      en: "An order optimization model inside an interactive interface.",
     },
     resultat: {
-      fr: "Un outil d'aide à la décision qui donne la quantité économique de commande et les indicateurs clés du stock.",
-      en: "A decision-support tool that delivers the economic order quantity and key stock indicators.",
+      fr: "Des indicateurs clairs pour décider quand et combien commander.",
+      en: "Clear indicators for deciding when and how much to order.",
     },
     pointsCles: [
-      {
-        fr: "Implémentation du modèle mathématique de Wilson (EOQ)",
-        en: "Implementation of the mathematical Wilson Economic Order Quantity (EOQ) model",
-      },
-      {
-        fr: "Calcul automatique des seuils de réapprovisionnement et coûts d'acquisition",
-        en: "Automated safety stock and reorder point calculations",
-      },
-      {
-        fr: "Interface utilisateur fluide développée sous Streamlit",
-        en: "Fluid interactive web application interface developed with Streamlit",
-      },
-      {
-        fr: "Aide à la décision stratégique pour la gestion de stocks",
-        en: "Decision-support metrics for supply chain optimization",
-      },
+      { fr: "Quantité économique de commande", en: "Economic order quantity" },
+      { fr: "Indicateurs de stock", en: "Stock indicators" },
+      { fr: "Interface interactive", en: "Interactive interface" },
     ],
     visuels: [],
     schema: [
-      {
-        titre: { fr: "Entrée", en: "Input" },
-        elements: [{ fr: "Données de stock", en: "Stock data" }],
-      },
-      {
-        titre: { fr: "Modèle de Wilson", en: "Wilson model" },
-        elements: ["EOQ", "Python"],
-      },
-      {
-        titre: { fr: "Interface Streamlit", en: "Streamlit interface" },
-        elements: [
-          { fr: "Quantité économique de commande", en: "Economic order quantity" },
-          { fr: "Seuils de réapprovisionnement", en: "Reorder points" },
-          { fr: "Coûts d'acquisition", en: "Acquisition costs" },
-          { fr: "Indicateurs décisionnels", en: "Decision indicators" },
-        ],
-      },
+      { titre: { fr: "Entrée", en: "Input" }, elements: [{ fr: "Données de stock", en: "Stock data" }] },
+      { titre: { fr: "Modèle", en: "Model" }, elements: ["EOQ"] },
+      { titre: { fr: "Restitution", en: "Output" }, elements: [{ fr: "Indicateurs", en: "Indicators" }] },
     ],
   },
   {
@@ -996,57 +667,31 @@ export const projets: Projet[] = ([
     domaines: ["Full-Stack"],
     stack: ["Spring Boot", "Java", "REST API", "PostgreSQL", "Spring Security", "JPA / Hibernate"],
     description: {
-      fr: "Conception et développement d’une plateforme web de transactions en ligne avec Spring Boot. Le projet met en œuvre une architecture backend REST permettant la gestion des utilisateurs, des comptes et des opérations financières, avec une attention portée à la sécurité, à la validation des données, à la persistance et à la cohérence des transactions. Ce projet académique a permis d’explorer la conception d’API, l’architecture en couches et les bonnes pratiques du développement d’applications transactionnelles.",
-      en: "Design and development of an online transaction web platform with Spring Boot. The project implements a REST backend architecture enabling the management of users, accounts, and financial operations, with a focus on security, data validation, persistence, and transactional consistency. This academic project explored API design, layered architecture, and best practices in transactional application development.",
+      fr: "Plateforme web de transactions en ligne : utilisateurs, comptes et opérations financières.",
+      en: "An online transaction web platform: users, accounts and financial operations.",
     },
     probleme: {
-      fr: "Une plateforme de transactions doit gérer utilisateurs, comptes et opérations financières sans jamais perdre la cohérence des données.",
-      en: "A transaction platform must manage users, accounts and financial operations without ever losing data consistency.",
+      fr: "Des opérations financières qui doivent rester cohérentes et sécurisées.",
+      en: "Financial operations that must remain consistent and secure.",
     },
     gesteTechnique: {
-      fr: "Un backend REST Spring Boot en couches : endpoints sécurisés par Spring Security, validation stricte, persistance JPA/Hibernate sur PostgreSQL.",
-      en: "A layered Spring Boot REST backend: endpoints secured with Spring Security, strict validation, JPA/Hibernate persistence on PostgreSQL.",
+      fr: "Un backend REST Spring Boot sécurisé.",
+      en: "A secure Spring Boot REST backend.",
     },
     resultat: {
-      fr: "Une plateforme transactionnelle cohérente et sécurisée, et une exploration approfondie de la conception d'API.",
-      en: "A consistent, secure transactional platform, and an in-depth exploration of API design.",
+      fr: "Une plateforme transactionnelle fiable.",
+      en: "A reliable transactional platform.",
     },
     pointsCles: [
-      {
-        fr: "Architecture backend REST complète pour la gestion des utilisateurs, des comptes et des opérations financières",
-        en: "Complete REST backend architecture for managing users, accounts, and financial operations",
-      },
-      {
-        fr: "Sécurisation des endpoints, validation stricte des données et persistance des transactions",
-        en: "Endpoint security, strict data validation, and transactional persistence",
-      },
-      {
-        fr: "Mise en œuvre des principes d'architecture en couches et garantie de cohérence transactionnelle",
-        en: "Implementation of layered architecture principles and strict transactional consistency",
-      },
-      {
-        fr: "Projet académique axé sur la conception d'API et les bonnes pratiques du développement transactionnel",
-        en: "Academic project focused on API design and best practices for transactional development",
-      },
+      { fr: "API REST", en: "REST API" },
+      { fr: "Sécurité et validation des données", en: "Security and data validation" },
+      { fr: "Cohérence transactionnelle", en: "Transactional consistency" },
     ],
     visuels: [],
     schema: [
-      {
-        titre: { fr: "Client", en: "Client" },
-        elements: [{ fr: "Requêtes REST", en: "REST requests" }],
-      },
-      {
-        titre: { fr: "Backend Spring Boot", en: "Spring Boot backend" },
-        elements: [
-          "Spring Security",
-          { fr: "Validation des données", en: "Data validation" },
-          { fr: "Utilisateurs · comptes · opérations", en: "Users · accounts · operations" },
-        ],
-      },
-      {
-        titre: { fr: "Persistance", en: "Persistence" },
-        elements: ["JPA / Hibernate", "PostgreSQL", { fr: "Cohérence transactionnelle", en: "Transactional consistency" }],
-      },
+      { titre: { fr: "Client", en: "Client" }, elements: [{ fr: "Requêtes", en: "Requests" }] },
+      { titre: { fr: "Backend", en: "Backend" }, elements: ["Spring Boot"] },
+      { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Base de données", en: "Database" }] },
     ],
   },
   {
@@ -1064,47 +709,31 @@ export const projets: Projet[] = ([
     domaines: ["GIS", "Full-Stack"],
     stack: ["Node.js", "PostgreSQL", "PostGIS", "Leaflet.js", "GeoJSON"],
     description: {
-      fr: "Amélioration d'une application SIG interactive avec données GeoJSON et PostGIS, cartes Leaflet.js, API backend Node.js et optimisation des performances d'affichage et de navigation.",
-      en: "Improved an interactive GIS application with GeoJSON and PostGIS data, dynamic Leaflet.js maps, Node.js backend APIs, and better display performance and navigation.",
+      fr: "Amélioration d'une application SIG interactive : données enrichies et navigation plus fluide.",
+      en: "Improvement of an interactive GIS application: richer data and smoother navigation.",
     },
     probleme: {
-      fr: "Une application SIG existante devait s'enrichir en données tout en restant fluide à l'affichage et à la navigation.",
-      en: "An existing GIS application needed richer data while staying fluid to display and navigate.",
+      fr: "Une application cartographique à enrichir sans perdre en fluidité.",
+      en: "A mapping application to enrich without losing fluidity.",
     },
     gesteTechnique: {
-      fr: "Intégration de données GeoJSON et PostGIS, cartes Leaflet.js dynamiques et API backend Node.js.",
-      en: "GeoJSON and PostGIS data integration, dynamic Leaflet.js maps and Node.js backend APIs.",
+      fr: "Cartographie web et API sur une base de données spatiale.",
+      en: "Web mapping and an API on a spatial database.",
     },
     resultat: {
-      fr: "Une application cartographique enrichie, aux performances d'affichage et de navigation optimisées.",
-      en: "A richer mapping application with optimized display and navigation performance.",
+      fr: "Une application plus riche et plus fluide.",
+      en: "A richer, smoother application.",
     },
     pointsCles: [
-      { fr: "Intégration de données GeoJSON et PostGIS", en: "GeoJSON and PostGIS data integration" },
-      { fr: "Cartes interactives Leaflet.js", en: "Dynamic Leaflet.js maps" },
-      { fr: "API backend Node.js", en: "Node.js backend APIs" },
-      {
-        fr: "Optimisation des performances d'affichage et de navigation",
-        en: "Improved display performance and navigation",
-      },
+      { fr: "Intégration de données géographiques", en: "Geographic data integration" },
+      { fr: "Cartes interactives", en: "Interactive maps" },
+      { fr: "Performances d'affichage", en: "Display performance" },
     ],
     visuels: [],
     schema: [
-      {
-        titre: { fr: "Données", en: "Data" },
-        elements: ["GeoJSON", "PostgreSQL · PostGIS"],
-      },
-      {
-        titre: { fr: "API backend", en: "Backend API" },
-        elements: ["Node.js"],
-      },
-      {
-        titre: { fr: "Cartes Leaflet.js", en: "Leaflet.js maps" },
-        elements: [
-          { fr: "Affichage optimisé", en: "Optimized display" },
-          { fr: "Navigation fluide", en: "Smooth navigation" },
-        ],
-      },
+      { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Géodonnées", en: "Geodata" }] },
+      { titre: "API", elements: ["Node.js"] },
+      { titre: { fr: "Carte", en: "Map" }, elements: [{ fr: "Navigation fluide", en: "Smooth navigation" }] },
     ],
   },
   {
@@ -1119,48 +748,31 @@ export const projets: Projet[] = ([
     domaines: ["Data", "IA"],
     stack: ["Python", "Power BI", "Power Query", "DAX", "Low-code ML"],
     description: {
-      fr: "Classification et nettoyage automatisé avec Python, transformations Power Query, DAX, ML low-code et dashboards interactifs d'aide à la décision.",
-      en: "Automated data classification and cleaning with Python, Power Query transformations, DAX, low-code ML, and interactive decision-making dashboards.",
+      fr: "Préparation et classification de données jusqu'aux tableaux de bord d'aide à la décision.",
+      en: "Data preparation and classification, through to decision-support dashboards.",
     },
     probleme: {
-      fr: "Des données brutes, hétérogènes et non classées ne permettent aucune décision fiable.",
-      en: "Raw, heterogeneous, unclassified data supports no reliable decision.",
+      fr: "Des données brutes et hétérogènes ne permettent aucune décision fiable.",
+      en: "Raw, heterogeneous data supports no reliable decision.",
     },
     gesteTechnique: {
-      fr: "Classification et nettoyage automatisés en Python, transformations Power Query, mesures DAX et ML low-code.",
-      en: "Automated classification and cleaning in Python, Power Query transformations, DAX measures and low-code ML.",
+      fr: "Python pour la préparation, Power BI pour l'analyse.",
+      en: "Python for preparation, Power BI for analysis.",
     },
     resultat: {
-      fr: "Des dashboards interactifs d'aide à la décision, construits sur des données propres.",
-      en: "Interactive decision-support dashboards built on clean data.",
+      fr: "Des tableaux de bord fiables, construits sur des données propres.",
+      en: "Reliable dashboards built on clean data.",
     },
     pointsCles: [
-      { fr: "Classification et nettoyage automatisés avec Python", en: "Automated classification and cleaning with Python" },
-      { fr: "Transformations Power Query et mesures DAX", en: "Power Query transformations and DAX measures" },
-      { fr: "Machine learning low-code", en: "Low-code machine learning" },
-      { fr: "Dashboards interactifs d'aide à la décision", en: "Interactive decision-making dashboards" },
+      { fr: "Nettoyage automatisé", en: "Automated cleaning" },
+      { fr: "Classification", en: "Classification" },
+      { fr: "Tableaux de bord décisionnels", en: "Decision dashboards" },
     ],
     visuels: [],
     schema: [
-      {
-        titre: { fr: "Entrée", en: "Input" },
-        elements: [{ fr: "Données brutes hétérogènes", en: "Raw heterogeneous data" }],
-      },
-      {
-        titre: "Python",
-        elements: [
-          { fr: "Classification", en: "Classification" },
-          { fr: "Nettoyage automatisé", en: "Automated cleaning" },
-        ],
-      },
-      {
-        titre: "Power BI",
-        elements: ["Power Query", "DAX", { fr: "ML low-code", en: "Low-code ML" }],
-      },
-      {
-        titre: { fr: "Restitution", en: "Output" },
-        elements: [{ fr: "Dashboards d'aide à la décision", en: "Decision-support dashboards" }],
-      },
+      { titre: { fr: "Entrée", en: "Input" }, elements: [{ fr: "Données brutes", en: "Raw data" }] },
+      { titre: { fr: "Préparation", en: "Preparation" }, elements: ["Python"] },
+      { titre: { fr: "Restitution", en: "Output" }, elements: ["Power BI"] },
     ],
   },
 ] satisfies Projet[]).sort((a, b) => a.numero - b.numero);
@@ -1270,8 +882,8 @@ export const experiences: Experience[] = [
       en: "AgriVision · Agricultural biosecurity platform",
     },
     description: {
-      fr: "Projet d'équipe : plateforme web de détection précoce et de suivi des maladies des cultures (diagnostic photo par IA, carte épidémiologique PostGIS, alertes et aide à la décision). Développement full-stack : intégration frontend–backend, modules API, design system, RBAC et traçabilité.",
-      en: "Team project: a web platform for early detection and monitoring of crop diseases (AI photo diagnosis, PostGIS epidemiological map, alerts and decision support). Full-stack development: frontend–backend integration, API modules, design system, RBAC and audit trail.",
+      fr: "Projet d'équipe : plateforme de détection précoce et de suivi des maladies des cultures. Développement full-stack, mobile et IA.",
+      en: "Team project: a platform for early detection and monitoring of crop diseases. Full-stack, mobile and AI development.",
     },
     stack: ["Next.js", "TypeScript", "Express", "Prisma", "PostGIS"],
     enCours: true,
@@ -1289,8 +901,8 @@ export const experiences: Experience[] = [
       en: "RouteMada Live · Real-time taxi-brousse booking",
     },
     description: {
-      fr: "Projet académique du module Java avancé : plateforme de réservation en Java 25 / Jakarta EE, sans Spring, où le web, les guichets (sockets TCP) et les partenaires (SOAP) vendent les mêmes sièges en temps réel, sans double vente.",
-      en: "Academic project for the advanced Java module: a booking platform in Java 25 / Jakarta EE, without Spring, where the web, ticket offices (TCP sockets) and partners (SOAP) sell the same seats in real time, with no double booking.",
+      fr: "Projet académique du module Java avancé : plateforme de réservation où plusieurs canaux de vente partagent les mêmes places en temps réel.",
+      en: "Academic project for the advanced Java module: a booking platform where several sales channels share the same seats in real time.",
     },
     stack: ["Java 25", "Jakarta EE", "JAX-WS", "Sockets TCP", "Tailwind CSS"],
     projets: ["routeMada"],
