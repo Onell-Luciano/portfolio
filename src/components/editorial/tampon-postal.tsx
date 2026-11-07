@@ -19,7 +19,7 @@ export function TamponPostal({ couronne, jour, mois }: { couronne: string; jour:
     <svg
       viewBox="0 0 220 120"
       aria-hidden="true"
-      className="tampon pointer-events-none absolute bottom-full left-[-1.25rem] mb-3 w-[13.5rem] text-accent"
+      className="tampon pointer-events-none absolute bottom-full -left-5 mb-3 w-54 text-accent"
     >
       <defs>
         {/* Cercle parcouru dans le sens horaire depuis la gauche : le texte est droit en haut */}

@@ -12,7 +12,7 @@ export function PortraitProfil() {
       className="px-page grid gap-10 py-section md:grid-cols-12 md:items-center md:gap-x-10 lg:gap-x-16"
     >
       <figure className="md:col-span-5 lg:col-span-4">
-        <div className="relative mx-auto aspect-[0.95/1] max-w-[28rem] overflow-hidden border border-rule bg-carte-fond">
+        <div className="relative mx-auto aspect-[0.95/1] max-w-md overflow-hidden border border-rule bg-carte-fond">
           <div
             aria-hidden="true"
             className="absolute bottom-[-14%] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full border border-sage/25 bg-sage/5"
@@ -30,7 +30,7 @@ export function PortraitProfil() {
             className="relative z-10 h-full w-full object-contain object-bottom"
           />
         </div>
-        <figcaption className="mx-auto mt-4 flex max-w-[28rem] items-baseline justify-between gap-4 border-t border-rule pt-3">
+        <figcaption className="mx-auto mt-4 flex max-w-md items-baseline justify-between gap-4 border-t border-rule pt-3">
           <span className="font-serif text-lg italic">{profil.nom}</span>
           <span className="label text-ink-soft">{t("caption")}</span>
         </figcaption>
