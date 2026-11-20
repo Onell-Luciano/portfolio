@@ -621,7 +621,17 @@ export const projets: Projet[] = ([
       { fr: "Bilan économique par chambre", en: "Per-room economics" },
       { fr: "Multi-établissements et accès par rôles", en: "Multi-property, role-based access" },
     ],
-    visuels: [],
+    visuels: [
+      {
+        src: "/projets/Hotel3D/Hotel3D.png",
+        alt: {
+          fr: "Vue 3D et exploitation de l'hôtel avec indicateurs de synthèse",
+          en: "3D view and operations of the hotel with summary indicators",
+        },
+        largeur: 1362,
+        hauteur: 631,
+      },
+    ],
     schema: [
       { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Plan de l'hôtel", en: "Hotel layout" }] },
       { titre: { fr: "Maquette 3D", en: "3D model" }, elements: [{ fr: "Vue interactive", en: "Interactive view" }] },
