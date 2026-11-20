@@ -31,7 +31,7 @@ export interface EtapeSchema {
 
 export interface Projet {
   id: string;
-  numero: number; // ordre d'affichage (01, 02...), du plus démonstratif au moins démonstratif
+  numero: number; // ordre d'affichage (01, 02...), du plus récent au plus ancien (date de début)
   vedette?: boolean; // mis en avant en tête de l'accueil (projets avec visuels)
   // Position sur l'atlas des projets, en % : x suit le temps (2024 → 2026), y le domaine principal.
   coordonnee?: { x: number; y: number };
@@ -208,7 +208,7 @@ export const domainesCouleurs: Record<Domaine, string> = {
 export const projets: Projet[] = ([
   {
     id: "agrivision",
-    numero: 1,
+    numero: 2,
     coordonnee: { x: 96, y: 72 },
     vedette: true,
     titre: { fr: "AgriVision", en: "AgriVision" },
@@ -301,7 +301,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "routeMada",
-    numero: 2,
+    numero: 3,
     coordonnee: { x: 93, y: 55 },
     vedette: true,
     titre: { fr: "RouteMada Live", en: "RouteMada Live" },
@@ -394,12 +394,12 @@ export const projets: Projet[] = ([
   },
   {
     id: "webMapping",
-    numero: 3,
+    numero: 4,
     coordonnee: { x: 83, y: 72 },
     vedette: true,
     titre: { fr: "Cartographie web & plateforme météo", en: "Web Mapping & Weather Platform" },
     annee: 2026,
-    periode: { fr: "Depuis mai. 2026 · En cours", en: "Since May. 2026 · Ongoing" },
+    periode: { fr: "Depuis mai 2026 · En cours", en: "Since May 2026 · Ongoing" },
     contexte: { fr: "BIONEXX · Fianarantsoa", en: "BIONEXX · Fianarantsoa" },
     categorie: { fr: "SIG · Data · Agriculture", en: "GIS · Data · Agriculture" },
     domaines: ["GIS", "Data"],
@@ -453,7 +453,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "construction",
-    numero: 4,
+    numero: 6,
     coordonnee: { x: 64, y: 55 },
     vedette: true,
     titre: { fr: "Système de planification de chantier", en: "Construction Planning System" },
@@ -512,7 +512,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "nlp",
-    numero: 5,
+    numero: 7,
     coordonnee: { x: 53, y: 20 },
     vedette: true,
     titre: { fr: "NLP augmenté par LLM", en: "Enhanced NLP with LLM" },
@@ -571,7 +571,8 @@ export const projets: Projet[] = ([
   },
   {
     id: "hotelEco",
-    numero: 6,
+    numero: 1,
+    vedette: true,
     coordonnee: { x: 97, y: 46 },
     titre: { fr: "HotelEco 3D", en: "HotelEco 3D" },
     annee: 2026,
@@ -644,7 +645,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "currency",
-    numero: 7,
+    numero: 9,
     coordonnee: { x: 40, y: 59 },
     titre: { fr: "Currency Track", en: "Currency Track" },
     annee: 2025,
@@ -686,7 +687,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "stock",
-    numero: 8,
+    numero: 5,
     coordonnee: { x: 78, y: 37 },
     titre: { fr: "Gestion de stock intelligente", en: "Intelligent Stock Management" },
     annee: 2026,
@@ -728,7 +729,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "transaction",
-    numero: 9,
+    numero: 10,
     coordonnee: { x: 30, y: 54 },
     titre: { fr: "Plateforme web de transactions en ligne", en: "Online Transaction Web Platform" },
     annee: 2025,
@@ -770,7 +771,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "cci",
-    numero: 10,
+    numero: 11,
     coordonnee: { x: 13, y: 72 },
     titre: { fr: "Application SIG de la CCI", en: "CCI GIS Application" },
     annee: 2024,
@@ -812,7 +813,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "data",
-    numero: 11,
+    numero: 8,
     coordonnee: { x: 49, y: 38 },
     titre: { fr: "Classification et nettoyage de données", en: "Data Classification & Cleaning" },
     annee: 2025,
@@ -1135,6 +1136,16 @@ export const experiences: Experience[] = [
 
 export const formations: Formation[] = [
   {
+    id: "iot",
+    periode: { fr: "Avr. 2026", en: "Apr. 2026" },
+    titre: { fr: "Créer des solutions IoT utiles et connectées", en: "Creating Useful Connected IoT Solutions" },
+    institution: {
+      fr: "Orange Digital Center, Fianarantsoa · Conception microcontrôleurs ESP32 & capteurs",
+      en: "Orange Digital Center, Fianarantsoa · ESP32 microcontrollers & sensor design",
+    },
+    type: { fr: "Hardware & IoT", en: "Hardware & IoT" },
+  },
+  {
     id: "bachelor",
     periode: { fr: "Depuis janv. 2026 · En cours", en: "Since Jan. 2026 · Ongoing" },
     titre: {
@@ -1146,6 +1157,26 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique, Tanambao Fianarantsoa",
     },
     type: { fr: "Diplôme", en: "Degree" },
+  },
+  {
+    id: "unitarPolicy",
+    periode: { fr: "Déc. 2025 – janv. 2026", en: "Dec. 2025 – Jan. 2026" },
+    titre: { fr: "Green Industrial Policy", en: "Green Industrial Policy" },
+    institution: {
+      fr: "UNITAR, Genève · Compétitivité et transformation structurelle",
+      en: "UNITAR, Geneva · Competitiveness and structural transformation",
+    },
+    type: { fr: "International", en: "International" },
+  },
+  {
+    id: "unitarEconomies",
+    periode: { fr: "Nov. 2025 – janv. 2026", en: "Nov. 2025 – Jan. 2026" },
+    titre: { fr: "Reshape our Economies", en: "Reshape our Economies" },
+    institution: {
+      fr: "UNITAR, Genève · Transformation économique inclusive et durable",
+      en: "UNITAR, Geneva · Inclusive and sustainable economic transformation",
+    },
+    type: { fr: "International", en: "International" },
   },
   {
     id: "huawei",
@@ -1176,36 +1207,6 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique Tanambao, Fianarantsoa · Power BI, DAX and low-code ML",
     },
     type: { fr: "Formation", en: "Training" },
-  },
-  {
-    id: "iot",
-    periode: { fr: "Avr. 2026", en: "Apr. 2026" },
-    titre: { fr: "Créer des solutions IoT utiles et connectées", en: "Creating Useful Connected IoT Solutions" },
-    institution: {
-      fr: "Orange Digital Center, Fianarantsoa · Conception microcontrôleurs ESP32 & capteurs",
-      en: "Orange Digital Center, Fianarantsoa · ESP32 microcontrollers & sensor design",
-    },
-    type: { fr: "Hardware & IoT", en: "Hardware & IoT" },
-  },
-  {
-    id: "unitarEconomies",
-    periode: { fr: "Nov. 2025 – janv. 2026", en: "Nov. 2025 – Jan. 2026" },
-    titre: { fr: "Reshape our Economies", en: "Reshape our Economies" },
-    institution: {
-      fr: "UNITAR, Genève · Transformation économique inclusive et durable",
-      en: "UNITAR, Geneva · Inclusive and sustainable economic transformation",
-    },
-    type: { fr: "International", en: "International" },
-  },
-  {
-    id: "unitarPolicy",
-    periode: { fr: "Déc. 2025 – janv. 2026", en: "Dec. 2025 – Jan. 2026" },
-    titre: { fr: "Green Industrial Policy", en: "Green Industrial Policy" },
-    institution: {
-      fr: "UNITAR, Genève · Compétitivité et transformation structurelle",
-      en: "UNITAR, Geneva · Competitiveness and structural transformation",
-    },
-    type: { fr: "International", en: "International" },
   },
 ];
 
