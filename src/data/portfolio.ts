@@ -72,6 +72,7 @@ export interface Experience {
   description: Texte;
   stack: string[];
   enCours?: boolean;
+  personnel?: boolean; // projet personnel : pas une structure, exclu du compte des structures
   projets: string[]; // ids de projets liés
 }
 
@@ -569,8 +570,71 @@ export const projets: Projet[] = ([
     ],
   },
   {
-    id: "currency",
+    id: "hotelEco",
     numero: 6,
+    coordonnee: { x: 97, y: 46 },
+    titre: { fr: "HotelEco 3D", en: "HotelEco 3D" },
+    annee: 2026,
+    periode: { fr: "Depuis nov. 2026 · En cours", en: "Since Nov. 2026 · Ongoing" },
+    contexte: { fr: "Projet personnel", en: "Personal project" },
+    categorie: { fr: "Full-Stack · 3D · Gestion hôtelière", en: "Full-Stack · 3D · Hotel management" },
+    domaines: ["Full-Stack", "Data"],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "Zustand",
+      "React Router",
+      "Recharts",
+      "Vite",
+      "NestJS",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Zod",
+      "Vitest",
+      "Playwright",
+    ],
+    description: {
+      fr: "Application de gestion hôtelière construite autour d'une maquette 3D interactive de l'établissement, avec suivi énergétique et bilan économique par chambre.",
+      en: "A hotel management application built around an interactive 3D model of the property, with energy monitoring and per-room economics.",
+    },
+    probleme: {
+      fr: "Exploitation, énergie et rentabilité d'un hôtel sont suivies dans des outils séparés, sans vue d'ensemble du bâtiment.",
+      en: "A hotel's operations, energy and profitability are tracked in separate tools, with no overall view of the building.",
+    },
+    gesteTechnique: {
+      fr: "Une application web full-stack dont l'interface principale est une maquette 3D de l'hôtel, générée à partir de ses données.",
+      en: "A full-stack web application whose main interface is a 3D model of the hotel, generated from its data.",
+    },
+    resultat: {
+      fr: "Un seul outil pour piloter l'hôtel, où chaque valeur affichée indique si elle est mesurée, estimée ou simulée.",
+      en: "A single tool to run the hotel, where every displayed value states whether it is measured, estimated or simulated.",
+    },
+    role: {
+      fr: "Conception et développement full-stack, de la 3D à l'API.",
+      en: "Full-stack design and development, from the 3D layer to the API.",
+    },
+    pointsCles: [
+      { fr: "Maquette 3D interactive de l'hôtel", en: "Interactive 3D model of the hotel" },
+      { fr: "Réservations, facturation, ménage et maintenance", en: "Bookings, invoicing, housekeeping and maintenance" },
+      { fr: "Suivi énergétique et prévisions", en: "Energy monitoring and forecasts" },
+      { fr: "Bilan économique par chambre", en: "Per-room economics" },
+      { fr: "Multi-établissements et accès par rôles", en: "Multi-property, role-based access" },
+    ],
+    visuels: [],
+    schema: [
+      { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Plan de l'hôtel", en: "Hotel layout" }] },
+      { titre: { fr: "Maquette 3D", en: "3D model" }, elements: [{ fr: "Vue interactive", en: "Interactive view" }] },
+      {
+        titre: { fr: "Exploitation", en: "Operations" },
+        elements: [{ fr: "Réservations · ménage · maintenance", en: "Bookings · housekeeping · maintenance" }],
+      },
+      { titre: { fr: "Pilotage", en: "Steering" }, elements: [{ fr: "Énergie · rentabilité", en: "Energy · profitability" }] },
+    ],
+  },
+  {
+    id: "currency",
+    numero: 7,
     coordonnee: { x: 40, y: 59 },
     titre: { fr: "Currency Track", en: "Currency Track" },
     annee: 2025,
@@ -612,7 +676,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "stock",
-    numero: 7,
+    numero: 8,
     coordonnee: { x: 78, y: 37 },
     titre: { fr: "Gestion de stock intelligente", en: "Intelligent Stock Management" },
     annee: 2026,
@@ -654,7 +718,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "transaction",
-    numero: 8,
+    numero: 9,
     coordonnee: { x: 30, y: 54 },
     titre: { fr: "Plateforme web de transactions en ligne", en: "Online Transaction Web Platform" },
     annee: 2025,
@@ -696,7 +760,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "cci",
-    numero: 9,
+    numero: 10,
     coordonnee: { x: 13, y: 72 },
     titre: { fr: "Application SIG de la CCI", en: "CCI GIS Application" },
     annee: 2024,
@@ -738,7 +802,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "data",
-    numero: 10,
+    numero: 11,
     coordonnee: { x: 49, y: 38 },
     titre: { fr: "Classification et nettoyage de données", en: "Data Classification & Cleaning" },
     annee: 2025,
@@ -829,6 +893,13 @@ export const technologies: GroupeTechno[] = [
       "Swagger / OpenAPI",
       "Framer Motion",
       "JWT",
+      "Three.js",
+      "NestJS",
+      "Drizzle ORM",
+      "React Router",
+      "Vite",
+      "Vitest",
+      "Playwright",
     ],
   },
 ];
@@ -873,6 +944,23 @@ export const niveauLabel: Record<Niveau, Texte> = {
 /*  Parcours  */
 
 export const experiences: Experience[] = [
+  {
+    id: "hotelEco",
+    periode: { fr: "Depuis nov. 2026 · En cours", en: "Since Nov. 2026 · Ongoing" },
+    structure: { fr: "Projet personnel", en: "Personal project" },
+    role: {
+      fr: "HotelEco 3D · Gestion hôtelière avec maquette 3D",
+      en: "HotelEco 3D · Hotel management with a 3D model",
+    },
+    description: {
+      fr: "Application de gestion hôtelière complète, pilotée depuis une maquette 3D de l'établissement, avec suivi énergétique et bilan économique par chambre.",
+      en: "A complete hotel management application, driven from a 3D model of the property, with energy monitoring and per-room economics.",
+    },
+    stack: ["React", "TypeScript", "Three.js", "NestJS", "PostgreSQL"],
+    enCours: true,
+    personnel: true,
+    projets: ["hotelEco"],
+  },
   {
     id: "agrivision",
     periode: { fr: "Depuis oct. 2026 · En cours", en: "Since Oct. 2026 · Ongoing" },
@@ -1116,7 +1204,9 @@ export const formations: Formation[] = [
 export const nombreTechnos = technologies.reduce((n, g) => n + g.items.length, 0);
 
 // Chiffres affichés : toujours calculés depuis le parcours, donc toujours vrais.
-export const nombreStructures = new Set(experiences.map((e) => e.structure.fr.split(" · ")[0])).size;
+export const nombreStructures = new Set(
+  experiences.filter((e) => !e.personnel).map((e) => e.structure.fr.split(" · ")[0]),
+).size;
 export const premiereAnnee = Math.min(
   ...experiences.flatMap((e) => (e.periode.fr.match(/\d{4}/g) ?? []).map(Number)),
 );
