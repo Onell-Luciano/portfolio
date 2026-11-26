@@ -635,6 +635,15 @@ export const projets: Projet[] = ([
     ],
     visuels: [
       {
+        src: "/projets/Hotel3D/Hotel3D_0.png",
+        alt: {
+          fr: "Page d'accueil de HotelEco 3D avec formulaire de connexion",
+          en: "HotelEco 3D landing page with sign-in form",
+        },
+        largeur: 1358,
+        hauteur: 634,
+      },
+      {
         src: "/projets/Hotel3D/Hotel3D.png",
         alt: {
           fr: "Vue 3D et exploitation de l'hôtel avec indicateurs de synthèse",
