@@ -401,20 +401,20 @@ export const projets: Projet[] = ([
     annee: 2026,
     periode: { fr: "Depuis mai 2026 · En cours", en: "Since May 2026 · Ongoing" },
     contexte: { fr: "BIONEXX · Fianarantsoa", en: "BIONEXX · Fianarantsoa" },
-    categorie: { fr: "SIG · Data · Agriculture", en: "GIS · Data · Agriculture" },
-    domaines: ["GIS", "Data"],
-    stack: ["Next.js", "React", "Leaflet.js", "PostGIS", "OpenStreetMap", "OpenWeatherMap", "OpenRouteService"],
+    categorie: { fr: "SIG · Data · IA · Agriculture", en: "GIS · Data · AI · Agriculture" },
+    domaines: ["GIS", "Data", "IA"],
+    stack: ["Next.js", "React", "Leaflet.js", "PostGIS", "OpenStreetMap", "OpenWeatherMap", "OpenRouteService", "LLM"],
     description: {
-      fr: "Carte interactive et centre météo de Madagascar au service de l'analyse agricole.",
-      en: "An interactive map and weather center for Madagascar, supporting agricultural analysis.",
+      fr: "Carte interactive et centre météo de Madagascar au service de l'analyse agricole, avec un assistant IA conversationnel.",
+      en: "An interactive map and weather center for Madagascar, supporting agricultural analysis, with a conversational AI assistant.",
     },
     probleme: {
       fr: "Des données agricoles multi-filières à rendre lisibles, et un besoin de suivi météo adapté à Madagascar.",
       en: "Multi-sector agricultural data to make legible, and a need for weather monitoring suited to Madagascar.",
     },
     gesteTechnique: {
-      fr: "Une cartographie web multi-couches et des données météo réunies dans une même application.",
-      en: "Multi-layer web mapping and weather data brought together in a single application.",
+      fr: "Une cartographie web multi-couches et des données météo réunies dans une même application, que l'on peut interroger en langage naturel.",
+      en: "Multi-layer web mapping and weather data brought together in a single application that can be queried in natural language.",
     },
     resultat: {
       fr: "Un outil visuel d'aide à l'analyse agricole.",
@@ -424,6 +424,7 @@ export const projets: Projet[] = ([
       { fr: "Cartographie interactive multi-couches", en: "Interactive multi-layer mapping" },
       { fr: "Données géospatiales", en: "Geospatial data" },
       { fr: "Centre météo pour l'agriculture", en: "Weather center for agriculture" },
+      { fr: "Assistant IA conversationnel intégré à la plateforme", en: "Conversational AI assistant built into the platform" },
     ],
     visuels: [
       {
@@ -447,7 +448,13 @@ export const projets: Projet[] = ([
     ],
     schema: [
       { titre: { fr: "Sources", en: "Sources" }, elements: [{ fr: "Données agricoles · météo", en: "Agricultural · weather data" }] },
-      { titre: { fr: "Application web", en: "Web app" }, elements: [{ fr: "Carte · centre météo", en: "Map · weather center" }] },
+      {
+        titre: { fr: "Application web", en: "Web app" },
+        elements: [
+          { fr: "Carte · centre météo", en: "Map · weather center" },
+          { fr: "Assistant IA", en: "AI assistant" },
+        ],
+      },
       { titre: { fr: "Usage", en: "Use" }, elements: [{ fr: "Analyse agricole", en: "Agricultural analysis" }] },
     ],
   },
@@ -1022,14 +1029,14 @@ export const experiences: Experience[] = [
     periode: { fr: "Depuis avr. 2026 · En cours", en: "Since Apr. 2026 · Ongoing" },
     structure: { fr: "BIONEXX · Fianarantsoa", en: "BIONEXX · Fianarantsoa" },
     role: {
-      fr: "Carte interactive et centre météo avancé ",
-      en: "Interactive Mapping & Advanced Weather Center ",
+      fr: "Carte interactive, centre météo avancé et assistant IA",
+      en: "Interactive Mapping, Advanced Weather Center & AI Assistant",
     },
     description: {
-      fr: "Visualisation des vastes données multi-filière de Bionexx et développement d'un centre météo avancé de Madagascar pour les études agricoles.",
-      en: "Visualizing extensive multi-sector Bionexx data and developing an advanced Madagascar weather center for agricultural studies.",
+      fr: "Visualisation des vastes données multi-filière de Bionexx, développement d'un centre météo avancé de Madagascar pour les études agricoles et intégration d'une IA conversationnelle à la plateforme.",
+      en: "Visualizing extensive multi-sector Bionexx data, developing an advanced Madagascar weather center for agricultural studies and integrating conversational AI into the platform.",
     },
-    stack: ["Leaflet.js", "PostGIS", "OpenWeatherMap"],
+    stack: ["Leaflet.js", "PostGIS", "OpenWeatherMap", "LLM"],
     enCours: true,
     projets: ["webMapping", "bionexx"],
   },
