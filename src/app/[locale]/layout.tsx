@@ -50,11 +50,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const fr = locale === "fr";
 
   const title = fr
-    ? `${profil.nom} — Développeur Full-Stack | IA · Data · SIG`
-    : `${profil.nom} — Full-Stack Developer | AI · Data · GIS`;
+    ? `${profil.nom} — ${profil.role.fr} | ${profil.discipline.fr}`
+    : `${profil.nom} — ${profil.role.en} | ${profil.discipline.en}`;
   const description = fr
-    ? "Développeur full-stack spécialisé dans les applications web modernes, les systèmes intelligents (IA & NLP), la data et les solutions géospatiales (SIG). Disponible pour opportunités Remote & Relocalisation."
-    : "Full-stack software developer engineering high-performance web systems, intelligent AI/NLP models, data pipelines, and interactive geospatial platforms for global opportunities.";
+    ? "Lead developer full-stack, spécialisé dans les applications web modernes, les systèmes intelligents (IA & NLP), la data et les solutions géospatiales (SIG). Disponible pour opportunités Remote & Relocalisation."
+    : "Full-stack lead developer engineering high-performance web systems, intelligent AI/NLP models, data pipelines, and interactive geospatial platforms for global opportunities.";
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -63,6 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     authors: [{ name: profil.nom }],
     keywords: [
       profil.nom,
+      "Lead Developer",
       "Full-Stack Developer",
       "Software Engineer",
       "AI Developer",
@@ -81,10 +82,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: { en: "/en", fr: "/fr" },
     },
     openGraph: {
-      title: fr ? `${profil.nom} — Développeur Full-Stack` : `${profil.nom} — Full-Stack Developer`,
+      title: `${profil.nom} — ${profil.role[fr ? "fr" : "en"]}`,
       description: fr
-        ? "Portfolio de développeur full-stack, spécialiste IA, Data et SIG."
-        : "Portfolio of Full-Stack Developer, AI, Data & GIS Specialist.",
+        ? "Portfolio de lead developer : full-stack, IA, Data et SIG."
+        : "Portfolio of a lead developer: full-stack, AI, data & GIS.",
       url: `${SITE_URL}/${locale}`,
       siteName: `${profil.nom} Portfolio`,
       locale: fr ? "fr_FR" : "en_US",
@@ -111,7 +112,7 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: profil.nom,
-    jobTitle: "Full-Stack Developer & Software Engineer",
+    jobTitle: "Lead Developer · Full-Stack",
     knowsAbout: [
       "Full-Stack Web Development",
       "Artificial Intelligence & NLP",

@@ -96,8 +96,8 @@ export const profil = {
   cv: "/cv/CV.pdf",
   cvNomFichier: "CV_ONell_Luciano_Rasamiarison.pdf",
   fuseau: "Indian/Antananarivo",
-  role: { fr: "Développeur Full-Stack", en: "Full-Stack Developer" } as Texte,
-  discipline: { fr: "IA · Data · SIG", en: "AI · Data · GIS" } as Texte,
+  role: { fr: "Lead Developer", en: "Lead Developer" } as Texte,
+  discipline: { fr: "Full-Stack · IA · Data · SIG", en: "Full-Stack · AI · Data · GIS" } as Texte,
   localisation: { fr: "Fianarantsoa, Madagascar", en: "Fianarantsoa, Madagascar" } as Texte,
   coordonnees: "21°27′S · 47°05′E",
   fuseauLabel: "UTC+3",
@@ -119,8 +119,8 @@ export const profil = {
     en: "Engineering robust software for complex real-world challenges.",
   } as Texte,
   description: {
-    fr: "Développeur full-stack spécialisé dans la création d'applications web modernes, de systèmes intelligents, de solutions orientées données et d'expériences géospatiales interactives.",
-    en: "Full-stack developer focused on building modern web applications, intelligent systems, data-driven solutions and interactive geospatial experiences.",
+    fr: "Lead developer full-stack, spécialisé dans la création d'applications web modernes, de systèmes intelligents, de solutions orientées données et d'expériences géospatiales interactives.",
+    en: "Full-stack lead developer focused on building modern web applications, intelligent systems, data-driven solutions and interactive geospatial experiences.",
   } as Texte,
   // Les *mots* entre astérisques sont composés en italique.
   manifeste: {
