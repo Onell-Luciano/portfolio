@@ -191,12 +191,70 @@ export const domaineLabel: Record<Domaine, Texte> = {
  * Les valeurs vivent dans globals.css (--dom-*) : une par thème, clair et sombre.
  */
 export const domainesCouleurs: Record<Domaine, string> = {
-  "Full-Stack": "var(--dom-full-stack)", // terracotta
+  "Full-Stack": "var(--dom-full-stack)", // cobalt (le terracotta reste l'accent neutre du site)
   IA: "var(--dom-ia)", // sauge
   GIS: "var(--dom-gis)", // ocre
   Data: "var(--dom-data)", // ardoise
   Mobile: "var(--dom-mobile)", // aubergine
 };
+
+/*  Disciplines  */
+
+export type MotifDiscipline = "neurones" | "donnees" | "pile" | "relief";
+
+export interface Discipline {
+  domaine: Domaine;
+  competence: { titre: Texte; texte: Texte }; // reprise de profil.competences
+  titreLong: Record<Locale, [string, string]>; // titre monumental, sur deux lignes
+  fantome: Texte; // mot géant en arrière-plan
+  motif: MotifDiscipline;
+  technos: string[]; // toujours 4 : aucune discipline n'en montre plus qu'une autre
+  projets: string[]; // toujours 3 ids
+}
+
+/**
+ * Les quatre disciplines, à poids strictement égal :
+ * même structure, même nombre de technos (4) et de projets (3),
+ * même durée d'affichage dans le carrousel.
+ */
+export const disciplines: Discipline[] = [
+  {
+    domaine: "IA",
+    competence: profil.competences[1],
+    titreLong: { fr: ["Intelligence", "Artificielle"], en: ["Artificial", "Intelligence"] },
+    fantome: { fr: "Neurones", en: "Neurons" },
+    motif: "neurones",
+    technos: ["PyTorch", "BERT & LLM Pipelines", "MindSpore", "LLM"],
+    projets: ["nlp", "agrivision", "hotelEco"],
+  },
+  {
+    domaine: "Data",
+    competence: profil.competences[2],
+    titreLong: { fr: ["Data &", "Analytics"], en: ["Data &", "Analytics"] },
+    fantome: { fr: "Signal", en: "Signal" },
+    motif: "donnees",
+    technos: ["Power BI / DAX", "ETL & Web Scraping", "Python", "SQL / PL-SQL"],
+    projets: ["data", "stock", "webMapping"],
+  },
+  {
+    domaine: "Full-Stack",
+    competence: profil.competences[0],
+    titreLong: { fr: ["Ingénierie", "Full-Stack"], en: ["Full-Stack", "Engineering"] },
+    fantome: { fr: "Systèmes", en: "Systems" },
+    motif: "pile",
+    technos: ["React / Next.js", "Node.js / Express", "Spring Boot", "FastAPI"],
+    projets: ["routeMada", "construction", "currency"],
+  },
+  {
+    domaine: "GIS",
+    competence: profil.competences[3],
+    titreLong: { fr: ["Systèmes", "Géospatiaux"], en: ["Geospatial", "Systems"] },
+    fantome: { fr: "Territoire", en: "Territory" },
+    motif: "relief",
+    technos: ["PostgreSQL & PostGIS", "Leaflet.js", "OpenStreetMap API", "GeoJSON"],
+    projets: ["agrivision", "webMapping", "cci"],
+  },
+];
 
 /*  Projets  */
 

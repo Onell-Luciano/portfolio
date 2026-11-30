@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
-import { asLocale, experiences, formations, getProjet, pad } from "@/data/portfolio";
-import { Link } from "@/i18n/navigation";
+import { asLocale, experiences, formations, pad } from "@/data/portfolio";
+import { TambourExperiences } from "./tambour-experiences";
 
 export function Parcours() {
   const t = useTranslations("parcours");
@@ -13,39 +13,9 @@ export function Parcours() {
         <h3 id="parcours-experience" className="label text-sage">
           {t("experience")} <sup className="tabular-nums">{pad(experiences.length)}</sup>
         </h3>
-        <ol className="mt-6">
-          {experiences.map((e) => (
-            <li key={e.id} className="grid gap-y-3 border-t border-rule py-6 md:grid-cols-12 md:gap-x-8 md:py-7">
-              <p className={`label pt-1 md:col-span-2 ${e.enCours ? "text-accent-ink" : "text-ink-soft"}`}>{e.periode[locale]}</p>
-              <div className="md:col-span-4">
-                <p className="font-serif text-[clamp(1.2rem,1.5vw,1.45rem)] leading-[1.2] tracking-[-0.01em]">{e.role[locale]}</p>
-                <p className="mt-1.5 text-sm text-sage">{e.structure[locale]}</p>
-              </div>
-              <div className="md:col-span-4">
-                <p className="text-sm leading-relaxed text-ink-soft">{e.description[locale]}</p>
-                <p className="label mt-3 text-ink-soft">{e.stack.join(" · ")}</p>
-              </div>
-              <ul className="space-y-1.5 text-[0.95rem] md:col-span-2 md:text-right">
-                {e.projets.map((id) => {
-                  const p = getProjet(id);
-                  if (!p) return null;
-                  return (
-                    <li key={id}>
-                      <Link
-                        href={`/projets/${id}`}
-                        transitionTypes={["nav-forward"]}
-                        className="draw-underline font-serif italic hover:text-accent-ink"
-                      >
-                        <span className="sr-only">{t("seeProject")} : </span>
-                        {pad(p.numero)} {p.titre[locale]}&nbsp;<span aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-6">
+          <TambourExperiences />
+        </div>
       </section>
 
       {/* Formation */}

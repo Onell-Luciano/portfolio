@@ -15,7 +15,8 @@
     "cv": "CV",
     "themeSombre": "Dark theme",
     "themeVersSombre": "Switch to dark theme",
-    "themeVersClair": "Switch to light theme"
+    "themeVersClair": "Switch to light theme",
+    "disciplines": "Disciplines"
   },
   "hero": {
     "localTime": "Local time",
@@ -28,9 +29,26 @@
     "portraitAlt": "Portrait of {name}",
     "caption": "Fianarantsoa · Madagascar"
   },
+  "disciplines": {
+    "title": "Four disciplines, in equal measure.",
+    "carrousel": "Disciplines",
+    "diapositive": "discipline",
+    "discipline": "Discipline",
+    "repere": "Milestone",
+    "outils": "Key tools",
+    "projets": "Signature projects",
+    "croisements": "Crossovers",
+    "precedent": "Previous discipline",
+    "suivant": "Next discipline",
+    "pause": "Pause",
+    "lecture": "Play"
+  },
   "cas": {
     "title": "What I've built.",
-    "read": "Read the case study"
+    "read": "Read the case study",
+    "precedent": "Previous project",
+    "suivant": "Next project",
+    "indice": "Drag · arrow keys · click the centre card to open it"
   },
   "index": {
     "title": "An atlas of the work.",
@@ -57,13 +75,22 @@
     "title": "With which tools.",
     "intro": "{count} technologies, {groups} families.",
     "legende": "Legend — inventory",
-    "resume": "{count} technologies · {groups} families"
+    "resume": "{count} technologies · {groups} families",
+    "anneau": "Technology families",
+    "centre": "Stack",
+    "technos": "tools",
+    "familles": "families",
+    "indice": "Spin the ring or pick a family",
+    "precedent": "Previous family",
+    "suivant": "Next family"
   },
   "parcours": {
     "title": "Where I come from.",
     "experience": "Experience",
     "education": "Education",
-    "seeProject": "See project"
+    "seeProject": "See project",
+    "indice": "Scroll to spin",
+    "index": "Experience index"
   },
   "contact": {
     "title": "Write to me.",

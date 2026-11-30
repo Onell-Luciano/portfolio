@@ -1,5 +1,19 @@
+"use client";
+
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  type AnimationPlaybackControls,
+} from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { asLocale, nombreTechnos, niveauLabel, niveaux, pad, technologies } from "@/data/portfolio";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { asLocale, nombreTechnos, niveauLabel, niveaux, pad, projets, technologies } from "@/data/portfolio";
+import { Fleche } from "./carrousel-courbe";
+import { EASE_SIGNATURE } from "./reveal-mask";
 
 /** Symboles cartographiques, un par famille, dans l'ordre des données. */
 const FORMES = ["cercle", "carre", "triangle", "losange", "etoile", "croix"] as const;
@@ -19,14 +33,122 @@ function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: st
   );
 }
 
+const N = technologies.length;
+const RESSORT = { type: "spring", stiffness: 150, damping: 24 } as const;
+const ANNEE = `’${String(Math.max(...projets.map((p) => p.annee))).slice(2)}`;
+const boucle = (x: number, n: number) => ((((x + n / 2) % n) + n) % n) - n / 2;
+
 /**
- * Inventaire en légende de carte : chaque famille est une entrée
- * de légende avec son symbole ; toutes les technologies sont listées,
+ * Inventaire en anneau : les six familles sont les six faces d'un hexagone
+ * qui tourne (glisser, cliquer une face, flèches ou index). La famille
+ * placée en haut est détaillée à côté, toutes ses technologies listées
  * avec leur niveau quand il est connu (aucun niveau n'est déduit).
  */
 export function InventaireTechnos() {
   const t = useTranslations("inventaire");
   const locale = asLocale(useLocale());
+  const reduce = useReducedMotion();
+
+  const pos = useMotionValue(0);
+  const anneau = useRef<HTMLDivElement>(null);
+  const cartes = useRef<(HTMLButtonElement | null)[]>([]);
+  const anim = useRef<AnimationPlaybackControls | null>(null);
+  const [cote, setCote] = useState(0);
+  const [actif, setActif] = useState(0);
+  const actifRef = useRef(0);
+
+  useLayoutEffect(() => {
+    const el = anneau.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setCote(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const dessiner = useCallback(
+    (p: number) => {
+      if (!cote) return;
+      const rayon = cote * (cote < 520 ? 0.37 : 0.355);
+      for (let i = 0; i < N; i++) {
+        const el = cartes.current[i];
+        if (!el) continue;
+        const a = (boucle(i - p, N) * 2 * Math.PI) / N; // 0 = en haut
+        const x = rayon * Math.sin(a);
+        const y = -rayon * Math.cos(a);
+        // Les faces suivent l'hexagone sans jamais passer tête en bas
+        const r = 69.3 * Math.sin(2 * a);
+        const face = Math.max(0, Math.cos(a));
+        const s = 0.9 + 0.22 * face ** 4;
+        el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) perspective(800px) rotateX(${(16 + 10 * (1 - face)).toFixed(1)}deg) scale(${s.toFixed(3)})`;
+        el.style.opacity = String(0.55 + 0.45 * ((Math.cos(a) + 1) / 2) ** 1.5);
+        el.style.zIndex = String(Math.round(face * 10));
+      }
+    },
+    [cote],
+  );
+
+  useEffect(() => dessiner(pos.get()), [dessiner, pos]);
+  useMotionValueEvent(pos, "change", (p) => {
+    dessiner(p);
+    const i = ((Math.round(p) % N) + N) % N;
+    if (i !== actifRef.current) {
+      actifRef.current = i;
+      setActif(i);
+    }
+  });
+
+  const vers = (cible: number) => {
+    anim.current?.stop();
+    anim.current = animate(pos, cible, reduce ? { duration: 0 } : RESSORT);
+  };
+  const allerA = (i: number) => {
+    const p = pos.get();
+    vers(Math.round(p + boucle(i - p, N)));
+  };
+
+  // Glisser : l'anneau suit l'angle du pointeur autour du centre
+  const glisse = useRef<{ a: number; p: number; carte: number | null; bouge: boolean } | null>(null);
+  const angle = (e: PointerEvent) => {
+    const r = anneau.current!.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+  };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    anim.current?.stop();
+    const carte = (e.target as HTMLElement).closest<HTMLElement>("[data-carte]")?.dataset.carte;
+    glisse.current = { a: angle(e), p: pos.get(), carte: carte ? Number(carte) : null, bouge: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const s = glisse.current;
+    if (!s) return;
+    let da = angle(e) - s.a;
+    if (da > Math.PI) da -= 2 * Math.PI;
+    if (da < -Math.PI) da += 2 * Math.PI;
+    if (Math.abs(da) > 0.04) s.bouge = true;
+    if (s.bouge) pos.set(s.p - (da * N) / (2 * Math.PI));
+  };
+  const onUp = () => {
+    const s = glisse.current;
+    glisse.current = null;
+    if (!s) return;
+    if (!s.bouge) {
+      if (s.carte !== null) allerA(s.carte);
+      return;
+    }
+    const elan = Math.max(-1.5, Math.min(1.5, pos.getVelocity() * 0.2));
+    vers(Math.round(pos.get() + elan));
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") allerA(actifRef.current + 1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") allerA(actifRef.current - 1);
+    else return;
+    e.preventDefault();
+  };
+
+  const groupe = technologies[actif];
+  const forme = FORMES[actif % FORMES.length];
+  const avecNiveaux = groupe.items.some((item) => niveaux[item]);
 
   return (
     <div className="carte-papier border border-carte-trait/40">
@@ -36,31 +158,134 @@ export function InventaireTechnos() {
         <p className="text-ink-soft">{t("resume", { count: nombreTechnos, groups: technologies.length })}</p>
       </div>
 
-      <div className="grid gap-x-10 gap-y-12 px-5 py-8 sm:grid-cols-2 md:px-8 md:py-10 lg:grid-cols-3">
-        {technologies.map((groupe, gi) => {
-          const forme = FORMES[gi % FORMES.length];
-          const avecNiveaux = groupe.items.some((item) => niveaux[item]);
-          return (
-            <section key={groupe.categorie.en} aria-labelledby={`techno-${gi}`}>
-              <h3 id={`techno-${gi}`} className="flex items-center gap-2.5 text-carte-secondaire">
+      <div className="grid gap-y-10 px-5 py-8 md:px-8 md:py-10 lg:grid-cols-12 lg:gap-x-10">
+        {/* L'anneau */}
+        <div role="region" aria-roledescription="carousel" aria-label={t("anneau")} className="lg:col-span-7">
+          <div
+            ref={anneau}
+            tabIndex={0}
+            onKeyDown={onKey}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            className="relative mx-auto aspect-square w-full max-w-[44rem] cursor-grab touch-pan-y select-none outline-offset-8 active:cursor-grabbing"
+          >
+            {/* Repères de géomètre */}
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full text-carte-trait">
+              <circle cx={50} cy={50} r={35.5} fill="none" stroke="currentColor" strokeOpacity={0.12} strokeDasharray="0.4 1.2" strokeWidth={0.25} />
+              <circle cx={50} cy={50} r={14} fill="none" stroke="currentColor" strokeOpacity={0.1} strokeWidth={0.2} />
+              <path d="M50 2v6M50 92v6M2 50h6M92 50h6" stroke="currentColor" strokeOpacity={0.3} strokeWidth={0.25} />
+            </svg>
+
+            {/* Centre */}
+            <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
+              <div>
+                <p className="font-sans text-[clamp(0.85rem,2.4vw,1.6rem)] font-semibold uppercase tracking-[-0.01em]">
+                  {t("centre")} {ANNEE}
+                </p>
+                <p className="coord mt-1 hidden uppercase text-ink-soft sm:block">
+                  {pad(nombreTechnos)} {t("technos")} · {pad(N)} {t("familles")}
+                </p>
+              </div>
+            </div>
+
+            {technologies.map((g, i) => {
+              const f = FORMES[i % FORMES.length];
+              return (
+                <button
+                  key={g.categorie.en}
+                  ref={(el) => {
+                    cartes.current[i] = el;
+                  }}
+                  type="button"
+                  data-carte={i}
+                  tabIndex={-1}
+                  aria-label={`${g.categorie[locale]} (${g.items.length})`}
+                  className={`absolute left-1/2 top-1/2 flex aspect-[4/3] w-[27%] flex-col overflow-hidden border bg-paper p-2.5 text-left shadow-[0_18px_40px_-24px_var(--ombre)] transition-colors duration-300 sm:w-[27%] sm:p-3.5 ${
+                    i === actif ? "border-ink" : "border-carte-trait/30"
+                  }`}
+                  style={{ transform: "translate(-50%, -50%)", opacity: 0 }}
+                >
+                  <span className="flex items-center justify-between gap-2 text-carte-secondaire">
+                    <Symbole forme={f} className="size-3" />
+                    <span className="coord text-ink-soft">{pad(g.items.length)}</span>
+                  </span>
+                  <span className="mt-1.5 font-serif text-[clamp(0.68rem,1.5vw,1.15rem)] leading-tight text-ink">{g.categorie[locale]}</span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 hidden overflow-hidden text-[0.62rem] leading-[1.45] text-ink-soft [mask-image:linear-gradient(#000_60%,transparent)] sm:block"
+                  >
+                    {g.items.join(" · ")}
+                  </span>
+                  <span aria-hidden="true" className="coord mt-auto hidden pt-1 text-[0.55rem] uppercase text-ink-soft sm:block">
+                    Fam. {pad(i + 1)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <p className="coord uppercase text-ink-soft">{t("indice")}</p>
+            <div className="flex gap-2">
+              <Fleche label={t("precedent")} onClick={() => allerA(actifRef.current - 1)}>
+                ←
+              </Fleche>
+              <Fleche label={t("suivant")} onClick={() => allerA(actifRef.current + 1)}>
+                →
+              </Fleche>
+            </div>
+          </div>
+        </div>
+
+        {/* Index des familles + détail de la famille en tête */}
+        <div className="lg:col-span-5">
+          <ol className="coord flex flex-wrap gap-x-5 gap-y-2 uppercase lg:flex-col lg:items-end lg:gap-y-1.5">
+            {technologies.map((g, i) => (
+              <li key={g.categorie.en}>
+                <button
+                  type="button"
+                  onClick={() => allerA(i)}
+                  aria-current={i === actif ? "true" : undefined}
+                  className={`draw-underline pb-0.5 transition-colors ${i === actif ? "text-ink" : "text-ink-soft hover:text-ink"}`}
+                  style={i === actif ? { backgroundSize: "100% 1px" } : undefined}
+                >
+                  {pad(i + 1)} {g.categorie[locale]}
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.section
+              key={actif}
+              aria-labelledby="techno-actif"
+              aria-live="polite"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: EASE_SIGNATURE }}
+              className="mt-10 border-t border-carte-trait/25 pt-6"
+            >
+              <h3 id="techno-actif" className="flex items-center gap-2.5 text-carte-secondaire">
                 <Symbole forme={forme} className="size-3.5" />
                 <span className="label">{groupe.categorie[locale]}</span>
                 <span className="coord text-ink-soft">({pad(groupe.items.length)})</span>
               </h3>
-              {groupe.note && <p className="mt-2 max-w-[36ch] text-sm text-ink-soft">{groupe.note[locale]}</p>}
+              {groupe.note && <p className="mt-2 max-w-[42ch] text-sm text-ink-soft">{groupe.note[locale]}</p>}
 
-              <ul className={`tech-list mt-4 ${avecNiveaux ? "" : "border-t border-carte-trait/15 pt-1"}`}>
+              <ul
+                className={`tech-list mt-4 ${avecNiveaux ? "" : "columns-2 gap-x-6 border-t border-carte-trait/15 pt-1"}`}
+              >
                 {groupe.items.map((item) => {
                   const niveau = niveaux[item];
                   return (
                     <li
                       key={item}
-                      className={`tech flex items-baseline gap-2.5 py-1 ${niveau === "expert" ? "text-accent-ink" : "text-ink"}`}
+                      className={`tech flex break-inside-avoid items-baseline gap-2.5 py-1 ${niveau === "expert" ? "text-accent-ink" : "text-ink"}`}
                     >
                       <Symbole forme={forme} className="size-2 self-center text-carte-secondaire" />
-                      <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>
-                        {item}
-                      </span>
+                      <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>{item}</span>
                       {niveau && (
                         <>
                           {/* Points de conduite, comme dans un index d'atlas */}
@@ -72,9 +297,26 @@ export function InventaireTechnos() {
                   );
                 })}
               </ul>
-            </section>
-          );
-        })}
+            </motion.section>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Inventaire complet pour les lecteurs d'écran : rien ne dépend de la rotation */}
+      <div className="sr-only">
+        {technologies.map((g) => (
+          <section key={g.categorie.en}>
+            <h3>{g.categorie[locale]}</h3>
+            <ul>
+              {g.items.map((item) => (
+                <li key={item}>
+                  {item}
+                  {niveaux[item] ? ` — ${niveauLabel[niveaux[item]][locale]}` : ""}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );

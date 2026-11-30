@@ -43,26 +43,7 @@ export function Methode() {
         ))}
       </dl>
 
-      {/* Domaines de compétence */}
-      <section aria-labelledby="methode-domaines" className="mt-section grid gap-y-8 md:grid-cols-12 md:gap-x-8">
-        <h3 id="methode-domaines" className="label text-sage md:col-span-2">
-          {t("capabilities")}
-        </h3>
-        <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-10 lg:grid-cols-4">
-          {profil.competences.map((c, i) => (
-            <li key={c.titre.en}>
-              <p className="font-serif text-2xl leading-tight">
-                <span className="mr-2 text-base italic text-ink-soft">{String.fromCharCode(97 + i)}.</span>
-                {c.titre[locale]}
-              </p>
-              <p className="mt-3 text-ink-soft">{c.texte[locale]}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="max-w-[65ch] font-serif text-xl italic text-ink-soft md:col-span-10 md:col-start-3">
-          {profil.vision[locale]}
-        </p>
-      </section>
+      {/* Les domaines de compétence et la vision vivent dans la section Disciplines */}
 
       {/* Façon de travailler */}
       <section aria-labelledby="methode-soft" className="mt-section grid gap-y-8 border-t border-rule pt-10 md:grid-cols-12 md:gap-x-8">

@@ -34,7 +34,7 @@
   --space-carte: clamp(4rem, 10vh, 8rem);
 
   /* Teintes des domaines (points, légende, parallèles) */
-  --dom-full-stack: #c8552f;
+  --dom-full-stack: #2b4f9e;
   --dom-ia: #3d5a50;
   --dom-gis: #9a6c0a;
   --dom-data: #4a5568;
@@ -68,7 +68,7 @@
     --carte-accent: #e2774f;
     --carte-secondaire: #8fb5a6;
     --carte-grille: rgba(236, 231, 220, 0.07);
-    --dom-full-stack: #e2774f;
+    --dom-full-stack: #86a6e8;
     --dom-ia: #6fae95;
     --dom-gis: #d6a93a;
     --dom-data: #97a6c0;
@@ -96,7 +96,7 @@
   --carte-accent: #e2774f;
   --carte-secondaire: #8fb5a6;
   --carte-grille: rgba(236, 231, 220, 0.07);
-  --dom-full-stack: #e2774f;
+  --dom-full-stack: #86a6e8;
   --dom-ia: #6fae95;
   --dom-gis: #d6a93a;
   --dom-data: #97a6c0;
@@ -558,6 +558,196 @@ html.vt-theme::view-transition-new(root) {
 @keyframes vt-from-above {
   from {
     transform: translateY(-24px);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Carrousels
+   ────────────────────────────────────────────────────────────── */
+
+/* Bande « nuit » des disciplines : toujours sombre, dans les deux thèmes,
+   avec les teintes de domaine du thème sombre (contrastes ≥ 5.9:1). */
+.bande-nuit {
+  --bn-fond: #0c0b0a;
+  --bn-encre: #ece7dc;
+  --bn-doux: #a49f94;
+  --bn-trait: rgba(236, 231, 220, 0.14);
+  background-color: var(--bn-fond);
+  background-image: var(--bruit-nuit);
+  color: var(--bn-encre);
+  --bruit-nuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bande-nuit ::selection {
+  background: var(--d, #e2774f);
+  color: var(--bn-fond);
+}
+/* Fines lignes de balayage, à peine visibles */
+.balayage {
+  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+}
+
+/* Mot fantôme géant qui dérive derrière le titre */
+.fantome {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 231, 220, 0.11);
+  animation: derive 38s linear infinite;
+}
+@keyframes derive {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Glitch : deux copies du texte (attr data-texte) décalées en tranches,
+   teintées par la couleur de la discipline, le temps d'un changement. */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-texte);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.glitch-actif {
+  animation: glitch-base 700ms var(--ease-signature) both;
+}
+.glitch-actif::before {
+  color: var(--d);
+  animation: glitch-a 700ms steps(1, end) both;
+}
+.glitch-actif::after {
+  color: #9fd8ff;
+  animation: glitch-b 700ms steps(1, end) both;
+}
+@keyframes glitch-base {
+  0% {
+    opacity: 0;
+    transform: translateX(-4%) skewX(-12deg);
+    filter: blur(10px);
+    text-shadow: 30px 0 rgba(236, 231, 220, 0.4), -30px 0 rgba(236, 231, 220, 0.25);
+  }
+  35% {
+    opacity: 1;
+    filter: blur(2px);
+    text-shadow: 8px 0 rgba(236, 231, 220, 0.3), -8px 0 rgba(236, 231, 220, 0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    text-shadow: none;
+  }
+}
+@keyframes glitch-a {
+  0% {
+    opacity: 1;
+    clip-path: inset(10% 0 62% 0);
+    transform: translate(-14px, -2px);
+  }
+  15% {
+    clip-path: inset(55% 0 18% 0);
+    transform: translate(10px, 1px);
+  }
+  30% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(-6px, 0);
+  }
+  45% {
+    clip-path: inset(78% 0 4% 0);
+    transform: translate(5px, 0);
+  }
+  60% {
+    clip-path: inset(4% 0 82% 0);
+    transform: translate(-3px, 0);
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glitch-b {
+  0% {
+    opacity: 0.9;
+    clip-path: inset(60% 0 12% 0);
+    transform: translate(12px, 1px);
+  }
+  20% {
+    clip-path: inset(12% 0 70% 0);
+    transform: translate(-9px, 0);
+  }
+  40% {
+    clip-path: inset(42% 0 34% 0);
+    transform: translate(7px, -1px);
+  }
+  55% {
+    clip-path: inset(88% 0 2% 0);
+    transform: translate(-4px, 0);
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Barre de progression des onglets : l'animation *est* la minuterie
+   (sa fin fait avancer le carrousel), et se met en pause avec lui. */
+.progression {
+  transform-origin: left;
+  animation: progression var(--duree, 7s) linear both;
+}
+.progression[data-pause="true"] {
+  animation-play-state: paused;
+}
+@keyframes progression {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Motifs de discipline : les traits se dessinent à l'arrivée */
+.motif-trace {
+  stroke-dasharray: 1000;
+  animation: trace 2.2s var(--ease-signature) calc(var(--i, 0) * 40ms) both;
+}
+.motif-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: motif-pulse 2.8s ease-in-out calc(var(--i, 0) * 180ms) infinite;
+}
+@keyframes motif-pulse {
+  50% {
+    transform: scale(1.8);
+    opacity: 0.45;
+  }
+}
+
+/* Scènes 3D des carrousels */
+.scene-3d {
+  transform-style: preserve-3d;
+}
+.face-3d {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fantome,
+  .motif-pulse {
+    animation: none;
+  }
+  .glitch-actif,
+  .glitch-actif::before,
+  .glitch-actif::after {
+    animation: none;
+  }
+  .motif-trace {
+    animation: none;
   }
 }
 

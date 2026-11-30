@@ -11,7 +11,7 @@ import { ProfilAltitude } from "./profil-altitude";
 import { EASE_SIGNATURE } from "./reveal-mask";
 import { ThemeToggle } from "./theme-toggle";
 
-export const SECTIONS = ["cas", "index", "methode", "inventaire", "parcours", "contact"] as const;
+export const SECTIONS = ["disciplines", "cas", "index", "methode", "inventaire", "parcours", "contact"] as const;
 export type Section = (typeof SECTIONS)[number];
 const AUCUNE_SECTION: readonly Section[] = []; // stable : pas de nouveau tableau à chaque rendu
 

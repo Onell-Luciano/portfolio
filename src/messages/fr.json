@@ -15,7 +15,8 @@
     "cv": "CV",
     "themeSombre": "Thème sombre",
     "themeVersSombre": "Passer au thème sombre",
-    "themeVersClair": "Passer au thème clair"
+    "themeVersClair": "Passer au thème clair",
+    "disciplines": "Disciplines"
   },
   "hero": {
     "localTime": "Heure locale",
@@ -28,9 +29,26 @@
     "portraitAlt": "Portrait de {name}",
     "caption": "Fianarantsoa · Madagascar"
   },
+  "disciplines": {
+    "title": "Quatre disciplines, à parts égales.",
+    "carrousel": "Disciplines",
+    "diapositive": "discipline",
+    "discipline": "Discipline",
+    "repere": "Repère",
+    "outils": "Outils clés",
+    "projets": "Projets signatures",
+    "croisements": "Croisements",
+    "precedent": "Discipline précédente",
+    "suivant": "Discipline suivante",
+    "pause": "Pause",
+    "lecture": "Lecture"
+  },
   "cas": {
     "title": "Ce que j'ai construit.",
-    "read": "Lire l'étude de cas"
+    "read": "Lire l'étude de cas",
+    "precedent": "Projet précédent",
+    "suivant": "Projet suivant",
+    "indice": "Glissez · flèches du clavier · cliquez la carte centrale pour l'ouvrir"
   },
   "index": {
     "title": "L’atlas des projets.",
@@ -57,13 +75,22 @@
     "title": "Avec quels outils.",
     "intro": "{count} technologies, {groups} familles.",
     "legende": "Légende — inventaire",
-    "resume": "{count} technologies · {groups} familles"
+    "resume": "{count} technologies · {groups} familles",
+    "anneau": "Familles de technologies",
+    "centre": "Stack",
+    "technos": "technos",
+    "familles": "familles",
+    "indice": "Faites tourner l'anneau ou choisissez une famille",
+    "precedent": "Famille précédente",
+    "suivant": "Famille suivante"
   },
   "parcours": {
     "title": "D'où je viens.",
     "experience": "Expérience",
     "education": "Formation",
-    "seeProject": "Voir le projet"
+    "seeProject": "Voir le projet",
+    "indice": "Défilez pour faire tourner",
+    "index": "Index des expériences"
   },
   "contact": {
     "title": "Écrivez-moi.",

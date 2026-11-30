@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Colophon } from "@/components/editorial/colophon";
 import { Contact } from "@/components/editorial/contact";
+import { Disciplines } from "@/components/editorial/disciplines";
 import { EtudesDeCas } from "@/components/editorial/etudes-de-cas";
 import { Header } from "@/components/editorial/header";
 import { HeroTypographique } from "@/components/editorial/hero-typographique";
@@ -22,7 +23,8 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
 }
 
 /**
- * Ordre de lecture pensé pour 30 secondes : le portrait, puis le travail
+ * Ordre de lecture pensé pour 30 secondes : le portrait, les quatre disciplines
+ * à parts égales, puis le travail
  * (études de cas, index), la méthode, les outils et le parcours.
  * Les phrases d'accroche d'origine sont réparties une par section.
  */
@@ -36,11 +38,12 @@ function Accueil() {
       <main id="contenu">
         <HeroTypographique />
         <PortraitProfil />
+        <Disciplines numero="01" />
 
         <section id="cas" aria-labelledby="cas-title" className="px-page py-section-lg">
           <SectionHeading
             id="cas-title"
-            numero="01"
+            numero="02"
             label={t("nav.cas")}
             title={t("cas.title")}
             intro={profil.accroche[l]}
@@ -54,7 +57,7 @@ function Accueil() {
         <section id="index" aria-labelledby="index-title" className="px-page py-carte">
           <SectionHeading
             id="index-title"
-            numero="02"
+            numero="03"
             label={t("nav.index")}
             title={t("index.title")}
             intro={t("index.intro", { count: projets.length })}
@@ -65,7 +68,7 @@ function Accueil() {
         </section>
 
         <section id="methode" aria-labelledby="methode-title" className="px-page py-section-lg">
-          <SectionHeading id="methode-title" numero="03" label={t("nav.methode")} title={t("methode.title")} />
+          <SectionHeading id="methode-title" numero="04" label={t("nav.methode")} title={t("methode.title")} />
           <div className="mt-12 md:mt-16">
             <Methode />
           </div>
@@ -74,7 +77,7 @@ function Accueil() {
         <section id="inventaire" aria-labelledby="inventaire-title" className="px-page py-section">
           <SectionHeading
             id="inventaire-title"
-            numero="04"
+            numero="05"
             label={t("nav.inventaire")}
             title={t("inventaire.title")}
             intro={profil.statement[l]}
@@ -87,7 +90,7 @@ function Accueil() {
         <section id="parcours" aria-labelledby="parcours-title" className="px-page py-section">
           <SectionHeading
             id="parcours-title"
-            numero="05"
+            numero="06"
             label={t("nav.parcours")}
             title={t("parcours.title")}
             intro={profil.ambition[l]}
@@ -98,7 +101,7 @@ function Accueil() {
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="px-page py-section-lg">
-          <SectionHeading id="contact-title" numero="06" label={t("nav.contact")} title={t("contact.title")} taille="lg" />
+          <SectionHeading id="contact-title" numero="07" label={t("nav.contact")} title={t("contact.title")} taille="lg" />
           <div className="mt-12 md:mt-16">
             <Contact />
           </div>
