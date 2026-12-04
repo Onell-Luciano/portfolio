@@ -72,7 +72,7 @@ export function ThemeToggle() {
       aria-label={t("themeSombre")}
       aria-pressed={theme === null ? undefined : theme === "dark"}
       title={theme === "dark" ? t("themeVersClair") : t("themeVersSombre")}
-      className="group -my-2 grid size-9 shrink-0 self-center place-items-center text-ink-soft transition-colors hover:text-ink"
+      className="group bouton-icone size-10 text-ink-soft hover:text-ink"
     >
       {/* Un horizon : en sombre, le soleil se couche derrière et la lune se lève ; l'inverse en clair */}
       <svg

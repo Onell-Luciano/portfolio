@@ -112,7 +112,7 @@ export function IndexProjetsListe({ locale, filtre }: { locale: Locale; filtre: 
                 transitionTypes={["nav-forward"]}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setActif(p.id)}
                 onFocus={() => setActif(null)}
-                className="group grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 gap-y-1.5 py-5 outline-offset-0 md:grid-cols-[3rem_auto_minmax(2rem,1fr)_11rem_3.5rem] md:gap-x-6 md:py-6"
+                className="group -mx-3 grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 gap-y-1.5 rounded-[var(--r-lg)] px-3 py-5 outline-offset-0 transition-[background-color,box-shadow] duration-300 hover:bg-[var(--verre-fond-fort)] hover:shadow-[inset_0_1px_0_var(--verre-reflet),0_0_0_0.5px_var(--verre-trait),var(--verre-ombre)] md:-mx-5 md:px-5 md:grid-cols-[3rem_auto_minmax(2rem,1fr)_11rem_3.5rem] md:gap-x-6 md:py-6"
               >
                 <span className="label tabular-nums text-ink-soft transition-colors group-hover:text-accent-ink group-focus-visible:text-accent-ink">
                   {pad(p.numero)}
@@ -151,7 +151,7 @@ export function IndexProjetsListe({ locale, filtre }: { locale: Locale; filtre: 
             transition={{ duration: 0.2 }}
             className={`w-[clamp(18rem,26vw,28rem)] transition-transform duration-500 ease-signature ${ANCRAGE_CLASSES[ancrage]}`}
           >
-            <div className="relative aspect-16/10 shadow-[0_24px_60px_-30px_var(--ombre)]">
+            <div className="relative aspect-16/10 overflow-hidden rounded-[var(--r-lg)] shadow-[0_0_0_0.5px_var(--verre-trait),var(--verre-ombre-haute)]">
               {projets.map((p) => (
                 <motion.div
                   key={p.id}

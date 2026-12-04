@@ -119,7 +119,7 @@ export function TambourExperiences() {
                         ref={(el) => {
                           cartes.current[i] = el;
                         }}
-                        className="face-3d absolute overflow-hidden border border-rule bg-paper shadow-[0_24px_50px_-30px_var(--ombre)]"
+                        className="face-3d absolute overflow-hidden rounded-[var(--r-xl)] border border-[color:var(--verre-bord)] bg-paper shadow-[inset_0_1px_0_var(--verre-reflet),0_0_0_0.5px_var(--verre-trait),var(--verre-ombre-haute)]"
                         style={{ width: largeur, height: hauteur, left: -largeur / 2, top: -hauteur / 2, visibility: "hidden" }}
                       >
                         {visuel ? (
@@ -139,7 +139,7 @@ export function TambourExperiences() {
                               </span>
                               <span className="flex gap-1.5 pt-1">
                                 {projet?.domaines.map((d) => (
-                                  <span key={d} className="inline-block size-2.5" style={{ background: domainesCouleurs[d] }} />
+                                  <span key={d} className="inline-block size-2.5 rounded-full" style={{ background: domainesCouleurs[d] }} />
                                 ))}
                               </span>
                             </div>
@@ -149,7 +149,7 @@ export function TambourExperiences() {
                             </div>
                           </div>
                         )}
-                        <p className="coord absolute inset-x-0 bottom-0 truncate bg-paper/90 px-3 py-1.5 uppercase text-ink-soft backdrop-blur-sm">
+                        <p className="coord verre absolute inset-x-2 bottom-2 truncate rounded-full px-3.5 py-1.5 uppercase text-ink-soft">
                           {x.structure[locale]}
                         </p>
                       </div>
@@ -212,8 +212,7 @@ export function TambourExperiences() {
                       type="button"
                       onClick={() => allerA(i)}
                       aria-current={i === actif ? "step" : undefined}
-                      className={`draw-underline max-w-full truncate pb-0.5 transition-colors ${i === actif ? "text-ink" : "text-ink-soft hover:text-ink"}`}
-                      style={i === actif ? { backgroundSize: "100% 1px" } : undefined}
+                      className={`max-w-full truncate rounded-full px-3 py-1 transition-colors duration-300 ${i === actif ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink"}`}
                     >
                       {nomCourt(x.role[locale])} <span className="tabular-nums">{pad(i + 1)}</span>
                     </button>
@@ -229,8 +228,8 @@ export function TambourExperiences() {
               <span aria-hidden="true">↓ </span>
               {t("indice")}
             </p>
-            <div aria-hidden="true" className="h-px flex-1 bg-rule">
-              <motion.div className="h-px origin-left bg-ink" style={{ transform: avancement }} />
+            <div aria-hidden="true" className="h-[3px] flex-1 overflow-hidden rounded-full bg-rule">
+              <motion.div className="h-full origin-left rounded-full bg-ink" style={{ transform: avancement }} />
             </div>
             <p className="coord shrink-0 tabular-nums text-ink-soft">
               {pad(actif + 1)} / {pad(N)}

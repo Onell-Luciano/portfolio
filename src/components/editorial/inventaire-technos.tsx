@@ -151,7 +151,7 @@ export function InventaireTechnos() {
   const avecNiveaux = groupe.items.some((item) => niveaux[item]);
 
   return (
-    <div className="carte-papier border border-carte-trait/40">
+    <div className="carte-papier overflow-hidden rounded-[var(--r-xl)] border border-carte-trait/25 shadow-[inset_0_1px_0_var(--verre-reflet),var(--verre-ombre)]">
       {/* En-tête de légende */}
       <div className="coord flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-carte-trait/25 px-5 py-3 uppercase md:px-8">
         <p className="text-ink">{t("legende")}</p>
@@ -202,8 +202,8 @@ export function InventaireTechnos() {
                   data-carte={i}
                   tabIndex={-1}
                   aria-label={`${g.categorie[locale]} (${g.items.length})`}
-                  className={`absolute left-1/2 top-1/2 flex aspect-[4/3] w-[27%] flex-col overflow-hidden border bg-paper p-2.5 text-left shadow-[0_18px_40px_-24px_var(--ombre)] transition-colors duration-300 sm:w-[27%] sm:p-3.5 ${
-                    i === actif ? "border-ink" : "border-carte-trait/30"
+                  className={`absolute left-1/2 top-1/2 flex aspect-[4/3] w-[27%] flex-col overflow-hidden rounded-[var(--r-md)] border bg-paper p-2.5 text-left shadow-[inset_0_1px_0_var(--verre-reflet),var(--verre-ombre-haute)] transition-colors duration-300 sm:w-[27%] sm:p-3.5 ${
+                    i === actif ? "border-ink" : "border-[color:var(--verre-bord)]"
                   }`}
                   style={{ transform: "translate(-50%, -50%)", opacity: 0 }}
                 >
@@ -247,8 +247,7 @@ export function InventaireTechnos() {
                   type="button"
                   onClick={() => allerA(i)}
                   aria-current={i === actif ? "true" : undefined}
-                  className={`draw-underline pb-0.5 transition-colors ${i === actif ? "text-ink" : "text-ink-soft hover:text-ink"}`}
-                  style={i === actif ? { backgroundSize: "100% 1px" } : undefined}
+                  className={`rounded-full px-3 py-1 transition-colors duration-300 ${i === actif ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink"}`}
                 >
                   {pad(i + 1)} {g.categorie[locale]}
                 </button>

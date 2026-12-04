@@ -195,7 +195,7 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
       <figure aria-labelledby={`${masqueId}-legende`} className="m-0">
         <div
           ref={cadreRef}
-          className={`carte carte-papier relative aspect-4/5 overflow-hidden border border-carte-trait/40 md:aspect-16/10 ${
+          className={`carte carte-papier relative aspect-4/5 overflow-hidden rounded-[var(--r-xl)] border border-carte-trait/25 shadow-[inset_0_1px_0_var(--verre-reflet),var(--verre-ombre)] md:aspect-16/10 ${
             vu ? "carte-vue" : ""
           }`}
           style={{ "--debut": `${DEBUT_ITINERAIRE}s`, "--duree": `${DUREE_ITINERAIRE}s` } as CSSProperties}
@@ -333,7 +333,7 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
           {/* Cartouche, à la manière des planches d'atlas */}
           <div
             aria-hidden="true"
-            className="absolute bottom-[3.5%] left-[2.2%] hidden border border-carte-trait/40 bg-carte-fond/90 px-3 py-2 md:block"
+            className="verre absolute bottom-[3.5%] left-[2.2%] hidden rounded-[var(--r-md)] px-4 py-2.5 md:block"
           >
             <p className="coord uppercase text-ink">
               {t("planche")} — {t("cartouche")}
@@ -413,18 +413,18 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               transition={{ duration: reduce ? 0 : 0.45, ease: EASE_SIGNATURE }}
-              className="absolute inset-x-0 bottom-0 z-10 border-t border-carte-trait bg-paper p-4"
+              className="verre absolute inset-x-2 bottom-2 z-10 rounded-[var(--r-lg)] bg-paper/85 p-4"
               role="dialog"
               aria-label={feuille.titre[locale]}
             >
               <div className="flex gap-4">
-                <Vignette projet={feuille} locale={locale} className="w-28 shrink-0" />
+                <Vignette projet={feuille} locale={locale} className="w-28 shrink-0 rounded-[var(--r-sm)]" />
                 <div className="min-w-0 flex-1">
                   <Entete projet={feuille} locale={locale} />
                   <Link
                     href={`/projets/${feuille.id}`}
                     transitionTypes={["nav-forward"]}
-                    className="coord mt-3 inline-block uppercase text-accent-ink underline underline-offset-4"
+                    className="coord bouton-verre mt-3 px-3.5 py-1.5 uppercase text-accent-ink"
                   >
                     {t("voir")} →
                   </Link>
@@ -433,7 +433,7 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
                   type="button"
                   onClick={() => setFeuille(null)}
                   aria-label={t("fermer")}
-                  className="coord -mr-1 -mt-1 size-9 shrink-0 self-start text-base text-ink-soft"
+                  className="coord bouton-icone -mr-1 -mt-1 size-9 self-start text-base text-ink-soft"
                 >
                   ✕
                 </button>
@@ -457,7 +457,7 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
             initial={false}
             animate={{ opacity: actif ? 1 : 0, scale: actif ? 1 : 0.97 }}
             transition={{ duration: 0.2 }}
-            className={`w-[20rem] border border-carte-trait bg-paper transition-transform duration-500 ease-signature ${ANCRAGES[ancrage]}`}
+            className={`verre w-[20rem] overflow-hidden rounded-[var(--r-lg)] bg-paper/80 transition-transform duration-500 ease-signature ${ANCRAGES[ancrage]}`}
           >
             {apercu && (
               <>
@@ -517,7 +517,7 @@ function Medaillon({ titre, ville }: { titre: string; ville: string }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute left-[2.5%] top-[7%] w-[23%] border border-carte-trait/40 bg-carte-fond/90 px-1.5 pb-1.5 pt-1 md:left-auto md:right-[2.5%] md:top-[3.5%] md:w-[9%]"
+      className="verre absolute left-[2.5%] top-[7%] w-[23%] rounded-[var(--r-md)] px-2 pb-1.5 pt-1.5 md:left-auto md:right-[2.5%] md:top-[3.5%] md:w-[9%]"
     >
       <p className="coord text-[0.5625rem] uppercase text-ink-soft">{titre}</p>
       <ComposableMap

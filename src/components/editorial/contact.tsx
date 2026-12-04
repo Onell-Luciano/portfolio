@@ -108,17 +108,17 @@ export function Contact() {
         </RevealMask>
       </a>
 
-      <div className="label mt-14 flex flex-wrap gap-x-10 gap-y-4 text-ink-soft">
+      <div className="label mt-14 flex flex-wrap gap-3 text-ink-soft">
         <span className="relative inline-flex">
-          <button type="button" onClick={copier} className="draw-underline pb-0.5 uppercase hover:text-accent-ink">
+          <button type="button" onClick={copier} className="bouton-verre uppercase text-ink hover:text-accent-ink">
             {copie ? t("copied") : t("copy")}
           </button>
           {copie && <TamponPostal key={coups} {...cachet(locale, t("tampon"))} />}
         </span>
-        <a href={profil.github} target="_blank" rel="noreferrer" className="draw-underline pb-0.5 hover:text-accent-ink">
+        <a href={profil.github} target="_blank" rel="noreferrer" className="bouton-verre text-ink hover:text-accent-ink">
           {t("github")} ↗
         </a>
-        <a href={profil.cv} download={profil.cvNomFichier} className="draw-underline pb-0.5 hover:text-accent-ink">
+        <a href={profil.cv} download={profil.cvNomFichier} className="bouton-verre text-ink hover:text-accent-ink">
           {t("cv")} ↓
         </a>
       </div>

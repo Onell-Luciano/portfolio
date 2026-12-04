@@ -48,6 +48,19 @@
   --bruit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --bruit-mode: multiply;
   --tampon-mode: multiply; /* encre absorbée par le papier */
+
+  /* Verre (morphisme façon Apple) : rayons et matière, repris par les deux thèmes */
+  --r-sm: 0.75rem;
+  --r-md: 1.125rem;
+  --r-lg: 1.5rem;
+  --r-xl: 2rem;
+  --verre-fond: rgba(255, 255, 255, 0.5);
+  --verre-fond-fort: rgba(255, 255, 255, 0.78);
+  --verre-bord: rgba(255, 255, 255, 0.75);
+  --verre-trait: rgba(10, 10, 11, 0.09);
+  --verre-reflet: rgba(255, 255, 255, 0.95);
+  --verre-ombre: 0 1px 2px rgba(10, 10, 11, 0.05), 0 10px 30px -12px rgba(10, 10, 11, 0.22);
+  --verre-ombre-haute: 0 2px 6px rgba(10, 10, 11, 0.06), 0 22px 50px -18px rgba(10, 10, 11, 0.32);
 }
 
 /* Thème sombre : « encre de nuit », un noir chaud plutôt qu'un gris neutre.
@@ -80,6 +93,13 @@
     --bruit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --bruit-mode: screen;
     --tampon-mode: normal;
+    --verre-fond: rgba(46, 43, 38, 0.45);
+    --verre-fond-fort: rgba(58, 54, 48, 0.72);
+    --verre-bord: rgba(255, 255, 255, 0.1);
+    --verre-trait: rgba(0, 0, 0, 0.5);
+    --verre-reflet: rgba(255, 255, 255, 0.14);
+    --verre-ombre: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 34px -12px rgba(0, 0, 0, 0.7);
+    --verre-ombre-haute: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 56px -18px rgba(0, 0, 0, 0.85);
   }
 }
 :root[data-theme="dark"] {
@@ -108,6 +128,13 @@
   --bruit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --bruit-mode: screen;
   --tampon-mode: normal;
+  --verre-fond: rgba(46, 43, 38, 0.45);
+  --verre-fond-fort: rgba(58, 54, 48, 0.72);
+  --verre-bord: rgba(255, 255, 255, 0.1);
+  --verre-trait: rgba(0, 0, 0, 0.5);
+  --verre-reflet: rgba(255, 255, 255, 0.14);
+  --verre-ombre: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 34px -12px rgba(0, 0, 0, 0.7);
+  --verre-ombre-haute: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 56px -18px rgba(0, 0, 0, 0.85);
 }
 
 @theme inline {
@@ -176,6 +203,118 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-feature-settings: "tnum" 1;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Verre — morphisme premium façon Apple.
+   Une matière translucide (flou + saturation), un liseré clair,
+   un reflet en haut et une ombre douce. Tout est arrondi.
+   Dans la couche components : toute utilité Tailwind (rounded-*,
+   px-*, hover:bg-*…) posée à côté l'emporte proprement.
+   ────────────────────────────────────────────────────────────── */
+@layer components {
+  .verre {
+    background-color: var(--verre-fond);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--verre-bord);
+    box-shadow:
+      inset 0 1px 0 var(--verre-reflet),
+      0 0 0 0.5px var(--verre-trait),
+      var(--verre-ombre);
+    /* Le rayon se donne avec rounded-* selon la taille de la surface */
+  }
+
+  /* Bouton capsule : texte + éventuelle flèche */
+  .bouton-verre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.7em 1.25em;
+    border-radius: 9999px;
+    background-color: var(--verre-fond);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--verre-bord);
+    box-shadow:
+      inset 0 1px 0 var(--verre-reflet),
+      0 0 0 0.5px var(--verre-trait),
+      var(--verre-ombre);
+    transition:
+      background-color 250ms var(--ease-signature),
+      color 250ms var(--ease-signature),
+      box-shadow 250ms var(--ease-signature),
+      transform 250ms var(--ease-signature);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--verre-fond-fort);
+        box-shadow:
+          inset 0 1px 0 var(--verre-reflet),
+          0 0 0 0.5px var(--verre-trait),
+          var(--verre-ombre-haute);
+        transform: translateY(-1px);
+      }
+    }
+    &:active {
+      transform: scale(0.97);
+    }
+    &:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+      background-color: var(--ink);
+      border-color: transparent;
+      color: var(--paper);
+    }
+  }
+
+  /* Bouton rond : flèches, bascule de thème, menu */
+  .bouton-icone {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--verre-fond);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--verre-bord);
+    box-shadow:
+      inset 0 1px 0 var(--verre-reflet),
+      0 0 0 0.5px var(--verre-trait),
+      var(--verre-ombre);
+    transition:
+      background-color 250ms var(--ease-signature),
+      color 250ms var(--ease-signature),
+      box-shadow 250ms var(--ease-signature),
+      transform 250ms var(--ease-signature);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--verre-fond-fort);
+        box-shadow:
+          inset 0 1px 0 var(--verre-reflet),
+          0 0 0 0.5px var(--verre-trait),
+          var(--verre-ombre-haute);
+        transform: translateY(-1px);
+      }
+    }
+    &:active {
+      transform: scale(0.94);
+    }
+  }
+
+  /* Pastille : étiquettes de domaine, croisements */
+  .pastille-verre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 9999px;
+    background-color: var(--verre-fond);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid var(--verre-bord);
+    box-shadow:
+      inset 0 1px 0 var(--verre-reflet),
+      0 0 0 0.5px var(--verre-trait);
+  }
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -575,6 +714,16 @@ html.vt-theme::view-transition-new(root) {
   background-color: var(--bn-fond);
   background-image: var(--bruit-nuit);
   color: var(--bn-encre);
+  /* Le verre y prend toujours sa teinte de nuit, et l'encre s'inverse */
+  --ink: var(--bn-encre);
+  --paper: var(--bn-fond);
+  --verre-fond: rgba(255, 255, 255, 0.06);
+  --verre-fond-fort: rgba(255, 255, 255, 0.12);
+  --verre-bord: rgba(255, 255, 255, 0.12);
+  --verre-trait: rgba(0, 0, 0, 0.6);
+  --verre-reflet: rgba(255, 255, 255, 0.16);
+  --verre-ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 34px -12px rgba(0, 0, 0, 0.8);
+  --verre-ombre-haute: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 56px -18px rgba(0, 0, 0, 0.9);
   --bruit-nuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .bande-nuit ::selection {

@@ -28,7 +28,7 @@ export function IndexProjets() {
       {/* La carte n'est jamais le seul chemin : accès direct à la liste */}
       <a
         href="#liste-projets"
-        className="label sr-only focus:not-sr-only focus:mt-4 focus:inline-block focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
+        className="label sr-only focus:not-sr-only focus:mt-4 focus:inline-block focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
       >
         {t("versListe")}
       </a>

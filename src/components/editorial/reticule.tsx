@@ -99,7 +99,7 @@ export function Reticule({
       </span>
       <span
         ref={etiquette}
-        className="coord absolute left-0 top-0 whitespace-nowrap bg-paper/90 px-1.5 py-0.5 text-ink ring-1 ring-carte-trait/20"
+        className="coord verre absolute left-0 top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-ink"
       />
     </div>
   );

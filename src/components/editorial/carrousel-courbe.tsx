@@ -285,7 +285,7 @@ export function Fleche({ label, onClick, children }: { label: string; onClick: (
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-11 place-items-center border border-rule font-serif text-lg transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper"
+      className="bouton-icone size-11 font-serif text-lg hover:bg-ink hover:text-paper"
     >
       <span aria-hidden="true">{children}</span>
     </button>

@@ -115,7 +115,7 @@ export function Header({ entete }: { entete?: string }) {
     <>
       <a
         href="#contenu"
-        className="label fixed left-4 top-4 z-60 -translate-y-24 bg-ink px-4 py-3 text-paper focus-visible:translate-y-0"
+        className="label fixed left-4 top-4 z-60 -translate-y-24 rounded-full bg-ink px-5 py-3 text-paper shadow-lg focus-visible:translate-y-0"
       >
         {t("skip")}
       </a>
@@ -126,11 +126,11 @@ export function Header({ entete }: { entete?: string }) {
         animate={{ y: hidden && !menuVisible ? -hauteurMasquee : 0 }}
         transition={{ duration: 0.5, ease: EASE_SIGNATURE }}
         onFocusCapture={() => setHidden(false)}
-        className="fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-sm"
+        className="fixed inset-x-0 top-0 z-50 bg-paper/65 backdrop-blur-2xl backdrop-saturate-150"
       >
-        <div ref={rangeeRef} className="px-page flex items-baseline justify-between gap-6 py-5">
-          <p className="flex min-w-0 items-baseline gap-4">
-            <Link href="/" className="font-serif text-lg italic tracking-tight" aria-label={`${profil.nom} — ${t("home")}`}>
+        <div ref={rangeeRef} className="px-page flex items-center justify-between gap-6 py-3.5">
+          <p className="flex min-w-0 items-center gap-4">
+            <Link href="/" className="bouton-icone size-10 font-serif text-lg italic tracking-tight" aria-label={`${profil.nom} — ${t("home")}`}>
               {profil.initiales}
             </Link>
             {titreCourant && (
@@ -144,13 +144,13 @@ export function Header({ entete }: { entete?: string }) {
           </p>
 
           <nav aria-label={t("sections")} className="hidden lg:block">
-            <ul className="label flex gap-7">
+            <ul className="label verre flex gap-1 rounded-full p-1">
               {SECTIONS.map((id) => (
                 <li key={id}>
                   <Link
                     href={{ pathname: "/", hash: id }}
                     aria-current={courante === id ? "location" : undefined}
-                    className={`draw-underline pb-0.5 hover:text-accent-ink ${courante === id ? "text-accent-ink" : ""}`}
+                    className={`block rounded-full px-3.5 py-2 transition-colors duration-300 ${courante === id ? "bg-ink text-paper" : "hover:bg-ink/5 hover:text-accent-ink"}`}
                   >
                     {t(id)}
                   </Link>
@@ -159,18 +159,13 @@ export function Header({ entete }: { entete?: string }) {
             </ul>
           </nav>
 
-          <div className="label flex shrink-0 items-baseline gap-5">
-            <a href={profil.cv} download={profil.cvNomFichier} className="draw-underline pb-0.5 hover:text-accent-ink">
+          <div className="label flex shrink-0 items-center gap-2.5">
+            <a href={profil.cv} download={profil.cvNomFichier} className="bouton-verre hidden px-4 py-2 sm:inline-flex">
               {t("cv")}
             </a>
-            <span role="group" aria-label={t("language")} className="flex gap-1.5">
-              {routing.locales.map((l, i) => (
-                <span key={l} className="flex gap-1.5">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="text-ink-soft">
-                      /
-                    </span>
-                  )}
+            <span role="group" aria-label={t("language")} className="verre flex gap-0.5 rounded-full p-1">
+              {routing.locales.map((l) => (
+                <span key={l} className="flex">
                   <Link
                     href={pathname}
                     locale={l}
@@ -178,7 +173,7 @@ export function Header({ entete }: { entete?: string }) {
                     // Pas de préchargement : inutile ici, et sur une page 404 la requête boucle en redirections.
                     prefetch={false}
                     aria-current={l === locale ? "true" : undefined}
-                    className={l === locale ? "text-ink underline underline-offset-4" : "text-ink-soft hover:text-ink"}
+                    className={`rounded-full px-2.5 py-1.5 transition-colors duration-300 ${l === locale ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}
                   >
                     {l.toUpperCase()}
                   </Link>
@@ -193,7 +188,7 @@ export function Header({ entete }: { entete?: string }) {
               aria-expanded={menuVisible}
               aria-controls={menuId}
               aria-label={menuVisible ? t("menuFermer") : t("menu")}
-              className="-my-2 -mr-2 grid size-9 shrink-0 self-center place-items-center text-ink lg:hidden"
+              className="bouton-icone size-10 text-ink lg:hidden"
             >
               {/* Trois barres, qui se croisent en ✕ à l'ouverture */}
               <span aria-hidden="true" className="relative block h-3.5 w-5">
@@ -227,14 +222,14 @@ export function Header({ entete }: { entete?: string }) {
             className="px-page fixed inset-0 z-40 overflow-y-auto bg-paper pb-10 lg:hidden"
             style={{ paddingTop: hauteurEntete }}
           >
-            <ul className="border-t border-rule">
+            <ul className="mt-4 space-y-2">
               {SECTIONS.map((id, i) => (
-                <li key={id} className="border-b border-rule">
+                <li key={id} className="verre rounded-[var(--r-lg)]">
                   <Link
                     href={{ pathname: "/", hash: id }}
                     onClick={() => setMenuOuvert(false)}
                     aria-current={courante === id ? "location" : undefined}
-                    className={`flex items-baseline gap-5 py-4 transition-colors hover:text-accent-ink ${
+                    className={`flex items-baseline gap-5 px-5 py-4 transition-colors hover:text-accent-ink ${
                       courante === id ? "text-accent-ink" : ""
                     }`}
                   >

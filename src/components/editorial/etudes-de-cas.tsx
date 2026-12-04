@@ -48,7 +48,7 @@ export function EtudesDeCas() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: -10 }}
           transition={{ duration: 0.45, ease: EASE_SIGNATURE }}
-          className="group relative mt-12 grid gap-y-8 border-t border-rule pt-8 md:mt-16 md:grid-cols-12 md:gap-x-10"
+          className="verre group relative mt-12 grid gap-y-8 rounded-[var(--r-xl)] p-6 md:mt-16 md:grid-cols-12 md:gap-x-10 md:p-10"
         >
           {/* Catégorie en capitales, comme le titre d'une planche */}
           <div className="md:col-span-5">
@@ -71,8 +71,8 @@ export function EtudesDeCas() {
             </p>
             <ul className="mt-5 flex flex-wrap gap-2" aria-label={t("projet.domains")}>
               {p.domaines.map((d) => (
-                <li key={d} className="coord inline-flex items-center gap-2 border border-rule px-2.5 py-1.5 uppercase">
-                  <span aria-hidden="true" className="inline-block size-2" style={{ background: domainesCouleurs[d] }} />
+                <li key={d} className="coord pastille-verre uppercase">
+                  <span aria-hidden="true" className="inline-block size-2 rounded-full" style={{ background: domainesCouleurs[d] }} />
                   {domaineLabel[d][locale]}
                 </li>
               ))}
@@ -93,7 +93,7 @@ export function EtudesDeCas() {
             <Link
               href={`/projets/${p.id}`}
               transitionTypes={["nav-forward"]}
-              className="label draw-underline mt-8 inline-block pb-0.5 hover:text-accent-ink"
+              className="label bouton-verre mt-8 hover:text-accent-ink"
             >
               {t("cas.read")} →
             </Link>

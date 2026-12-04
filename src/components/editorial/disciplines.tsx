@@ -210,7 +210,7 @@ export function Disciplines({ numero }: { numero: string }) {
                 </dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {croisements.map((x) => (
-                    <span key={x} className="coord inline-flex items-center gap-2 border border-[color:var(--bn-trait)] px-2.5 py-1.5 uppercase">
+                    <span key={x} className="coord pastille-verre uppercase">
                       <span aria-hidden="true" className="inline-block size-1.5 rounded-full" style={{ background: NUIT[x] }} />
                       {domaineLabel[d.domaine][locale]} × {domaineLabel[x][locale]}
                     </span>
@@ -233,8 +233,8 @@ export function Disciplines({ numero }: { numero: string }) {
                   role="tab"
                   aria-selected={estActif}
                   onClick={() => aller(k)}
-                  className={`group relative overflow-hidden border px-3 pb-3 pt-2.5 text-left transition-colors duration-300 ${
-                    estActif ? "border-[color:var(--bn-encre)] bg-[color:var(--bn-encre)] text-[color:var(--bn-fond)]" : "border-[color:var(--bn-trait)] hover:border-[color:var(--bn-doux)]"
+                  className={`verre group relative overflow-hidden rounded-[var(--r-md)] px-4 pb-3.5 pt-3 text-left transition-colors duration-300 ${
+                    estActif ? "bg-[color:var(--bn-encre)] text-[color:var(--bn-fond)]" : "hover:bg-white/10"
                   }`}
                 >
                   <span className="coord block uppercase opacity-70">{pad(k + 1)}</span>
@@ -267,7 +267,7 @@ export function Disciplines({ numero }: { numero: string }) {
                 type="button"
                 onClick={() => setPauseDemandee((v) => !v)}
                 aria-pressed={pauseDemandee}
-                className="coord ml-2 border border-[color:var(--bn-trait)] px-3 py-2.5 uppercase hover:border-[color:var(--bn-doux)]"
+                className="coord bouton-verre ml-2 uppercase"
               >
                 {pauseDemandee ? `▶ ${t("lecture")}` : `❚❚ ${t("pause")}`}
               </button>
@@ -285,7 +285,7 @@ function BoutonNuit({ label, onClick, children }: { label: string; onClick: () =
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-11 place-items-center border border-[color:var(--bn-trait)] font-serif text-lg transition-colors hover:border-[color:var(--bn-encre)] hover:bg-[color:var(--bn-encre)] hover:text-[color:var(--bn-fond)]"
+      className="bouton-icone size-11 font-serif text-lg hover:bg-[color:var(--bn-encre)] hover:text-[color:var(--bn-fond)]"
     >
       <span aria-hidden="true">{children}</span>
     </button>

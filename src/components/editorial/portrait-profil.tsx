@@ -12,12 +12,12 @@ export function PortraitProfil() {
       className="px-page grid gap-10 py-section md:grid-cols-12 md:items-center md:gap-x-10 lg:gap-x-16"
     >
       <figure className="md:col-span-5 lg:col-span-4">
-        <div className="relative mx-auto aspect-[0.95/1] max-w-md overflow-hidden border border-rule bg-carte-fond">
+        <div className="relative mx-auto aspect-[0.95/1] max-w-md overflow-hidden rounded-[var(--r-xl)] border border-[color:var(--verre-bord)] bg-carte-fond shadow-[inset_0_1px_0_var(--verre-reflet),0_0_0_0.5px_var(--verre-trait),var(--verre-ombre-haute)]">
           <div
             aria-hidden="true"
             className="absolute bottom-[-14%] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full border border-sage/25 bg-sage/5"
           />
-          <div aria-hidden="true" className="absolute inset-4 border border-rule" />
+          <div aria-hidden="true" className="absolute inset-4 rounded-[var(--r-lg)] border border-rule" />
           <span className="coord absolute right-7 top-7 z-20 text-ink-soft" aria-hidden="true">
             {profil.coordonnees}
           </span>

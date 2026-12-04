@@ -18,7 +18,7 @@ export function Colophon() {
           </span>{" "}
           · <span className="whitespace-nowrap">{t("relief")}</span>
         </p>
-        <a href="#top" className="draw-underline shrink-0 pb-0.5 hover:text-accent-ink">
+        <a href="#top" className="bouton-verre shrink-0 self-start px-4 py-2 hover:text-accent-ink">
           {t("top")} ↑
         </a>
       </div>

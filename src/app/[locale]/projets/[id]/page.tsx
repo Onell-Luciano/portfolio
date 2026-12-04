@@ -53,7 +53,7 @@ function Figure({ visuel, alt, legende }: { visuel: Visuel; alt: string; legende
         width={visuel.largeur}
         height={visuel.hauteur}
         sizes={`(min-width: 768px) min(88vw, ${visuel.largeur}px), 100vw`}
-        className="h-auto w-full ring-1 ring-ink/10"
+        className="h-auto w-full rounded-[var(--r-xl)] ring-1 ring-ink/10"
       />
       <figcaption className="label mt-4 text-ink-soft">{legende}</figcaption>
     </figure>
@@ -96,7 +96,7 @@ export default async function ProjetPage({ params }: Props) {
           <Link
             href={{ pathname: "/", hash: "index" }}
             transitionTypes={["nav-back"]}
-            className="label draw-underline pb-0.5 text-ink-soft hover:text-accent-ink"
+            className="label bouton-verre text-ink-soft hover:text-accent-ink"
           >
             ← {t("back")}
           </Link>
@@ -118,7 +118,7 @@ export default async function ProjetPage({ params }: Props) {
           {premier ? (
             <figure style={{ maxWidth: premier.largeur }}>
               <ViewTransition name={`visuel-${projet.id}`} share="morph" default="none">
-                <div className="ring-1 ring-ink/10">
+                <div className="overflow-hidden rounded-[var(--r-xl)] ring-1 ring-ink/10">
                   <Image
                     src={premier.src}
                     alt={premier.alt[l]}
@@ -195,20 +195,20 @@ export default async function ProjetPage({ params }: Props) {
               )}
               <Liste label={t("highlights")} items={projet.pointsCles.map((p) => p[l])} />
 
-              <div className="label flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-8">
+              <div className="label flex flex-wrap gap-3 border-t border-rule pt-8">
                 {projet.lienRepo && (
-                  <a href={projet.lienRepo} target="_blank" rel="noreferrer" className="draw-underline pb-0.5 hover:text-accent-ink">
+                  <a href={projet.lienRepo} target="_blank" rel="noreferrer" className="bouton-verre hover:text-accent-ink">
                     {t("repo")} ↗
                   </a>
                 )}
                 {projet.lienDemo && (
-                  <a href={projet.lienDemo} target="_blank" rel="noreferrer" className="draw-underline pb-0.5 hover:text-accent-ink">
+                  <a href={projet.lienDemo} target="_blank" rel="noreferrer" className="bouton-verre hover:text-accent-ink">
                     {t("demo")} ↗
                   </a>
                 )}
                 <a
                   href={`mailto:${profil.email}?subject=${encodeURIComponent(projet.titre[l])}`}
-                  className="draw-underline pb-0.5 hover:text-accent-ink"
+                  className="bouton-verre bg-ink! text-paper hover:text-paper"
                 >
                   {t("discuss")} →
                 </a>
