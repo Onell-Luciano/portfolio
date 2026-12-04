@@ -67,6 +67,12 @@ const PROJECTION_MADAGASCAR = geoMercator().fitExtent(
   ],
   MADAGASCAR,
 );
+// Position projetée arrondie : Math.sin/cos/atan ne sont pas identiques au bit
+// près entre Node et le navigateur, ce qui faisait diverger le `transform`
+// rendu par le serveur et celui calculé à l'hydratation.
+const POINT_FIANARANTSOA = (PROJECTION_MADAGASCAR(FIANARANTSOA) ?? [0, 0]).map(
+  (v) => Math.round(v * 100) / 100,
+) as [number, number];
 
 /* Chronologie de l'animation : relief, puis itinéraire, les points
    apparaissant quand le tracé les atteint. */
@@ -521,7 +527,7 @@ function Medaillon({ titre, ville }: { titre: string; ville: string }) {
         className="block h-auto w-full"
       >
         <Silhouette />
-        <Marker coordinates={FIANARANTSOA}>
+        <g transform={`translate(${POINT_FIANARANTSOA[0]}, ${POINT_FIANARANTSOA[1]})`}>
           <circle
             r={9}
             fill="none"
@@ -530,7 +536,7 @@ function Medaillon({ titre, ville }: { titre: string; ville: string }) {
             className="origin-center transform-fill motion-safe:animate-ping"
           />
           <circle r={4.5} fill="var(--carte-accent)" stroke="var(--carte-fond)" strokeWidth={1.2} />
-        </Marker>
+        </g>
       </ComposableMap>
       <p className="coord truncate text-[0.5rem] leading-tight tracking-normal text-ink md:text-[0.5625rem]">{ville}</p>
     </div>
