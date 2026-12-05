@@ -47,7 +47,7 @@ function Figure({ visuel, alt, legende }: { visuel: Visuel; alt: string; legende
   // Jamais agrandie au-delà de sa taille native : l'image reste nette.
   return (
     <figure style={{ maxWidth: visuel.largeur }}>
-      <Image
+      <Image quality={60}
         src={visuel.src}
         alt={alt}
         width={visuel.largeur}
@@ -119,7 +119,7 @@ export default async function ProjetPage({ params }: Props) {
             <figure style={{ maxWidth: premier.largeur }}>
               <ViewTransition name={`visuel-${projet.id}`} share="morph" default="none">
                 <div className="overflow-hidden rounded-[var(--r-xl)] ring-1 ring-ink/10">
-                  <Image
+                  <Image quality={60}
                     src={premier.src}
                     alt={premier.alt[l]}
                     width={premier.largeur}

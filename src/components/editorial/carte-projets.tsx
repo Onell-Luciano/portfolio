@@ -504,7 +504,7 @@ function Vignette({ projet, locale, className = "" }: { projet: Projet; locale: 
   return (
     <div className={`relative aspect-16/10 overflow-hidden bg-carte-fond ${className}`}>
       {visuel ? (
-        <Image src={visuel.src} alt="" fill sizes="20rem" className="object-cover object-top" />
+        <Image quality={60} src={visuel.src} alt="" fill sizes="20rem" className="object-cover object-top" />
       ) : (
         <SchemaPrincipe etapes={projet.schema} locale={locale} compact />
       )}

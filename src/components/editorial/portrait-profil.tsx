@@ -21,11 +21,11 @@ export function PortraitProfil() {
           <span className="coord absolute right-7 top-7 z-20 text-ink-soft" aria-hidden="true">
             {profil.coordonnees}
           </span>
-          <Image
+          <Image quality={60}
             src="/image/profile/jqcDP.png"
             alt={t("portraitAlt", { name: profil.nom })}
-            width={1219}
-            height={1290}
+            width={1100}
+            height={1164}
             sizes="(min-width: 1024px) 34vw, (min-width: 768px) 42vw, 88vw"
             className="relative z-10 h-full w-full object-contain object-bottom"
           />

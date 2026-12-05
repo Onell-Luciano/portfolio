@@ -162,7 +162,7 @@ export function IndexProjetsListe({ locale, filtre }: { locale: Locale; filtre: 
                   style={{ zIndex: actif === p.id ? 2 : 1 }}
                 >
                   {p.visuels[0] ? (
-                    <Image src={p.visuels[0].src} alt="" fill sizes="28rem" className="object-cover object-top" />
+                    <Image quality={60} src={p.visuels[0].src} alt="" fill sizes="28rem" className="object-cover object-top" />
                   ) : (
                     <SchemaPrincipe etapes={p.schema} locale={locale} compact />
                   )}

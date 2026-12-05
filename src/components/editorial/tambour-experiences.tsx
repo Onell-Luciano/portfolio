@@ -123,7 +123,7 @@ export function TambourExperiences() {
                         style={{ width: largeur, height: hauteur, left: -largeur / 2, top: -hauteur / 2, visibility: "hidden" }}
                       >
                         {visuel ? (
-                          <Image
+                          <Image quality={60}
                             src={visuel.src}
                             alt=""
                             width={visuel.largeur}

@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { profil } from "@/data/portfolio";
 import { routing } from "@/i18n/routing";
 import { ThemeInit } from "@/components/editorial/theme-init";
+import { ProtectionContenu } from "@/components/editorial/protection-contenu";
 import { FOND_THEME, SCRIPT_THEME } from "@/lib/theme";
 import "../globals.css";
 
@@ -147,6 +148,7 @@ export default async function LocaleLayout({
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ThemeInit />
+        <ProtectionContenu />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>

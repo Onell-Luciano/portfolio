@@ -339,6 +339,25 @@ body {
   overflow-x: clip;
 }
 
+/* Dissuasion : visuels non sélectionnables, non glissables, sans menu « Enregistrer » à l'appui long (iOS). */
+img,
+svg,
+picture,
+video,
+canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Impression désactivée : pas de capture du design via « Imprimer en PDF ». */
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: var(--paper);

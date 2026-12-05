@@ -221,7 +221,7 @@ export function CarrouselCourbe({
                       visibility: "hidden",
                     }}
                   >
-                    <Image
+                    <Image quality={60}
                       src={c.visuel.src}
                       alt=""
                       width={c.visuel.largeur}
