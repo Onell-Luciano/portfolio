@@ -234,7 +234,7 @@ export const disciplines: Discipline[] = [
     fantome: { fr: "Signal", en: "Signal" },
     motif: "donnees",
     technos: ["Power BI / DAX", "ETL & Web Scraping", "Python", "SQL / PL-SQL"],
-    projets: ["data", "stock", "webMapping"],
+    projets: ["sage100", "data", "stock"],
   },
   {
     domaine: "Full-Stack",
@@ -854,8 +854,149 @@ export const projets: Projet[] = ([
     ],
   },
   {
-    id: "cci",
+    id: "sage100",
     numero: 11,
+    coordonnee: { x: 27, y: 40 },
+    vedette: true,
+    titre: { fr: "SagePilot · Sage 100", en: "SagePilot · Sage 100" },
+    annee: 2025,
+    periode: { fr: "Depuis mars 2025 · En cours", en: "Since Mar. 2025 · Ongoing" },
+    contexte: { fr: "Projet personnel", en: "Personal project" },
+    categorie: {
+      fr: "Data · Administration BDD · Reporting",
+      en: "Data · Database administration · Reporting",
+    },
+    domaines: ["Data", "Full-Stack"],
+    stack: [
+      "PHP 8.3",
+      "SQL Server 2022",
+      "T-SQL",
+      "Chart.js",
+      "Dompdf",
+      "PHPMailer",
+      "PHPUnit",
+      "PHPStan",
+      "Docker",
+      "Power BI",
+    ],
+    description: {
+      fr: "Application d'administration, de supervision et de reporting d'une base de gestion commerciale de type Sage 100 sur SQL Server, des sauvegardes jusqu'au rapport mensuel du directeur financier.",
+      en: "An administration, monitoring and reporting application for a Sage 100-style sales management database on SQL Server, from backups to the CFO's monthly report.",
+    },
+    probleme: {
+      fr: "Une base de gestion commerciale doit rester sauvegardée, saine et sécurisée, tout en donnant chaque mois des chiffres fiables à la direction.",
+      en: "A sales management database must stay backed up, healthy and secure, while giving management reliable figures every month.",
+    },
+    gesteTechnique: {
+      fr: "Une application PHP orientée objet qui ne passe que par des procédures stockées T-SQL, avec des droits SQL réduits au strict minimum.",
+      en: "An object-oriented PHP application that goes only through T-SQL stored procedures, with SQL permissions kept to the bare minimum.",
+    },
+    resultat: {
+      fr: "Un seul outil pour l'administrateur et le contrôle de gestion : restauration testée, tableaux de bord vivants, rapport CFO envoyé tout seul.",
+      en: "A single tool for the administrator and financial control: tested restores, live dashboards, a CFO report that sends itself.",
+    },
+    role: {
+      fr: "Conception et développement complets : schéma de démonstration, couche T-SQL, application, sécurité et documentation.",
+      en: "End-to-end design and development: demo schema, T-SQL layer, application, security and documentation.",
+    },
+    metriques: [
+      { valeur: "3,6 s", label: { fr: "Temps de restauration mesuré", en: "Measured restore time" } },
+      { valeur: "−98 %", label: { fr: "Lectures après optimisation", en: "Reads after optimisation" } },
+      { valeur: "76", label: { fr: "Procédures stockées", en: "Stored procedures" } },
+      { valeur: "53", label: { fr: "Tests automatisés", en: "Automated tests" } },
+    ],
+    pointsCles: [
+      { fr: "Sauvegardes vérifiées et restauration testée", en: "Verified backups and tested restores" },
+      { fr: "Santé de la base : index, volumétrie, requêtes coûteuses", en: "Database health: indexes, size, costly queries" },
+      { fr: "Tableau de bord N / N-1, analyse ABC, formule de Wilson", en: "Year-on-year dashboard, ABC analysis, Wilson formula" },
+      { fr: "Rapport CFO mensuel en PDF, envoyé par e-mail", en: "Monthly CFO report as PDF, sent by email" },
+      { fr: "Accès par rôles et audit des modifications", en: "Role-based access and change auditing" },
+      { fr: "Helpdesk multi-sites et wiki des procédures", en: "Multi-site helpdesk and procedures wiki" },
+    ],
+    visuels: [
+      {
+        src: "/projets/Sage100/sage100-tableau-de-bord.png",
+        alt: {
+          fr: "Tableau de bord décisionnel : chiffre d'affaires, marge et stock comparés à l'année précédente",
+          en: "Decision dashboard: revenue, margin and stock compared with the previous year",
+        },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-connexion.png",
+        alt: { fr: "Page de connexion de SagePilot", en: "SagePilot sign-in page" },
+        largeur: 1575,
+        hauteur: 707,
+      },
+      {
+        src: "/projets/Sage100/sage100-analyse-abc.png",
+        alt: {
+          fr: "Analyse ABC : courbe de Pareto et classement des articles par chiffre d'affaires",
+          en: "ABC analysis: Pareto curve and products ranked by revenue",
+        },
+        largeur: 1842,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-rotation-wilson.png",
+        alt: {
+          fr: "Rotation du stock et quantité économique de commande (Wilson)",
+          en: "Stock turnover and economic order quantity (Wilson)",
+        },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-stock.png",
+        alt: { fr: "État du stock par dépôt, avec alertes de réapprovisionnement", en: "Stock by warehouse, with reorder alerts" },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-fournisseurs.png",
+        alt: { fr: "Délais fournisseurs : promis contre réels", en: "Supplier lead times: promised versus actual" },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-articles.png",
+        alt: { fr: "Catalogue des articles", en: "Product catalogue" },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-editions-cfo.png",
+        alt: {
+          fr: "Éditions CFO : rapports mensuels générés et envoyés automatiquement",
+          en: "CFO reports: monthly reports generated and sent automatically",
+        },
+        largeur: 1858,
+        hauteur: 952,
+      },
+      {
+        src: "/projets/Sage100/sage100-helpdesk.png",
+        alt: { fr: "Helpdesk multi-sites et indicateurs de résolution", en: "Multi-site helpdesk and resolution metrics" },
+        largeur: 1858,
+        hauteur: 952,
+      },
+    ],
+    schema: [
+      { titre: { fr: "Base", en: "Database" }, elements: ["SQL Server", { fr: "Schéma Sage 100", en: "Sage 100 schema" }] },
+      { titre: { fr: "Couche T-SQL", en: "T-SQL layer" }, elements: [{ fr: "Procédures · vues · triggers", en: "Procedures · views · triggers" }] },
+      { titre: "Application", elements: ["PHP 8"] },
+      {
+        titre: { fr: "Restitution", en: "Output" },
+        elements: [
+          { fr: "Tableaux de bord", en: "Dashboards" },
+          { fr: "Rapport CFO", en: "CFO report" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cci",
+    numero: 12,
     coordonnee: { x: 13, y: 72 },
     titre: { fr: "Application SIG de la CCI", en: "CCI GIS Application" },
     annee: 2024,
@@ -953,7 +1094,7 @@ export const technologies: GroupeTechno[] = [
   },
   {
     categorie: { fr: "Bases de données & SIG", en: "Database & GIS" },
-    items: ["PostgreSQL & PostGIS", "SQLite", "MySQL", "Oracle 19c & APEX", "OpenStreetMap API"],
+    items: ["PostgreSQL & PostGIS", "SQL Server & T-SQL", "SQLite", "MySQL", "Oracle 19c & APEX", "OpenStreetMap API"],
   },
   {
     categorie: { fr: "Outils & DevOps", en: "Tools & DevOps" },
@@ -996,6 +1137,11 @@ export const technologies: GroupeTechno[] = [
       "Vite",
       "Vitest",
       "Playwright",
+      "Chart.js",
+      "Dompdf",
+      "PHPMailer",
+      "PHPUnit",
+      "PHPStan",
     ],
   },
 ];
@@ -1021,6 +1167,7 @@ export const niveaux: Record<string, Niveau> = {
   "Power BI / DAX": "advanced",
   "ETL & Web Scraping": "advanced",
   "PostgreSQL & PostGIS": "expert",
+  "SQL Server & T-SQL": "intermediate",
   SQLite: "advanced",
   MySQL: "advanced",
   "Oracle 19c & APEX": "intermediate",
@@ -1199,6 +1346,23 @@ export const experiences: Experience[] = [
     },
     stack: ["Spring Boot", "Java", "REST API", "PostgreSQL", "Spring Security"],
     projets: ["transaction"],
+  },
+  {
+    id: "sage100",
+    periode: { fr: "Depuis mars 2025 · En cours", en: "Since Mar. 2025 · Ongoing" },
+    structure: { fr: "Projet personnel", en: "Personal project" },
+    role: {
+      fr: "SagePilot · Administration et reporting d'une base de type Sage 100",
+      en: "SagePilot · Administration and reporting for a Sage 100-style database",
+    },
+    description: {
+      fr: "Application PHP orientée objet et SQL Server : sauvegardes vérifiées et restauration testée, couche T-SQL (analyse ABC, Wilson, KPI), sécurité par rôles et rapport CFO mensuel automatique.",
+      en: "An object-oriented PHP and SQL Server application: verified backups and tested restores, a T-SQL layer (ABC analysis, Wilson, KPIs), role-based security and an automatic monthly CFO report.",
+    },
+    stack: ["PHP 8", "SQL Server", "T-SQL", "Docker"],
+    enCours: true,
+    personnel: true,
+    projets: ["sage100"],
   },
   {
     id: "cci",
