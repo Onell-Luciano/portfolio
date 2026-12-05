@@ -31,11 +31,11 @@ export function ProtectionContenu() {
       }
     };
 
-    document.addEventListener("contextmenu", bloquer);
+    document.addEventListener("contextmenu", bloquer, true);
     document.addEventListener("dragstart", glisser);
     document.addEventListener("keydown", clavier, true);
     return () => {
-      document.removeEventListener("contextmenu", bloquer);
+      document.removeEventListener("contextmenu", bloquer, true);
       document.removeEventListener("dragstart", glisser);
       document.removeEventListener("keydown", clavier, true);
     };

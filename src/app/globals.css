@@ -351,6 +351,13 @@ canvas {
   -webkit-touch-callout: none;
 }
 
+/* Mobile : l'appui long traverse l'image et tombe sur son conteneur,
+   le navigateur n'a donc plus d'image à proposer (« Télécharger l'image »).
+   Plus fiable que preventDefault, ignoré par certains navigateurs Android. */
+img {
+  pointer-events: none;
+}
+
 /* Impression désactivée : pas de capture du design via « Imprimer en PDF ». */
 @media print {
   body {
