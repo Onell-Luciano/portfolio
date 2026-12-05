@@ -16,7 +16,7 @@ import { Fleche } from "./carrousel-courbe";
 import { EASE_SIGNATURE } from "./reveal-mask";
 
 /** Symboles cartographiques, un par famille, dans l'ordre des données. */
-const FORMES = ["cercle", "carre", "triangle", "losange", "etoile", "croix"] as const;
+const FORMES = ["cercle", "carre", "triangle", "losange", "etoile", "croix", "hexagone"] as const;
 type Forme = (typeof FORMES)[number];
 
 function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: string }) {
@@ -29,17 +29,21 @@ function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: st
       {forme === "losange" && <path d="M6 1 11 6 6 11 1 6Z" {...trait} />}
       {forme === "etoile" && <path d="M6 .9 7.5 4.3 11.1 4.6 8.4 7 9.2 10.6 6 8.7 2.8 10.6 3.6 7 .9 4.6 4.5 4.3Z" {...trait} />}
       {forme === "croix" && <path d="M2 2 10 10M10 2 2 10" {...trait} strokeLinecap="round" />}
+      {forme === "hexagone" && <path d="M6 1 10.3 3.5V8.5L6 11 1.7 8.5V3.5Z" {...trait} />}
     </svg>
   );
 }
 
 const N = technologies.length;
+// Inclinaison des faces : égale à l'angle du voisin immédiat (360/N), nulle à 90° et 180°
+// pour qu'aucune carte ne passe tête en bas. Vaut 69,3 pour un hexagone.
+const INCLINAISON = 360 / N / Math.sin((4 * Math.PI) / N);
 const RESSORT = { type: "spring", stiffness: 150, damping: 24 } as const;
 const ANNEE = `’${String(Math.max(...projets.map((p) => p.annee))).slice(2)}`;
 const boucle = (x: number, n: number) => ((((x + n / 2) % n) + n) % n) - n / 2;
 
 /**
- * Inventaire en anneau : les six familles sont les six faces d'un hexagone
+ * Inventaire en anneau : chaque famille est une face d'un polygone
  * qui tourne (glisser, cliquer une face, flèches ou index). La famille
  * placée en haut est détaillée à côté, toutes ses technologies listées
  * avec leur niveau quand il est connu (aucun niveau n'est déduit).
@@ -75,8 +79,8 @@ export function InventaireTechnos() {
         const a = (boucle(i - p, N) * 2 * Math.PI) / N; // 0 = en haut
         const x = rayon * Math.sin(a);
         const y = -rayon * Math.cos(a);
-        // Les faces suivent l'hexagone sans jamais passer tête en bas
-        const r = 69.3 * Math.sin(2 * a);
+        // Les faces suivent le polygone sans jamais passer tête en bas
+        const r = INCLINAISON * Math.sin(2 * a);
         const face = Math.max(0, Math.cos(a));
         const s = 0.9 + 0.22 * face ** 4;
         el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) perspective(800px) rotateX(${(16 + 10 * (1 - face)).toFixed(1)}deg) scale(${s.toFixed(3)})`;

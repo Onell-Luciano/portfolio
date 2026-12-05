@@ -1089,8 +1089,17 @@ export const technologies: GroupeTechno[] = [
     items: [
       "React / Next.js",
       "Node.js / Express",
-      "NestJS",
       "FastAPI",
+      "Spring Boot",
+      "Flutter",
+      "Leaflet.js",
+      "Streamlit",
+    ],
+  },
+  {
+    categorie: { fr: "Écosystème JavaScript", en: "JavaScript ecosystem" },
+    items: [
+      "NestJS",
       "Prisma",
       "Three.js",
       "Vite",
@@ -1100,10 +1109,6 @@ export const technologies: GroupeTechno[] = [
       "Framer Motion",
       "Vitest",
       "Playwright",
-      "Spring Boot",
-      "Flutter",
-      "Leaflet.js",
-      "Streamlit",
     ],
   },
   {
