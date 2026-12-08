@@ -569,8 +569,8 @@ export const projets: Projet[] = ([
       en: "Multi-sector agricultural data to make legible, and a need for weather monitoring suited to Madagascar.",
     },
     gesteTechnique: {
-      fr: "Une cartographie web multi-couches où aires protégées, hydrographie et données météorologiques sont combinées pour éclairer les décisions, dans une même application que l'on peut interroger en langage naturel.",
-      en: "Multi-layer web mapping where protected areas, hydrography and weather data are combined to inform decisions, in a single application that can be queried in natural language.",
+      fr: "Une cartographie web multi-couches où aires protégées, hydrographie et données météorologiques sont combinées pour éclairer les décisions, avec une heatmap des activités des filières développée de zéro, dans une même application que l'on peut interroger en langage naturel.",
+      en: "Multi-layer web mapping where protected areas, hydrography and weather data are combined to inform decisions, with a from-scratch heatmap of sector activities, in a single application that can be queried in natural language.",
     },
     resultat: {
       fr: "Un outil d'aide à la décision pour les activités de Bionexx, appuyé sur des données environnementales et météorologiques croisées.",
@@ -583,6 +583,11 @@ export const projets: Projet[] = ([
         en: "Advanced decision support: protected areas, hydrography and weather combined",
       },
       { fr: "Aires protégées et hydrographie de Madagascar", en: "Madagascar's protected areas and hydrography" },
+      { fr: "Données des établissements d'éducation de Madagascar", en: "Data on Madagascar's educational institutions" },
+      {
+        fr: "Heatmap des activités des filières de Bionexx, développée de zéro",
+        en: "Heatmap of Bionexx's sector activities, built from scratch",
+      },
       { fr: "Centre météo complet pour l'agriculture", en: "Comprehensive weather center for agriculture" },
       { fr: "Assistant IA conversationnel intégré à la plateforme", en: "Conversational AI assistant built into the platform" },
     ],
@@ -612,6 +617,7 @@ export const projets: Projet[] = ([
         elements: [
           { fr: "Données agricoles · météo", en: "Agricultural · weather data" },
           { fr: "Aires protégées · hydrographie", en: "Protected areas · hydrography" },
+          { fr: "Établissements d'éducation", en: "Educational institutions" },
         ],
       },
       {
@@ -1113,35 +1119,54 @@ export const projets: Projet[] = ([
       fr: "Chambre de Commerce et d'Industrie · Fianarantsoa",
       en: "Chamber of Commerce and Industry · Fianarantsoa",
     },
-    categorie: { fr: "SIG · Web Mapping", en: "GIS · Web Mapping" },
-    domaines: ["GIS", "Full-Stack"],
+    categorie: { fr: "SIG · Web Mapping · Aide à la décision", en: "GIS · Web Mapping · Decision support" },
+    domaines: ["GIS", "Full-Stack", "Data"],
     stack: ["Node.js", "PostgreSQL", "PostGIS", "Leaflet.js", "GeoJSON"],
     description: {
-      fr: "Amélioration d'une application SIG interactive : données enrichies et navigation plus fluide.",
-      en: "Improvement of an interactive GIS application: richer data and smoother navigation.",
+      fr: "Amélioration d'une application SIG interactive pour la région Haute Matsiatra : affichage des différentes activités économiques sur carte pour l'aide à la décision, statistiques et heatmap des activités économiques développée de zéro.",
+      en: "Improvement of an interactive GIS application for the Haute Matsiatra region: economic activities displayed on a map for decision support, statistics, and a heatmap of economic activities built from scratch.",
     },
     probleme: {
-      fr: "Une application cartographique à enrichir sans perdre en fluidité.",
-      en: "A mapping application to enrich without losing fluidity.",
+      fr: "Les activités économiques de la Haute Matsiatra étaient difficiles à lire d'un coup d'œil, et l'application cartographique devait s'enrichir sans perdre en fluidité.",
+      en: "The economic activities of Haute Matsiatra were hard to read at a glance, and the mapping application had to grow richer without losing fluidity.",
     },
     gesteTechnique: {
-      fr: "Cartographie web et API sur une base de données spatiale.",
-      en: "Web mapping and an API on a spatial database.",
+      fr: "Cartographie web et API sur une base de données spatiale, avec des statistiques et une heatmap des activités économiques développée de zéro.",
+      en: "Web mapping and an API on a spatial database, with statistics and a heatmap of economic activities built from scratch.",
     },
     resultat: {
-      fr: "Une application plus riche et plus fluide.",
-      en: "A richer, smoother application.",
+      fr: "Une carte plus riche et plus fluide, qui aide à décider où et comment agir sur le tissu économique régional.",
+      en: "A richer, smoother map that helps decide where and how to act on the regional economy.",
     },
     pointsCles: [
+      {
+        fr: "Activités économiques de la Haute Matsiatra sur carte, pour l'aide à la décision",
+        en: "Haute Matsiatra economic activities on a map, for decision support",
+      },
+      { fr: "Heatmap des activités économiques, développée de zéro", en: "Heatmap of economic activities, built from scratch" },
+      { fr: "Statistiques des activités économiques", en: "Economic activity statistics" },
       { fr: "Intégration de données géographiques", en: "Geographic data integration" },
       { fr: "Cartes interactives", en: "Interactive maps" },
       { fr: "Performances d'affichage", en: "Display performance" },
     ],
     visuels: [],
     schema: [
-      { titre: { fr: "Données", en: "Data" }, elements: [{ fr: "Géodonnées", en: "Geodata" }] },
+      {
+        titre: { fr: "Données", en: "Data" },
+        elements: [
+          { fr: "Géodonnées", en: "Geodata" },
+          { fr: "Activités économiques", en: "Economic activities" },
+        ],
+      },
       { titre: "API", elements: ["Node.js"] },
-      { titre: { fr: "Carte", en: "Map" }, elements: [{ fr: "Navigation fluide", en: "Smooth navigation" }] },
+      {
+        titre: { fr: "Carte", en: "Map" },
+        elements: [
+          { fr: "Heatmap · statistiques", en: "Heatmap · statistics" },
+          { fr: "Navigation fluide", en: "Smooth navigation" },
+        ],
+      },
+      { titre: { fr: "Usage", en: "Use" }, elements: [{ fr: "Aide à la décision", en: "Decision support" }] },
     ],
   },
   {
@@ -1431,8 +1456,8 @@ export const experiences: Experience[] = [
       en: "Interactive Mapping, Advanced Weather Center & AI Assistant",
     },
     description: {
-      fr: "Visualisation des vastes données multi-filière de Bionexx, développement d'un centre météo avancé de Madagascar pour les études agricoles et intégration d'une IA conversationnelle à la plateforme. Collecte de données sur le terrain avec KoboToolbox.",
-      en: "Visualizing extensive multi-sector Bionexx data, developing an advanced Madagascar weather center for agricultural studies and integrating conversational AI into the platform. Field data collection with KoboToolbox.",
+      fr: "Visualisation des vastes données multi-filière de Bionexx, développement d'un centre météo avancé de Madagascar pour les études agricoles et intégration d'une IA conversationnelle à la plateforme. Heatmap des activités des filières développée de zéro, manipulation des données des établissements d'éducation de Madagascar. Collecte de données sur le terrain avec KoboToolbox.",
+      en: "Visualizing extensive multi-sector Bionexx data, developing an advanced Madagascar weather center for agricultural studies and integrating conversational AI into the platform. A from-scratch heatmap of sector activities, and work with data on Madagascar's educational institutions. Field data collection with KoboToolbox.",
     },
     stack: ["Leaflet.js", "PostGIS", "OpenWeatherMap", "LLM", "KoboToolbox"],
     enCours: true,
@@ -1557,8 +1582,8 @@ export const experiences: Experience[] = [
     },
     role: { fr: "Développeur Web Mapping", en: "Web Mapping Developer" },
     description: {
-      fr: "Amélioration d'une application SIG interactive avec données GeoJSON et PostGIS, cartes Leaflet.js, API backend Node.js et optimisation des performances d'affichage et de navigation.",
-      en: "Improved an interactive GIS application with GeoJSON and PostGIS data, dynamic Leaflet.js maps, Node.js backend APIs, and better display performance and navigation.",
+      fr: "Amélioration d'une application SIG interactive pour la région Haute Matsiatra : affichage des activités économiques sur carte pour l'aide à la décision, statistiques et heatmap des activités économiques développée de zéro. Données GeoJSON et PostGIS, cartes Leaflet.js, API backend Node.js et optimisation des performances d'affichage et de navigation.",
+      en: "Improved an interactive GIS application for the Haute Matsiatra region: economic activities displayed on a map for decision support, statistics, and a heatmap of economic activities built from scratch. GeoJSON and PostGIS data, Leaflet.js maps, Node.js backend APIs, and better display performance and navigation.",
     },
     stack: ["Node.js", "PostgreSQL", "PostGIS", "Leaflet.js", "GeoJSON"],
     projets: ["cci"],
