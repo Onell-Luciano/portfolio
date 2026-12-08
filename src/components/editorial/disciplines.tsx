@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { asLocale, disciplines, domaineLabel, getProjet, pad, profil, type Domaine } from "@/data/portfolio";
 import { Link } from "@/i18n/navigation";
+import { ETAPES } from "@/lib/visite";
 import { MotifDiscipline } from "./motif-discipline";
 
 /** Teintes de domaine du thème sombre : la bande est toujours de nuit. */
@@ -29,6 +30,7 @@ const N = disciplines.length;
 export function Disciplines({ numero }: { numero: string }) {
   const t = useTranslations("disciplines");
   const tn = useTranslations("nav");
+  const tv = useTranslations("visite");
   const locale = asLocale(useLocale());
   const reduce = useReducedMotion();
 
@@ -114,7 +116,10 @@ export function Disciplines({ numero }: { numero: string }) {
         {/* En-tête de section, version nuit */}
         <header className="grid gap-y-5 md:grid-cols-12 md:items-end md:gap-x-8">
           <p className="label text-[color:var(--bn-doux)] md:col-span-2">
-            ({numero}) {tn("disciplines")}
+            <span className="block opacity-75">
+              {tv("etape")} {numero} / {String(ETAPES.length).padStart(2, "0")}
+            </span>
+            {tn("disciplines")}
           </p>
           <div className="md:col-span-10">
             <h2 id="disciplines-title" className="max-w-[22ch] font-serif text-[clamp(1.75rem,3.4vw,3.25rem)] font-light leading-[1.05] tracking-[-0.02em]">

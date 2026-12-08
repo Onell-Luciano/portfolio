@@ -20,6 +20,8 @@
   --ink-soft: #5e5b55;
   --accent: #c8552f;
   --accent-ink: #a8431f;
+  --fond-accent: #a8431f; /* boutons d'action : texte blanc 5,6:1 */
+  --sur-accent: #ffffff;
   --sage: #3d5a50;
   --rule: rgba(10, 10, 11, 0.14);
   --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
@@ -73,6 +75,8 @@
     --ink-soft: #a49f94;
     --accent: #e2774f;
     --accent-ink: #ef9472;
+    --fond-accent: #e2774f;
+    --sur-accent: #12110f;
     --sage: #8fb5a6;
     --rule: rgba(236, 231, 220, 0.14);
     color-scheme: dark;
@@ -108,6 +112,8 @@
   --ink-soft: #a49f94;
   --accent: #e2774f;
   --accent-ink: #ef9472;
+  --fond-accent: #e2774f;
+  --sur-accent: #12110f;
   --sage: #8fb5a6;
   --rule: rgba(236, 231, 220, 0.14);
   color-scheme: dark;
@@ -963,4 +969,37 @@ html.vt-theme::view-transition-new(root) {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Visite guidée ─────────────────────────────────────────────── */
+
+/* Bouton d'action principal (« Commencer la visite », « Contact ») */
+.bouton-accent {
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -12px var(--fond-accent);
+  transition: transform 200ms var(--ease-signature), box-shadow 200ms ease, filter 200ms ease;
+}
+.bouton-accent:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Billet de visite : perforations entre la souche et le billet */
+.billet-perfore {
+  background-image: radial-gradient(circle, var(--paper) 0.42rem, transparent 0.45rem);
+  background-size: 100% 1.35rem;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* Épingles du sentier : petite pulsation sur l'étape survolée */
+.epingle-etape {
+  transition: transform 250ms var(--ease-signature), background-color 250ms ease, color 250ms ease;
+}
+.etape-lien:hover .epingle-etape,
+.etape-lien:focus-visible .epingle-etape {
+  transform: translateY(-3px) scale(1.12);
+  background: var(--fond-accent);
+  color: var(--sur-accent);
 }

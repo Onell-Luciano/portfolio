@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { ETAPES } from "@/lib/visite";
 import { RevealMask } from "./reveal-mask";
 
 const TAILLES = {
@@ -6,7 +8,7 @@ const TAILLES = {
   md: "text-[clamp(2.25rem,5.5vw,6rem)] leading-[0.95] tracking-[-0.03em]",
 };
 
-/** Titre de section : libellé numéroté en marge, titre qui porte une idée. */
+/** Titre de section : l'étape de la visite en marge (« Étape 03 / 07 · Tous les projets »), titre qui porte une idée. */
 export function SectionHeading({
   numero,
   label,
@@ -22,10 +24,14 @@ export function SectionHeading({
   id: string;
   taille?: keyof typeof TAILLES;
 }) {
+  const t = useTranslations("visite");
   return (
     <header className="grid gap-y-6 md:grid-cols-12 md:items-end md:gap-x-8 md:gap-y-8">
       <p className="label text-sage md:col-span-2 md:pb-[1.2vw]">
-        ({numero}) {label}
+        <span className="block text-ink-soft">
+          {t("etape")} {numero} / {String(ETAPES.length).padStart(2, "0")}
+        </span>
+        {label}
       </p>
       <h2 id={id} className={`font-serif font-light md:col-span-10 ${TAILLES[taille]}`}>
         <RevealMask as="span" className="block">

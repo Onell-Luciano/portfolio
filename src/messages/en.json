@@ -5,18 +5,18 @@
     "sections": "Sections",
     "menu": "Open menu",
     "menuFermer": "Close menu",
-    "cas": "Case studies",
-    "index": "Index",
+    "cas": "Featured work",
+    "index": "All projects",
     "methode": "Approach",
-    "inventaire": "Inventory",
-    "parcours": "Trajectory",
+    "inventaire": "Tools",
+    "parcours": "Background",
     "contact": "Contact",
     "language": "Language",
     "cv": "CV",
     "themeSombre": "Dark theme",
     "themeVersSombre": "Switch to dark theme",
     "themeVersClair": "Switch to light theme",
-    "disciplines": "Disciplines"
+    "disciplines": "Skills"
   },
   "hero": {
     "localTime": "Local time",
@@ -116,7 +116,7 @@
   },
   "projet": {
     "caseStudy": "Case study No. {n}",
-    "back": "Back to index",
+    "back": "Back to projects",
     "of": "of",
     "period": "Period",
     "context": "Context",
@@ -161,5 +161,63 @@
     "liste": "Every project",
     "indice": "Hover a point for a preview, click to open the case study · the legend filters by domain.",
     "indiceTactile": "Tap a point for a preview · the legend filters by domain."
+  },
+  "visite": {
+    "etape": "Stop",
+    "commencer": "Start the tour",
+    "contacter": "Get in touch",
+    "duree": "≈ {minutes} min",
+    "dureeSec": "≈ {secondes} s",
+    "billet": "Visitor ticket",
+    "titre": "Welcome to my world.",
+    "intro": "A guided tour in 7 stops: click a stop to jump straight there, or follow the guide at the bottom of the screen.",
+    "depart": "Departure",
+    "arrivee": "Arrival",
+    "dureeTotale": "Duration",
+    "prix": "Admission",
+    "gratuit": "Free, no sign-up",
+    "numero": "No.",
+    "guide": "Tour guide",
+    "plan": "Map",
+    "fermerPlan": "Close the map",
+    "suivante": "Next stop",
+    "suivanteCourt": "Next",
+    "suivanteVers": "Next stop: {titre}",
+    "premiereVers": "First stop: {titre}",
+    "premiere": "First stop",
+    "pret": "Ready for the tour?",
+    "fin": "End of the tour. Thank you!",
+    "retour": "See the map again",
+    "aller": "Go to stop",
+    "etapes": {
+      "disciplines": {
+        "titre": "My skills",
+        "quoi": "The 4 fields I work in"
+      },
+      "cas": {
+        "titre": "Featured work",
+        "quoi": "My standout projects, in pictures"
+      },
+      "index": {
+        "titre": "All my projects",
+        "quoi": "My projects on a map, sorted by field"
+      },
+      "methode": {
+        "titre": "How I work",
+        "quoi": "Key figures, strengths and languages"
+      },
+      "inventaire": {
+        "titre": "My tools",
+        "quoi": "The technologies I master, by level"
+      },
+      "parcours": {
+        "titre": "My background",
+        "quoi": "Experience, degrees and certifications"
+      },
+      "contact": {
+        "titre": "Get in touch",
+        "quoi": "Email, CV and GitHub"
+      }
+    }
   }
 }

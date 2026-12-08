@@ -7,6 +7,7 @@ import { asLocale, profil } from "@/data/portfolio";
 import { TOPO_REPERE as REPERE } from "@/data/topographie";
 import { coordonneesRelief, formaterCoordonnees } from "@/lib/geo";
 import { useEstClient } from "@/lib/use-fine-pointer";
+import { DUREE_TOTALE_MIN } from "@/lib/visite";
 import { Relief } from "./relief";
 import { Reticule } from "./reticule";
 
@@ -32,7 +33,7 @@ const reveal = (delay: number) => ({ animationDelay: `${delay}ms` });
 
 export function HeroTypographique() {
   const t = useTranslations("hero");
-  const tn = useTranslations("nav");
+  const tv = useTranslations("visite");
   const locale = asLocale(useLocale());
   const ref = useRef<HTMLElement>(null);
   const reliefRef = useRef<HTMLDivElement>(null);
@@ -155,19 +156,23 @@ export function HeroTypographique() {
         {profil.coordonnees} · {profil.localisation[locale]}
       </p>
 
-      {/* Phrase-manifeste + indice de scroll */}
-      <div className="flex items-end justify-between gap-8">
+      {/* Phrase-manifeste + invitation à la visite : ce que je fais, et où aller ensuite */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
         <p className="reveal-css max-w-[38ch] text-lg leading-snug md:text-xl" style={reveal(700)}>
           {profil.positionnement[locale]}
         </p>
-        <a
-          href="#cas"
-          className="reveal-css shrink-0 font-serif text-lg italic text-ink-soft hover:text-accent-ink"
-          style={reveal(850)}
-          aria-label={tn("cas")}
-        >
-          ({t("scroll")}) <span aria-hidden="true">↓</span>
-        </a>
+        <div className="reveal-css flex flex-wrap items-center gap-3" style={reveal(850)}>
+          <a href="#visite" className="bouton-accent label inline-flex items-center gap-3 rounded-full py-3.5 pl-6 pr-5">
+            {tv("commencer")}
+            <span className="coord rounded-full bg-black/15 px-2 py-0.5 normal-case tracking-normal">
+              {tv("duree", { minutes: DUREE_TOTALE_MIN })}
+            </span>
+            <span aria-hidden="true" className="motion-safe:animate-bounce">↓</span>
+          </a>
+          <a href="#contact" className="bouton-verre label px-5 py-3.5">
+            {tv("contacter")}
+          </a>
+        </div>
       </div>
     </section>
   );

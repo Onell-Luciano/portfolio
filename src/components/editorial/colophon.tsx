@@ -5,7 +5,7 @@ export function Colophon() {
   const t = useTranslations("colophon");
 
   return (
-    <footer className="px-page pb-10 pt-16">
+    <footer className="px-page pb-28 pt-16 md:pb-32">
       <div className="label flex flex-col gap-6 border-t border-rule pt-8 text-ink-soft md:flex-row md:items-baseline md:justify-between">
         <p className="max-w-[90ch] normal-case tracking-normal text-[0.8125rem]">
           <span className="whitespace-nowrap">

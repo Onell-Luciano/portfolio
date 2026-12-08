@@ -5,12 +5,14 @@ import { Colophon } from "@/components/editorial/colophon";
 import { Contact } from "@/components/editorial/contact";
 import { Disciplines } from "@/components/editorial/disciplines";
 import { EtudesDeCas } from "@/components/editorial/etudes-de-cas";
+import { GuideVisite } from "@/components/editorial/guide-visite";
 import { Header } from "@/components/editorial/header";
 import { HeroTypographique } from "@/components/editorial/hero-typographique";
 import { IndexProjets } from "@/components/editorial/index-projets";
 import { InventaireTechnos } from "@/components/editorial/inventaire-technos";
 import { Methode } from "@/components/editorial/methode";
 import { Parcours } from "@/components/editorial/parcours";
+import { PlanVisite } from "@/components/editorial/plan-visite";
 import { PortraitProfil } from "@/components/editorial/portrait-profil";
 import { SectionHeading } from "@/components/editorial/section-heading";
 import { asLocale, profil, projets } from "@/data/portfolio";
@@ -23,10 +25,10 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
 }
 
 /**
- * Ordre de lecture pensé pour 30 secondes : le portrait, les quatre disciplines
- * à parts égales, puis le travail
- * (études de cas, index), la méthode, les outils et le parcours.
- * Les phrases d'accroche d'origine sont réparties une par section.
+ * Une visite guidée : l'accueil invite à « Commencer la visite », le billet de visite
+ * montre les sept étapes, puis chaque section est une étape (compétences, projets phares,
+ * tous les projets, méthode, outils, parcours, contact). Le guide flottant propose
+ * toujours l'étape suivante. Les phrases d'accroche d'origine sont réparties une par section.
  */
 function Accueil() {
   const t = useTranslations();
@@ -37,6 +39,7 @@ function Accueil() {
       <Header />
       <main id="contenu">
         <HeroTypographique />
+        <PlanVisite />
         <PortraitProfil />
         <Disciplines numero="01" />
 
@@ -107,6 +110,7 @@ function Accueil() {
           </div>
         </section>
       </main>
+      <GuideVisite />
       <Colophon />
     </>
   );

@@ -5,10 +5,10 @@
     "sections": "Sections",
     "menu": "Ouvrir le menu",
     "menuFermer": "Fermer le menu",
-    "cas": "Études de cas",
-    "index": "Index",
+    "cas": "Projets phares",
+    "index": "Tous les projets",
     "methode": "Méthode",
-    "inventaire": "Inventaire",
+    "inventaire": "Outils",
     "parcours": "Parcours",
     "contact": "Contact",
     "language": "Langue",
@@ -16,7 +16,7 @@
     "themeSombre": "Thème sombre",
     "themeVersSombre": "Passer au thème sombre",
     "themeVersClair": "Passer au thème clair",
-    "disciplines": "Disciplines"
+    "disciplines": "Compétences"
   },
   "hero": {
     "localTime": "Heure locale",
@@ -116,7 +116,7 @@
   },
   "projet": {
     "caseStudy": "Étude de cas N° {n}",
-    "back": "Retour à l'index",
+    "back": "Retour aux projets",
     "of": "sur",
     "period": "Période",
     "context": "Contexte",
@@ -161,5 +161,63 @@
     "liste": "Tous les projets",
     "indice": "Survolez un point pour l’aperçu, cliquez pour ouvrir la fiche · la légende filtre par domaine.",
     "indiceTactile": "Touchez un point pour l’aperçu · la légende filtre par domaine."
+  },
+  "visite": {
+    "etape": "Étape",
+    "commencer": "Commencer la visite",
+    "contacter": "Me contacter",
+    "duree": "≈ {minutes} min",
+    "dureeSec": "≈ {secondes} s",
+    "billet": "Billet de visite",
+    "titre": "Bienvenue dans mon monde.",
+    "intro": "Une visite guidée en 7 étapes : cliquez sur une étape pour y aller directement, ou suivez le guide en bas de l’écran.",
+    "depart": "Départ",
+    "arrivee": "Arrivée",
+    "dureeTotale": "Durée",
+    "prix": "Entrée",
+    "gratuit": "Libre, sans inscription",
+    "numero": "N°",
+    "guide": "Guide de visite",
+    "plan": "Plan",
+    "fermerPlan": "Fermer le plan",
+    "suivante": "Étape suivante",
+    "suivanteCourt": "Suivante",
+    "suivanteVers": "Étape suivante : {titre}",
+    "premiereVers": "Première étape : {titre}",
+    "premiere": "Première étape",
+    "pret": "Prêt pour la visite ?",
+    "fin": "Fin de la visite. Merci !",
+    "retour": "Revoir le plan",
+    "aller": "Aller à l’étape",
+    "etapes": {
+      "disciplines": {
+        "titre": "Mes compétences",
+        "quoi": "Les 4 domaines où j’interviens"
+      },
+      "cas": {
+        "titre": "Mes projets phares",
+        "quoi": "Mes réalisations marquantes, en images"
+      },
+      "index": {
+        "titre": "Tous mes projets",
+        "quoi": "Mes projets sur une carte, triés par domaine"
+      },
+      "methode": {
+        "titre": "Ma façon de travailler",
+        "quoi": "Chiffres clés, qualités et langues"
+      },
+      "inventaire": {
+        "titre": "Mes outils",
+        "quoi": "Les technologies que je maîtrise, par niveau"
+      },
+      "parcours": {
+        "titre": "Mon parcours",
+        "quoi": "Expériences, diplômes et certifications"
+      },
+      "contact": {
+        "titre": "Me contacter",
+        "quoi": "E-mail, CV et GitHub"
+      }
+    }
   }
 }

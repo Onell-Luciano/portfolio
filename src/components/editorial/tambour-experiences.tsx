@@ -18,7 +18,7 @@ import { EASE_SIGNATURE } from "./reveal-mask";
 
 const N = experiences.length;
 const PAS = 34; // degrés entre deux cartes sur le tambour
-const PAR_CARTE = 30; // hauteur de défilement par expérience, en svh
+const PAR_CARTE = 18; // hauteur de défilement par expérience, en svh (court : le parcours se lit vite)
 
 const nomCourt = (role: string) => role.split(" · ")[0];
 
@@ -99,7 +99,7 @@ export function TambourExperiences() {
   return (
     <>
       <div ref={piste} className="relative" style={{ height: `calc(100svh + ${(N - 1) * PAR_CARTE}svh)` }}>
-        <div className="sticky top-0 flex h-svh flex-col pb-6 pt-24 md:pt-28">
+        <div className="sticky top-0 flex h-svh flex-col pb-20 pt-24 md:pb-24 md:pt-28">
           <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,0.9fr)_minmax(0,1fr)] gap-y-6 md:grid-cols-12 md:grid-rows-1 md:gap-x-8">
             {/* Le tambour */}
             <div

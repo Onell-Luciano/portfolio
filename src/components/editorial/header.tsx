@@ -7,16 +7,18 @@ import { profil } from "@/data/portfolio";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useMediaQuery } from "@/lib/use-fine-pointer";
+import { ETAPES, type Etape } from "@/lib/visite";
 import { ProfilAltitude } from "./profil-altitude";
 import { EASE_SIGNATURE } from "./reveal-mask";
 import { ThemeToggle } from "./theme-toggle";
 
-export const SECTIONS = ["disciplines", "cas", "index", "methode", "inventaire", "parcours", "contact"] as const;
-export type Section = (typeof SECTIONS)[number];
+// Les sections de l'accueil sont les étapes de la visite guidée (lib/visite.ts).
+export const SECTIONS = ETAPES;
+export type Section = Etape;
 const AUCUNE_SECTION: readonly Section[] = []; // stable : pas de nouveau tableau à chaque rendu
 
 /** Section la plus proche du milieu de l'écran (accueil uniquement). */
-function useSectionCourante(actif: boolean) {
+export function useSectionCourante(actif: boolean) {
   const [courante, setCourante] = useState<Section | null>(null);
 
   useEffect(() => {
@@ -66,6 +68,7 @@ function useHauteur(ref: RefObject<HTMLElement | null>, defaut: number) {
  */
 export function Header({ entete }: { entete?: string }) {
   const t = useTranslations("nav");
+  const tv = useTranslations("visite");
   const locale = useLocale();
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -150,7 +153,13 @@ export function Header({ entete }: { entete?: string }) {
                   <Link
                     href={{ pathname: "/", hash: id }}
                     aria-current={courante === id ? "location" : undefined}
-                    className={`block rounded-full px-3.5 py-2 transition-colors duration-300 ${courante === id ? "bg-ink text-paper" : "hover:bg-ink/5 hover:text-accent-ink"}`}
+                    className={`block rounded-full px-3.5 py-2 transition-colors duration-300 ${
+                      courante === id
+                        ? "bg-ink text-paper"
+                        : id === "contact"
+                          ? "bouton-accent"
+                          : "hover:bg-ink/5 hover:text-accent-ink"
+                    }`}
                   >
                     {t(id)}
                   </Link>
@@ -234,7 +243,10 @@ export function Header({ entete }: { entete?: string }) {
                     }`}
                   >
                     <span className="coord text-ink-soft">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="font-serif text-3xl leading-tight tracking-tight">{t(id)}</span>
+                    <span className="min-w-0">
+                      <span className="block font-serif text-3xl leading-tight tracking-tight">{tv(`etapes.${id}.titre`)}</span>
+                      <span className="mt-1 block text-sm text-ink-soft">{tv(`etapes.${id}.quoi`)}</span>
+                    </span>
                   </Link>
                 </li>
               ))}
