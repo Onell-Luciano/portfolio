@@ -1419,10 +1419,10 @@ export const experiences: Experience[] = [
       en: "Interactive Mapping, Advanced Weather Center & AI Assistant",
     },
     description: {
-      fr: "Visualisation des vastes données multi-filière de Bionexx, développement d'un centre météo avancé de Madagascar pour les études agricoles et intégration d'une IA conversationnelle à la plateforme.",
-      en: "Visualizing extensive multi-sector Bionexx data, developing an advanced Madagascar weather center for agricultural studies and integrating conversational AI into the platform.",
+      fr: "Visualisation des vastes données multi-filière de Bionexx, développement d'un centre météo avancé de Madagascar pour les études agricoles et intégration d'une IA conversationnelle à la plateforme. Collecte de données sur le terrain avec KoboToolbox.",
+      en: "Visualizing extensive multi-sector Bionexx data, developing an advanced Madagascar weather center for agricultural studies and integrating conversational AI into the platform. Field data collection with KoboToolbox.",
     },
-    stack: ["Leaflet.js", "PostGIS", "OpenWeatherMap", "LLM"],
+    stack: ["Leaflet.js", "PostGIS", "OpenWeatherMap", "LLM", "KoboToolbox"],
     enCours: true,
     projets: ["webMapping", "bionexx"],
   },
