@@ -265,8 +265,104 @@ export const disciplines: Discipline[] = [
 */
 export const projets: Projet[] = ([
   {
-    id: "agrivision",
+    id: "maso",
     numero: 2,
+    coordonnee: { x: 97, y: 80 },
+    vedette: true,
+    titre: { fr: "Maso", en: "Maso" },
+    annee: 2026,
+    periode: { fr: "Depuis oct. 2026 · En cours", en: "Since Oct. 2026 · Ongoing" },
+    contexte: {
+      fr: "Proposé au MFG et à Madagascar National Parks",
+      en: "Proposed to MFG and Madagascar National Parks",
+    },
+    categorie: { fr: "SIG · Conservation · Mobile hors ligne", en: "GIS · Conservation · Offline mobile" },
+    domaines: ["GIS", "Full-Stack", "Mobile", "Data"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "TanStack Query",
+      "Leaflet",
+      "Recharts",
+      "Express 5",
+      "Zod",
+      "Swagger",
+      "Prisma",
+      "PostgreSQL / PostGIS",
+      "JWT",
+      "Flutter",
+      "SQLite",
+      "Docker",
+    ],
+    description: {
+      fr: "Plateforme de surveillance de la forêt, proposée au Madagascar Fauna and Flora Group (MFG) et à Madagascar National Parks (MNP), qui gèrent la Réserve naturelle intégrale de Betampona et le Parc Ivoloina : chaque observation de terrain, même faite sans réseau, rejoint une carte commune et indique où agir en premier.",
+      en: "A forest monitoring platform, proposed to the Madagascar Fauna and Flora Group (MFG) and Madagascar National Parks (MNP), who manage the Betampona Strict Nature Reserve and Parc Ivoloina: every field observation, even one made offline, joins a shared map and shows where to act first.",
+    },
+    probleme: {
+      fr: "Faune, pressions humaines et plantes invasives sont relevées sur le terrain, souvent sans réseau, puis restent éparpillées : difficile de savoir où intervenir en priorité.",
+      en: "Wildlife, human pressures and invasive plants are recorded in the field, often with no network, then stay scattered: it is hard to know where to step in first.",
+    },
+    gesteTechnique: {
+      fr: "Une application mobile qui fonctionne hors ligne et une plateforme web cartographique, réunies autour d'une même base géographique.",
+      en: "An offline-first mobile app and a web mapping platform, built around a single geographic database.",
+    },
+    resultat: {
+      fr: "Une vue commune de l'état de la forêt pour les équipes de terrain, les coordinateurs et les chercheurs, avec des priorités d'action expliquées.",
+      en: "A shared view of the forest's condition for field teams, coordinators and researchers, with explained action priorities.",
+    },
+    role: {
+      fr: "Initiative personnelle : conception du projet, proposition aux deux organisations, développement full-stack et mobile.",
+      en: "Personal initiative: project design, proposal to both organisations, full-stack and mobile development.",
+    },
+    pointsCles: [
+      { fr: "Saisie de terrain hors ligne, synchronisée au retour du réseau", en: "Offline field data entry, synced once back online" },
+      { fr: "Carte commune : faune, flore, pressions humaines, invasives", en: "Shared map: wildlife, flora, human pressures, invasives" },
+      { fr: "Priorités d'intervention et suivi des foyers d'invasives", en: "Intervention priorities and invasive outbreak tracking" },
+      { fr: "Alertes envoyées aux patrouilles", en: "Alerts sent to patrols" },
+      { fr: "Validation des données et protection des espèces sensibles", en: "Data validation and protection of sensitive species" },
+      { fr: "Interface en malgache, français et anglais", en: "Interface in Malagasy, French and English" },
+    ],
+    visuels: [
+      {
+        src: "/projets/MASO/login_page.png",
+        alt: {
+          fr: "Page de connexion de Maso, « l'œil sur la forêt »",
+          en: "Maso sign-in page, “an eye on the forest”",
+        },
+        largeur: 1100,
+        hauteur: 562,
+      },
+      {
+        src: "/projets/MASO/Dashboard.png",
+        alt: {
+          fr: "Tableau de bord de surveillance de la forêt, avec filtres et carte de Betampona et Ivoloina",
+          en: "Forest monitoring dashboard, with filters and a map of Betampona and Ivoloina",
+        },
+        largeur: 1100,
+        hauteur: 562,
+      },
+      {
+        src: "/projets/MASO/profile.png",
+        alt: {
+          fr: "Page de profil et préférences de l'utilisateur",
+          en: "User profile and preferences page",
+        },
+        largeur: 1100,
+        hauteur: 562,
+      },
+    ],
+    schema: [
+      { titre: { fr: "Observer", en: "Observe" }, elements: [{ fr: "Terrain, même hors ligne", en: "Field, even offline" }] },
+      { titre: { fr: "Valider", en: "Validate" }, elements: [{ fr: "Données vérifiées", en: "Verified data" }] },
+      { titre: { fr: "Cartographier", en: "Map" }, elements: [{ fr: "Carte commune", en: "Shared map" }] },
+      { titre: { fr: "Agir", en: "Act" }, elements: [{ fr: "Priorités · alertes", en: "Priorities · alerts" }] },
+    ],
+  },
+  {
+    id: "agrivision",
+    numero: 3,
     coordonnee: { x: 96, y: 72 },
     vedette: true,
     titre: { fr: "AgriVision", en: "AgriVision" },
@@ -359,7 +455,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "routeMada",
-    numero: 3,
+    numero: 4,
     coordonnee: { x: 93, y: 55 },
     vedette: true,
     titre: { fr: "RouteMada Live", en: "RouteMada Live" },
@@ -452,7 +548,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "webMapping",
-    numero: 4,
+    numero: 5,
     coordonnee: { x: 83, y: 72 },
     vedette: true,
     titre: { fr: "Cartographie web & plateforme météo", en: "Web Mapping & Weather Platform" },
@@ -518,7 +614,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "construction",
-    numero: 6,
+    numero: 7,
     coordonnee: { x: 64, y: 55 },
     vedette: true,
     titre: { fr: "Système de planification de chantier", en: "Construction Planning System" },
@@ -577,7 +673,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "nlp",
-    numero: 7,
+    numero: 8,
     coordonnee: { x: 53, y: 20 },
     vedette: true,
     titre: { fr: "NLP augmenté par LLM", en: "Enhanced NLP with LLM" },
@@ -729,7 +825,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "currency",
-    numero: 9,
+    numero: 10,
     coordonnee: { x: 40, y: 59 },
     titre: { fr: "Currency Track", en: "Currency Track" },
     annee: 2025,
@@ -771,7 +867,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "stock",
-    numero: 5,
+    numero: 6,
     coordonnee: { x: 78, y: 37 },
     titre: { fr: "Gestion de stock intelligente", en: "Intelligent Stock Management" },
     annee: 2026,
@@ -813,7 +909,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "transaction",
-    numero: 10,
+    numero: 11,
     coordonnee: { x: 30, y: 54 },
     titre: { fr: "Plateforme web de transactions en ligne", en: "Online Transaction Web Platform" },
     annee: 2025,
@@ -855,7 +951,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "sage100",
-    numero: 11,
+    numero: 12,
     coordonnee: { x: 27, y: 40 },
     vedette: true,
     titre: { fr: "SagePilot · Sage 100", en: "SagePilot · Sage 100" },
@@ -996,7 +1092,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "cci",
-    numero: 12,
+    numero: 13,
     coordonnee: { x: 13, y: 72 },
     titre: { fr: "Application SIG de la CCI", en: "CCI GIS Application" },
     annee: 2024,
@@ -1038,7 +1134,7 @@ export const projets: Projet[] = ([
   },
   {
     id: "data",
-    numero: 8,
+    numero: 9,
     coordonnee: { x: 49, y: 38 },
     titre: { fr: "Classification et nettoyage de données", en: "Data Classification & Cleaning" },
     annee: 2025,
@@ -1226,6 +1322,26 @@ export const experiences: Experience[] = [
     enCours: true,
     personnel: true,
     projets: ["hotelEco"],
+  },
+  {
+    id: "maso",
+    periode: { fr: "Depuis oct. 2026 · En cours", en: "Since Oct. 2026 · Ongoing" },
+    structure: {
+      fr: "Proposition au MFG et à Madagascar National Parks",
+      en: "Proposal to MFG and Madagascar National Parks",
+    },
+    role: {
+      fr: "Maso · Surveillance de la forêt de Betampona et d'Ivoloina",
+      en: "Maso · Forest monitoring for Betampona and Ivoloina",
+    },
+    description: {
+      fr: "Projet que j'ai proposé au Madagascar Fauna and Flora Group (MFG) et à Madagascar National Parks (MNP), qui gèrent la Réserve naturelle intégrale de Betampona et le Parc Ivoloina : plateforme web et mobile hors ligne de suivi de la faune, des pressions humaines et des plantes invasives.",
+      en: "A project I proposed to the Madagascar Fauna and Flora Group (MFG) and Madagascar National Parks (MNP), who manage the Betampona Strict Nature Reserve and Parc Ivoloina: an offline-first web and mobile platform to monitor wildlife, human pressures and invasive plants.",
+    },
+    stack: ["Next.js", "TypeScript", "Express", "PostGIS", "Flutter"],
+    enCours: true,
+    personnel: true,
+    projets: ["maso"],
   },
   {
     id: "agrivision",
