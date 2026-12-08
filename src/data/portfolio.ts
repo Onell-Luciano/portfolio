@@ -561,8 +561,8 @@ export const projets: Projet[] = ([
     domaines: ["GIS", "Data", "IA"],
     stack: ["Next.js", "React", "Leaflet.js", "PostGIS", "OpenStreetMap", "OpenWeatherMap", "OpenRouteService", "LLM"],
     description: {
-      fr: "Carte interactive et centre météo de Madagascar au service des activités de Bionexx, avec des fonctionnalités avancées d'aide à la décision qui croisent les aires protégées de Madagascar, son hydrographie et des données météorologiques complètes, et un assistant IA conversationnel.",
-      en: "An interactive map and weather center for Madagascar supporting Bionexx's operations, with advanced decision-support features that combine Madagascar's protected areas, its hydrography and comprehensive weather data, plus a conversational AI assistant.",
+      fr: "Carte interactive et centre météo de Madagascar au service des activités multi-filières de Bionexx, avec des fonctionnalités avancées d'aide à la décision qui croisent les aires protégées de Madagascar, son hydrographie et des données météorologiques complètes, et un assistant IA conversationnel.",
+      en: "An interactive map and weather center for Madagascar supporting Bionexx's multi-sector operations, with advanced decision-support features that combine Madagascar's protected areas, its hydrography and comprehensive weather data, plus a conversational AI assistant.",
     },
     probleme: {
       fr: "Des données agricoles multi-filières à rendre lisibles, et un besoin de suivi météo adapté à Madagascar.",
