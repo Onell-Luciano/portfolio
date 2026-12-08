@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useInView,
   useMotionValueEvent,
   useReducedMotion,
   type AnimationPlaybackControls,
@@ -12,6 +13,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { asLocale, nombreTechnos, niveauLabel, niveaux, pad, projets, technologies } from "@/data/portfolio";
+import { indiceDejaVu, marquerIndiceVu } from "@/lib/indice-unique";
 import { Fleche } from "./carrousel-courbe";
 import { EASE_SIGNATURE } from "./reveal-mask";
 
@@ -93,6 +95,21 @@ export function InventaireTechnos() {
   );
 
   useEffect(() => dessiner(pos.get()), [dessiner, pos]);
+
+  // Indice, une seule fois : à la première apparition, l'anneau esquisse une rotation
+  // puis revient, pour montrer qu'il se fait tourner. Toute interaction l'interrompt.
+  const visible = useInView(anneau, { once: true, amount: 0.5 });
+  const touche = useRef(false);
+  useEffect(() => {
+    if (!visible || !cote || reduce || indiceDejaVu("anneau")) return;
+    const minuteur = window.setTimeout(() => {
+      if (touche.current) return;
+      marquerIndiceVu("anneau");
+      const p = pos.get();
+      anim.current = animate(pos, [p, p + 0.42, p], { duration: 1.6, ease: "easeInOut", times: [0, 0.45, 1] });
+    }, 700);
+    return () => window.clearTimeout(minuteur);
+  }, [visible, cote, reduce, pos]);
   useMotionValueEvent(pos, "change", (p) => {
     dessiner(p);
     const i = ((Math.round(p) % N) + N) % N;
@@ -103,6 +120,7 @@ export function InventaireTechnos() {
   });
 
   const vers = (cible: number) => {
+    touche.current = true;
     anim.current?.stop();
     anim.current = animate(pos, cible, reduce ? { duration: 0 } : RESSORT);
   };
@@ -119,6 +137,7 @@ export function InventaireTechnos() {
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    touche.current = true;
     anim.current?.stop();
     const carte = (e.target as HTMLElement).closest<HTMLElement>("[data-carte]")?.dataset.carte;
     glisse.current = { a: angle(e), p: pos.get(), carte: carte ? Number(carte) : null, bouge: false };

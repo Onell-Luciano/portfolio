@@ -80,7 +80,7 @@
     "centre": "Stack",
     "technos": "technos",
     "familles": "familles",
-    "indice": "Faites tourner l'anneau ou choisissez une famille",
+    "indice": "Glissez pour faire tourner l’anneau, ou choisissez une famille",
     "precedent": "Famille précédente",
     "suivant": "Famille suivante"
   },
@@ -159,7 +159,7 @@
     "fermer": "Fermer l’aperçu",
     "versListe": "Voir la liste des projets",
     "liste": "Tous les projets",
-    "indice": "Survolez un point pour l’aperçu, cliquez pour ouvrir la fiche.",
-    "indiceTactile": "Touchez un point pour l’aperçu."
+    "indice": "Survolez un point pour l’aperçu, cliquez pour ouvrir la fiche · la légende filtre par domaine.",
+    "indiceTactile": "Touchez un point pour l’aperçu · la légende filtre par domaine."
   }
 }

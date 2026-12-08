@@ -5,11 +5,12 @@ import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from "
 import type { FeatureCollection } from "geojson";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { ComposableMap, Marker, useMapContext } from "react-simple-maps/core";
 import madagascarJson from "@/data/madagascar.json";
 import { domaineLabel, domainesCouleurs, pad, profil, projets, type Domaine, type Locale, type Projet } from "@/data/portfolio";
 import { Link } from "@/i18n/navigation";
+import { indiceDejaVu, marquerIndiceVu } from "@/lib/indice-unique";
 import { useEchelleSvg } from "@/lib/use-echelle-svg";
 import { useEstClient, useFinePointer, useMediaQuery } from "@/lib/use-fine-pointer";
 import { Relief } from "./relief";
@@ -168,7 +169,26 @@ export function CarteProjets({ locale, filtre }: { locale: Locale; filtre: Domai
     placer(e.clientX, e.clientY, true);
   };
 
-  const enLumiere = (id: string) => actif === id || feuille?.id === id;
+  // Indice, une seule fois : quand l'itinéraire a fini de se dessiner, le projet le plus
+  // récent s'allume un instant comme au survol, pour montrer que les points réagissent.
+  const [demo, setDemo] = useState<string | null>(null);
+  useEffect(() => {
+    if (!vu || reduce || indiceDejaVu("atlas")) return;
+    const dernier = ITINERAIRE[ITINERAIRE.length - 1]?.projet.id;
+    if (!dernier) return;
+    const debut = window.setTimeout(() => {
+      marquerIndiceVu("atlas");
+      setDemo(dernier);
+    }, (DEBUT_ITINERAIRE + DUREE_ITINERAIRE + 0.5) * 1000);
+    const fin = window.setTimeout(() => setDemo(null), (DEBUT_ITINERAIRE + DUREE_ITINERAIRE + 2.3) * 1000);
+    return () => {
+      window.clearTimeout(debut);
+      window.clearTimeout(fin);
+    };
+  }, [vu, reduce]);
+
+  const enLumiere = (id: string) =>
+    actif === id || feuille?.id === id || (demo === id && actif === null && feuille === null);
 
   // Curseur de géomètre : la longitude se lit en années, la latitude en domaines.
   const lieuSousCurseur = (cx: number, cy: number) => {

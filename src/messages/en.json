@@ -80,7 +80,7 @@
     "centre": "Stack",
     "technos": "tools",
     "familles": "families",
-    "indice": "Spin the ring or pick a family",
+    "indice": "Drag to spin the ring, or pick a family",
     "precedent": "Previous family",
     "suivant": "Next family"
   },
@@ -159,7 +159,7 @@
     "fermer": "Close the preview",
     "versListe": "Go to the project list",
     "liste": "Every project",
-    "indice": "Hover a point for a preview, click to open the case study.",
-    "indiceTactile": "Tap a point for a preview."
+    "indice": "Hover a point for a preview, click to open the case study · the legend filters by domain.",
+    "indiceTactile": "Tap a point for a preview · the legend filters by domain."
   }
 }
