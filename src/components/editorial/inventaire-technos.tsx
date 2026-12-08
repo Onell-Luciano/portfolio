@@ -129,6 +129,21 @@ export function InventaireTechnos() {
     vers(Math.round(p + boucle(i - p, N)));
   };
 
+  // Petit écran : la liste des outils est sous l'anneau. Après un choix (carte touchée,
+  // famille choisie), on l'amène à l'écran si elle est hors de vue, pour qu'on voie tout de suite les outils.
+  const detail = useRef<HTMLDivElement>(null);
+  const montrerDetail = () => {
+    if (window.matchMedia("(min-width: 64rem)").matches) return;
+    window.setTimeout(() => {
+      const el = detail.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.6 || r.top < 0) {
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }, reduce ? 0 : 380);
+  };
+
   // Glisser : l'anneau suit l'angle du pointeur autour du centre
   const glisse = useRef<{ a: number; p: number; carte: number | null; bouge: boolean } | null>(null);
   const angle = (e: PointerEvent) => {
@@ -157,7 +172,10 @@ export function InventaireTechnos() {
     glisse.current = null;
     if (!s) return;
     if (!s.bouge) {
-      if (s.carte !== null) allerA(s.carte);
+      if (s.carte !== null) {
+        allerA(s.carte);
+        montrerDetail();
+      }
       return;
     }
     const elan = Math.max(-1.5, Math.min(1.5, pos.getVelocity() * 0.2));
@@ -263,13 +281,17 @@ export function InventaireTechnos() {
         </div>
 
         {/* Index des familles + détail de la famille en tête */}
-        <div className="lg:col-span-5">
-          <ol className="coord flex flex-wrap gap-x-5 gap-y-2 uppercase lg:flex-col lg:items-end lg:gap-y-1.5">
+        {/* Petit écran : les outils de la famille choisie viennent juste sous l'anneau, avant l'index */}
+        <div className="flex flex-col lg:col-span-5">
+          <ol className="coord order-2 mt-8 flex flex-wrap gap-x-2 gap-y-2 uppercase lg:order-1 lg:mt-0 lg:flex-col lg:items-end lg:gap-x-5 lg:gap-y-1.5">
             {technologies.map((g, i) => (
               <li key={g.categorie.en}>
                 <button
                   type="button"
-                  onClick={() => allerA(i)}
+                  onClick={() => {
+                    allerA(i);
+                    montrerDetail();
+                  }}
                   aria-current={i === actif ? "true" : undefined}
                   className={`rounded-full px-3 py-1 transition-colors duration-300 ${i === actif ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink"}`}
                 >
@@ -279,49 +301,51 @@ export function InventaireTechnos() {
             ))}
           </ol>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.section
-              key={actif}
-              aria-labelledby="techno-actif"
-              aria-live="polite"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: EASE_SIGNATURE }}
-              className="mt-10 border-t border-carte-trait/25 pt-6"
-            >
-              <h3 id="techno-actif" className="flex items-center gap-2.5 text-carte-secondaire">
-                <Symbole forme={forme} className="size-3.5" />
-                <span className="label">{groupe.categorie[locale]}</span>
-                <span className="coord text-ink-soft">({pad(groupe.items.length)})</span>
-              </h3>
-              {groupe.note && <p className="mt-2 max-w-[42ch] text-sm text-ink-soft">{groupe.note[locale]}</p>}
-
-              <ul
-                className={`tech-list mt-4 ${avecNiveaux ? "" : "columns-2 gap-x-6 border-t border-carte-trait/15 pt-1"}`}
+          <div ref={detail} className="order-1 scroll-mt-24 lg:order-2">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.section
+                key={actif}
+                aria-labelledby="techno-actif"
+                aria-live="polite"
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: EASE_SIGNATURE }}
+                className="border-t border-carte-trait/25 pt-6 lg:mt-10"
               >
-                {groupe.items.map((item) => {
-                  const niveau = niveaux[item];
-                  return (
-                    <li
-                      key={item}
-                      className={`tech flex break-inside-avoid items-baseline gap-2.5 py-1 ${niveau === "expert" ? "text-accent-ink" : "text-ink"}`}
-                    >
-                      <Symbole forme={forme} className="size-2 self-center text-carte-secondaire" />
-                      <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>{item}</span>
-                      {niveau && (
-                        <>
-                          {/* Points de conduite, comme dans un index d'atlas */}
-                          <span aria-hidden="true" className="min-w-4 flex-1 translate-y-[-0.2em] border-b border-dotted border-ink/30" />
-                          <span className="coord shrink-0 uppercase text-ink-soft">{niveauLabel[niveau][locale]}</span>
-                        </>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </motion.section>
-          </AnimatePresence>
+                <h3 id="techno-actif" className="flex items-center gap-2.5 text-carte-secondaire">
+                  <Symbole forme={forme} className="size-3.5" />
+                  <span className="label">{groupe.categorie[locale]}</span>
+                  <span className="coord text-ink-soft">({pad(groupe.items.length)})</span>
+                </h3>
+                {groupe.note && <p className="mt-2 max-w-[42ch] text-sm text-ink-soft">{groupe.note[locale]}</p>}
+
+                <ul
+                  className={`tech-list mt-4 ${avecNiveaux ? "" : "columns-2 gap-x-6 border-t border-carte-trait/15 pt-1"}`}
+                >
+                  {groupe.items.map((item) => {
+                    const niveau = niveaux[item];
+                    return (
+                      <li
+                        key={item}
+                        className={`tech flex break-inside-avoid items-baseline gap-2.5 py-1 ${niveau === "expert" ? "text-accent-ink" : "text-ink"}`}
+                      >
+                        <Symbole forme={forme} className="size-2 self-center text-carte-secondaire" />
+                        <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>{item}</span>
+                        {niveau && (
+                          <>
+                            {/* Points de conduite, comme dans un index d'atlas */}
+                            <span aria-hidden="true" className="min-w-4 flex-1 translate-y-[-0.2em] border-b border-dotted border-ink/30" />
+                            <span className="coord shrink-0 uppercase text-ink-soft">{niveauLabel[niveau][locale]}</span>
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.section>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 
