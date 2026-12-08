@@ -400,8 +400,8 @@ export const projets: Projet[] = ([
       en: "Madagascar's agricultural network lacks a single tool to spot, track and treat crop diseases.",
     },
     gesteTechnique: {
-      fr: "Une plateforme web et mobile qui associe intelligence artificielle et cartographie.",
-      en: "A web and mobile platform combining artificial intelligence and mapping.",
+      fr: "Une plateforme web et mobile qui associe intelligence artificielle, cartographie et exploitation avancée des données météorologiques.",
+      en: "A web and mobile platform combining artificial intelligence, mapping and advanced use of weather data.",
     },
     resultat: {
       fr: "Un outil de surveillance des cultures pensé aussi bien pour les techniciens de terrain que pour les décideurs.",
@@ -414,6 +414,7 @@ export const projets: Projet[] = ([
     pointsCles: [
       { fr: "Diagnostic des cultures assisté par IA", en: "AI-assisted crop diagnosis" },
       { fr: "Cartographie des risques", en: "Risk mapping" },
+      { fr: "Traitement avancé des données météorologiques", en: "Advanced weather data processing" },
       { fr: "Tableau de bord d'aide à la décision", en: "Decision-support dashboard" },
       { fr: "Accès sécurisé par rôles", en: "Secure role-based access" },
     ],
@@ -448,7 +449,7 @@ export const projets: Projet[] = ([
     ],
     schema: [
       { titre: { fr: "Observer", en: "Observe" }, elements: [{ fr: "Terrain", en: "Field" }] },
-      { titre: { fr: "Analyser", en: "Analyse" }, elements: [{ fr: "IA", en: "AI" }] },
+      { titre: { fr: "Analyser", en: "Analyse" }, elements: [{ fr: "IA", en: "AI" }, { fr: "Météo", en: "Weather" }] },
       { titre: { fr: "Cartographier", en: "Map" }, elements: [{ fr: "Carte des risques", en: "Risk map" }] },
       { titre: { fr: "Agir", en: "Act" }, elements: [{ fr: "Aide à la décision", en: "Decision support" }] },
     ],
