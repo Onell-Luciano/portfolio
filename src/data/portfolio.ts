@@ -559,25 +559,29 @@ export const projets: Projet[] = ([
     domaines: ["GIS", "Data", "IA"],
     stack: ["Next.js", "React", "Leaflet.js", "PostGIS", "OpenStreetMap", "OpenWeatherMap", "OpenRouteService", "LLM"],
     description: {
-      fr: "Carte interactive et centre météo de Madagascar au service de l'analyse agricole, avec un assistant IA conversationnel.",
-      en: "An interactive map and weather center for Madagascar, supporting agricultural analysis, with a conversational AI assistant.",
+      fr: "Carte interactive et centre météo de Madagascar au service des activités de Bionexx, avec des fonctionnalités avancées d'aide à la décision qui croisent les aires protégées de Madagascar, son hydrographie et des données météorologiques complètes, et un assistant IA conversationnel.",
+      en: "An interactive map and weather center for Madagascar supporting Bionexx's operations, with advanced decision-support features that combine Madagascar's protected areas, its hydrography and comprehensive weather data, plus a conversational AI assistant.",
     },
     probleme: {
       fr: "Des données agricoles multi-filières à rendre lisibles, et un besoin de suivi météo adapté à Madagascar.",
       en: "Multi-sector agricultural data to make legible, and a need for weather monitoring suited to Madagascar.",
     },
     gesteTechnique: {
-      fr: "Une cartographie web multi-couches et des données météo réunies dans une même application, que l'on peut interroger en langage naturel.",
-      en: "Multi-layer web mapping and weather data brought together in a single application that can be queried in natural language.",
+      fr: "Une cartographie web multi-couches où aires protégées, hydrographie et données météorologiques sont combinées pour éclairer les décisions, dans une même application que l'on peut interroger en langage naturel.",
+      en: "Multi-layer web mapping where protected areas, hydrography and weather data are combined to inform decisions, in a single application that can be queried in natural language.",
     },
     resultat: {
-      fr: "Un outil visuel d'aide à l'analyse agricole.",
-      en: "A visual tool supporting agricultural analysis.",
+      fr: "Un outil d'aide à la décision pour les activités de Bionexx, appuyé sur des données environnementales et météorologiques croisées.",
+      en: "A decision-support tool for Bionexx's operations, built on combined environmental and weather data.",
     },
     pointsCles: [
       { fr: "Cartographie interactive multi-couches", en: "Interactive multi-layer mapping" },
-      { fr: "Données géospatiales", en: "Geospatial data" },
-      { fr: "Centre météo pour l'agriculture", en: "Weather center for agriculture" },
+      {
+        fr: "Aide à la décision avancée : aires protégées, hydrographie et météo combinées",
+        en: "Advanced decision support: protected areas, hydrography and weather combined",
+      },
+      { fr: "Aires protégées et hydrographie de Madagascar", en: "Madagascar's protected areas and hydrography" },
+      { fr: "Centre météo complet pour l'agriculture", en: "Comprehensive weather center for agriculture" },
       { fr: "Assistant IA conversationnel intégré à la plateforme", en: "Conversational AI assistant built into the platform" },
     ],
     visuels: [
@@ -601,7 +605,13 @@ export const projets: Projet[] = ([
       },
     ],
     schema: [
-      { titre: { fr: "Sources", en: "Sources" }, elements: [{ fr: "Données agricoles · météo", en: "Agricultural · weather data" }] },
+      {
+        titre: { fr: "Sources", en: "Sources" },
+        elements: [
+          { fr: "Données agricoles · météo", en: "Agricultural · weather data" },
+          { fr: "Aires protégées · hydrographie", en: "Protected areas · hydrography" },
+        ],
+      },
       {
         titre: { fr: "Application web", en: "Web app" },
         elements: [
@@ -609,7 +619,7 @@ export const projets: Projet[] = ([
           { fr: "Assistant IA", en: "AI assistant" },
         ],
       },
-      { titre: { fr: "Usage", en: "Use" }, elements: [{ fr: "Analyse agricole", en: "Agricultural analysis" }] },
+      { titre: { fr: "Usage", en: "Use" }, elements: [{ fr: "Aide à la décision", en: "Decision support" }] },
     ],
   },
   {
