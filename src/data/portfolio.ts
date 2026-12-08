@@ -1569,6 +1569,19 @@ export const experiences: Experience[] = [
 
 export const formations: Formation[] = [
   {
+    id: "master",
+    periode: { fr: "Depuis janv. 2026 · En cours", en: "Since Jan. 2026 · Ongoing" },
+    titre: {
+      fr: "Master en Génie Logiciel et Base de Données",
+      en: "Master's in Software Engineering and Database",
+    },
+    institution: {
+      fr: "École Nationale d'Informatique, Tanambao Fianarantsoa · 1re année achevée en déc. 2026, diplôme à l'issue de la 2e année",
+      en: "École Nationale d'Informatique, Tanambao Fianarantsoa · First year completed in Dec. 2026, degree awarded after the second year",
+    },
+    type: { fr: "Master · M2 à venir", en: "Master's · Year 2 next" },
+  },
+  {
     id: "iot",
     periode: { fr: "Avr. 2026", en: "Apr. 2026" },
     titre: { fr: "Créer des solutions IoT utiles et connectées", en: "Creating Useful Connected IoT Solutions" },
@@ -1580,7 +1593,7 @@ export const formations: Formation[] = [
   },
   {
     id: "bachelor",
-    periode: { fr: "Depuis janv. 2026 · En cours", en: "Since Jan. 2026 · Ongoing" },
+    periode: { fr: "Obtenu le 14 janv. 2026", en: "Awarded 14 Jan. 2026" },
     titre: {
       fr: "Bachelor en Génie Logiciel et Base de Données",
       en: "Bachelor in Software Engineering and Database",
