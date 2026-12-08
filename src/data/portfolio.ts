@@ -305,8 +305,8 @@ export const projets: Projet[] = ([
       en: "Wildlife, human pressures and invasive plants are recorded in the field, often with no network, then stay scattered: it is hard to know where to step in first.",
     },
     gesteTechnique: {
-      fr: "Une application mobile qui fonctionne hors ligne et une plateforme web cartographique, réunies autour d'une même base géographique.",
-      en: "An offline-first mobile app and a web mapping platform, built around a single geographic database.",
+      fr: "Une application mobile qui fonctionne hors ligne et une plateforme web cartographique, réunies autour d'une même base géographique, avec une exploitation avancée des données météorologiques.",
+      en: "An offline-first mobile app and a web mapping platform, built around a single geographic database, with advanced use of weather data.",
     },
     resultat: {
       fr: "Une vue commune de l'état de la forêt pour les équipes de terrain, les coordinateurs et les chercheurs, avec des priorités d'action expliquées.",
@@ -321,6 +321,7 @@ export const projets: Projet[] = ([
       { fr: "Carte commune : faune, flore, pressions humaines, invasives", en: "Shared map: wildlife, flora, human pressures, invasives" },
       { fr: "Priorités d'intervention et suivi des foyers d'invasives", en: "Intervention priorities and invasive outbreak tracking" },
       { fr: "Alertes envoyées aux patrouilles", en: "Alerts sent to patrols" },
+      { fr: "Traitement avancé des données météorologiques", en: "Advanced weather data processing" },
       { fr: "Validation des données et protection des espèces sensibles", en: "Data validation and protection of sensitive species" },
       { fr: "Interface en malgache, français et anglais", en: "Interface in Malagasy, French and English" },
     ],
@@ -356,7 +357,7 @@ export const projets: Projet[] = ([
     schema: [
       { titre: { fr: "Observer", en: "Observe" }, elements: [{ fr: "Terrain, même hors ligne", en: "Field, even offline" }] },
       { titre: { fr: "Valider", en: "Validate" }, elements: [{ fr: "Données vérifiées", en: "Verified data" }] },
-      { titre: { fr: "Cartographier", en: "Map" }, elements: [{ fr: "Carte commune", en: "Shared map" }] },
+      { titre: { fr: "Cartographier", en: "Map" }, elements: [{ fr: "Carte commune", en: "Shared map" }, { fr: "Météo", en: "Weather" }] },
       { titre: { fr: "Agir", en: "Act" }, elements: [{ fr: "Priorités · alertes", en: "Priorities · alerts" }] },
     ],
   },
