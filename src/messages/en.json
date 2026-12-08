@@ -147,6 +147,7 @@
     "legende": "Legend",
     "tous": "All",
     "filtre": "Filter the map and the list by field",
+    "filtreMobile": "Tap a field to filter",
     "points": "Projects placed on the map",
     "description": "Map of the {count} projects: left to right, time; top to bottom, the main field. A dotted route links them in chronological order. The full list follows the map.",
     "resume": "{projets} projects · {domaines} fields · {debut}–{fin}",

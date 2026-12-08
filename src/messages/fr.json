@@ -147,6 +147,7 @@
     "legende": "Légende",
     "tous": "Tous",
     "filtre": "Filtrer la carte et la liste par domaine",
+    "filtreMobile": "Touchez un domaine pour filtrer",
     "points": "Projets placés sur la carte",
     "description": "Carte des {count} projets : de gauche à droite, le temps ; de haut en bas, le domaine principal. Un itinéraire en pointillés les relie dans l’ordre chronologique. La liste complète suit la carte.",
     "resume": "{projets} projets · {domaines} domaines · {debut}–{fin}",
