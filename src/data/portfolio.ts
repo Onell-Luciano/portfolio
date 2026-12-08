@@ -1321,13 +1321,13 @@ export const niveaux: Record<string, Niveau> = {
 };
 
 // Chaque famille est listée du niveau le plus haut au plus bas (expert → intermédiaire),
-// les outils sans niveau en dernier ; à niveau égal, l'ordre de saisie est conservé.
+// les outils sans niveau en dernier ; à niveau égal, par ordre alphabétique.
 const rangNiveau: Record<Niveau, number> = { expert: 0, advanced: 1, intermediate: 2 };
 const rang = (item: string) => (niveaux[item] ? rangNiveau[niveaux[item]] : 3);
 
 export const technologies: GroupeTechno[] = familles.map((g) => ({
   ...g,
-  items: [...g.items].sort((a, b) => rang(a) - rang(b)),
+  items: [...g.items].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b, "fr", { sensitivity: "base" })),
 }));
 
 export const niveauLabel: Record<Niveau, Texte> = {
