@@ -16,7 +16,7 @@ import { Fleche } from "./carrousel-courbe";
 import { EASE_SIGNATURE } from "./reveal-mask";
 
 /** Symboles cartographiques, un par famille, dans l'ordre des données. */
-const FORMES = ["cercle", "carre", "triangle", "losange", "etoile", "croix", "hexagone"] as const;
+const FORMES = ["cercle", "carre", "triangle", "losange", "etoile", "croix", "hexagone", "pentagone"] as const;
 type Forme = (typeof FORMES)[number];
 
 function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: string }) {
@@ -30,13 +30,14 @@ function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: st
       {forme === "etoile" && <path d="M6 .9 7.5 4.3 11.1 4.6 8.4 7 9.2 10.6 6 8.7 2.8 10.6 3.6 7 .9 4.6 4.5 4.3Z" {...trait} />}
       {forme === "croix" && <path d="M2 2 10 10M10 2 2 10" {...trait} strokeLinecap="round" />}
       {forme === "hexagone" && <path d="M6 1 10.3 3.5V8.5L6 11 1.7 8.5V3.5Z" {...trait} />}
+      {forme === "pentagone" && <path d="M6 1 11 4.6 9.1 10.6H2.9L1 4.6Z" {...trait} />}
     </svg>
   );
 }
 
 const N = technologies.length;
 // Inclinaison des faces : égale à l'angle du voisin immédiat (360/N), nulle à 90° et 180°
-// pour qu'aucune carte ne passe tête en bas. Vaut 69,3 pour un hexagone.
+// pour qu'aucune carte ne passe tête en bas. Vaut 45 pour un octogone (8 familles).
 const INCLINAISON = 360 / N / Math.sin((4 * Math.PI) / N);
 const RESSORT = { type: "spring", stiffness: 150, damping: 24 } as const;
 const ANNEE = `’${String(Math.max(...projets.map((p) => p.annee))).slice(2)}`;

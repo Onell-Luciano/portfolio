@@ -1175,7 +1175,8 @@ export const projets: Projet[] = ([
 
 /*  Technologies  */
 
-export const technologies: GroupeTechno[] = [
+// Ordre de saisie libre : `technologies` (plus bas) trie chaque famille par niveau.
+const familles: GroupeTechno[] = [
   {
     categorie: { fr: "Langages", en: "Languages" },
     items: ["Python", "TypeScript", "JavaScript", "Java", "PHP", "C / C++ / C#", "SQL / PL-SQL"],
@@ -1213,7 +1214,20 @@ export const technologies: GroupeTechno[] = [
   },
   {
     categorie: { fr: "Bases de données & SIG", en: "Database & GIS" },
-    items: ["PostgreSQL & PostGIS", "SQL Server & T-SQL", "SQLite", "MySQL", "Oracle 19c & APEX", "OpenStreetMap API"],
+    items: [
+      "PostgreSQL & PostGIS",
+      "QGIS",
+      "KoboToolbox",
+      "SQL Server & T-SQL",
+      "SQLite",
+      "MySQL",
+      "Oracle 19c & APEX",
+      "OpenStreetMap API",
+    ],
+  },
+  {
+    categorie: { fr: "Outils Microsoft", en: "Microsoft tools" },
+    items: ["Excel", "Access", "Word", "PowerPoint", "Outlook", "Teams", "SharePoint"],
   },
   {
     categorie: { fr: "Outils & DevOps", en: "Tools & DevOps" },
@@ -1295,7 +1309,26 @@ export const niveaux: Record<string, Niveau> = {
   "Git / GitHub": "expert",
   "Linux Administration": "advanced",
   "ESP32 / IoT": "intermediate",
+  QGIS: "expert",
+  KoboToolbox: "expert",
+  Excel: "expert",
+  Access: "expert",
+  Word: "expert",
+  PowerPoint: "expert",
+  Outlook: "expert",
+  Teams: "expert",
+  SharePoint: "expert",
 };
+
+// Chaque famille est listée du niveau le plus haut au plus bas (expert → intermédiaire),
+// les outils sans niveau en dernier ; à niveau égal, l'ordre de saisie est conservé.
+const rangNiveau: Record<Niveau, number> = { expert: 0, advanced: 1, intermediate: 2 };
+const rang = (item: string) => (niveaux[item] ? rangNiveau[niveaux[item]] : 3);
+
+export const technologies: GroupeTechno[] = familles.map((g) => ({
+  ...g,
+  items: [...g.items].sort((a, b) => rang(a) - rang(b)),
+}));
 
 export const niveauLabel: Record<Niveau, Texte> = {
   expert: { fr: "Expert", en: "Expert" },
