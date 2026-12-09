@@ -12,7 +12,7 @@ import {
 } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { asLocale, nombreTechnos, niveauLabel, niveaux, pad, projets, technologies } from "@/data/portfolio";
+import { asLocale, libelleTechno, nombreTechnos, niveauLabel, niveaux, pad, projets, technologies } from "@/data/portfolio";
 import { indiceDejaVu, marquerIndiceVu } from "@/lib/indice-unique";
 import { Fleche } from "./carrousel-courbe";
 import { EASE_SIGNATURE } from "./reveal-mask";
@@ -39,7 +39,7 @@ function Symbole({ forme, className = "size-3" }: { forme: Forme; className?: st
 
 const N = technologies.length;
 // Inclinaison des faces : égale à l'angle du voisin immédiat (360/N), nulle à 90° et 180°
-// pour qu'aucune carte ne passe tête en bas. Vaut 45 pour un octogone (8 familles).
+// pour qu'aucune carte ne passe tête en bas, quel que soit le nombre de familles.
 const INCLINAISON = 360 / N / Math.sin((4 * Math.PI) / N);
 const RESSORT = { type: "spring", stiffness: 150, damping: 24 } as const;
 const ANNEE = `’${String(Math.max(...projets.map((p) => p.annee))).slice(2)}`;
@@ -331,7 +331,7 @@ export function InventaireTechnos() {
                         className={`tech flex break-inside-avoid items-baseline gap-2.5 py-1 ${niveau === "expert" ? "text-accent-ink" : "text-ink"}`}
                       >
                         <Symbole forme={forme} className="size-2 self-center text-carte-secondaire" />
-                        <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>{item}</span>
+                        <span className={`font-serif text-[1.05rem] leading-snug ${niveau === "expert" ? "italic" : ""}`}>{libelleTechno(item, locale)}</span>
                         {niveau && (
                           <>
                             {/* Points de conduite, comme dans un index d'atlas */}
@@ -357,7 +357,7 @@ export function InventaireTechnos() {
             <ul>
               {g.items.map((item) => (
                 <li key={item}>
-                  {item}
+                  {libelleTechno(item, locale)}
                   {niveaux[item] ? ` — ${niveauLabel[niveaux[item]][locale]}` : ""}
                 </li>
               ))}
