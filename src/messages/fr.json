@@ -91,7 +91,11 @@
     "seeProject": "Voir le projet",
     "indice": "Défilez pour faire tourner",
     "index": "Index des expériences",
-    "hintDocument": "Survolez une formation marquée <point></point> pour voir son document."
+    "hintDocument": "Survolez une formation marquée <point></point> pour voir son document.",
+    "hintDocumentTactile": "Touchez une formation marquée <point></point> pour voir son document.",
+    "voirDocument": "Voir",
+    "masquerDocument": "Masquer",
+    "altDocument": "Aperçu du justificatif : {titre}"
   },
   "contact": {
     "title": "Écrivez-moi.",

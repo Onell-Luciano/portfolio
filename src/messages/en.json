@@ -91,7 +91,11 @@
     "seeProject": "See project",
     "indice": "Scroll to spin",
     "index": "Experience index",
-    "hintDocument": "Hover an entry marked <point></point> to see its document."
+    "hintDocument": "Hover an entry marked <point></point> to see its document.",
+    "hintDocumentTactile": "Tap an entry marked <point></point> to see its document.",
+    "voirDocument": "View",
+    "masquerDocument": "Hide",
+    "altDocument": "Document preview: {titre}"
   },
   "contact": {
     "title": "Write to me.",

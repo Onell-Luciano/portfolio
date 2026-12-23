@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -42,6 +43,8 @@ export function ListeFormations({ locale }: { locale: Locale }) {
   const reduce = useReducedMotion();
 
   const [actif, setActif] = useState<string | null>(null);
+  // Écrans tactiles : pas de survol, on déplie l'aperçu sous la ligne touchée.
+  const [ouvert, setOuvert] = useState<string | null>(null);
   const [ancrage, setAncrage] = useState<Ancrage>("center-above");
   const ancrageRef = useRef<Ancrage>("center-above");
 
@@ -72,9 +75,9 @@ export function ListeFormations({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      {finePointer && avecDocument.length > 0 && (
+      {avecDocument.length > 0 && (
         <p className="label mt-3 text-ink-soft md:text-right">
-          {t.rich("hintDocument", {
+          {t.rich(finePointer ? "hintDocument" : "hintDocumentTactile", {
             point: () => <span aria-hidden="true" className="mx-0.5 inline-block size-1.5 rounded-full bg-accent align-middle" />,
           })}
         </p>
@@ -88,39 +91,106 @@ export function ListeFormations({ locale }: { locale: Locale }) {
       >
         {formations.map((f) => {
           const aDocument = Boolean(f.apercu);
+          const tactile = aDocument && !finePointer;
+          const deplie = tactile && ouvert === f.id;
           // Le dernier mot et la pastille restent ensemble : jamais de point orphelin.
           const mots = f.titre[locale].split(" ");
           const dernierMot = mots.pop();
+          const contenu = (
+            <>
+              <span className="label block text-ink-soft md:col-span-2">{f.periode[locale]}</span>
+              <span
+                className={`block font-serif text-[clamp(1.15rem,1.4vw,1.4rem)] leading-snug transition-colors duration-200 group-hover:text-accent md:col-span-4 ${deplie ? "text-accent" : ""}`}
+              >
+                {aDocument ? (
+                  <>
+                    {mots.length > 0 && `${mots.join(" ")} `}
+                    <span className="whitespace-nowrap">
+                      {dernierMot}
+                      <span aria-hidden="true" className="ml-2 inline-block size-1.5 rounded-full bg-accent align-middle" />
+                    </span>
+                  </>
+                ) : (
+                  f.titre[locale]
+                )}
+              </span>
+              <span className="block text-sm text-ink-soft md:col-span-4">{f.institution[locale]}</span>
+              <span className="label flex items-center justify-between gap-3 text-sage md:col-span-2 md:block md:text-right">
+                {f.type[locale]}
+                {tactile && (
+                  <span className="flex items-center gap-1.5 text-ink-soft md:hidden">
+                    {t(deplie ? "masquerDocument" : "voirDocument")}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 12 12"
+                      className={`size-3 transition-transform duration-300 ${deplie ? "rotate-180" : ""}`}
+                    >
+                      <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                    </svg>
+                  </span>
+                )}
+              </span>
+            </>
+          );
+          const classesLigne = `-mx-3 grid w-[calc(100%+1.5rem)] gap-y-1.5 rounded-[var(--r-lg)] px-3 py-5 text-left md:-mx-5 md:w-[calc(100%+2.5rem)] md:grid-cols-12 md:items-baseline md:gap-x-8 md:px-5 ${
+            aDocument
+              ? "group transition-[background-color,box-shadow] duration-300 hover:bg-[var(--verre-fond-fort)] hover:shadow-[inset_0_1px_0_var(--verre-reflet),0_0_0_0.5px_var(--verre-trait),var(--verre-ombre)]"
+              : ""
+          } ${deplie ? "bg-[var(--verre-fond-fort)]" : ""}`;
           return (
             <li
               key={f.id}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActif(aDocument ? f.id : null)}
               className="border-t border-rule"
             >
-              <div
-                className={`-mx-3 grid gap-y-1.5 rounded-[var(--r-lg)] px-3 py-5 md:-mx-5 md:grid-cols-12 md:items-baseline md:gap-x-8 md:px-5 ${
-                  aDocument
-                    ? "group transition-[background-color,box-shadow] duration-300 hover:bg-[var(--verre-fond-fort)] hover:shadow-[inset_0_1px_0_var(--verre-reflet),0_0_0_0.5px_var(--verre-trait),var(--verre-ombre)]"
-                    : ""
-                }`}
-              >
-                <p className="label text-ink-soft md:col-span-2">{f.periode[locale]}</p>
-                <p className="font-serif text-[clamp(1.15rem,1.4vw,1.4rem)] leading-snug transition-colors duration-200 group-hover:text-accent md:col-span-4">
-                  {aDocument ? (
-                    <>
-                      {mots.length > 0 && `${mots.join(" ")} `}
-                      <span className="whitespace-nowrap">
-                        {dernierMot}
-                        <span aria-hidden="true" className="ml-2 inline-block size-1.5 rounded-full bg-accent align-middle" />
-                      </span>
-                    </>
-                  ) : (
-                    f.titre[locale]
+              {tactile ? (
+                <button
+                  type="button"
+                  aria-expanded={deplie}
+                  aria-controls={`apercu-${f.id}`}
+                  onClick={() => setOuvert(deplie ? null : f.id)}
+                  className={`${classesLigne} cursor-pointer`}
+                >
+                  {contenu}
+                </button>
+              ) : (
+                <div className={classesLigne}>{contenu}</div>
+              )}
+
+              {/* Tactile : aperçu réduit déplié sous la ligne */}
+              {tactile && (
+                <AnimatePresence initial={false}>
+                  {deplie && (
+                    <motion.div
+                      id={`apercu-${f.id}`}
+                      key="apercu"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduce ? 0 : 0.45, ease: EASE_SIGNATURE }}
+                      className="overflow-hidden"
+                    >
+                      <motion.div
+                        initial={{ clipPath: APERCU_CACHE }}
+                        animate={{ clipPath: APERCU_VISIBLE }}
+                        exit={{ clipPath: APERCU_CACHE }}
+                        transition={{ duration: reduce ? 0 : 0.6, ease: EASE_SIGNATURE }}
+                        className="relative mb-5 aspect-[7/5] w-full max-w-[22rem] select-none overflow-hidden rounded-[var(--r-lg)] bg-paper shadow-[0_0_0_0.5px_var(--verre-trait),var(--verre-ombre)]"
+                      >
+                        <Image
+                          src={f.apercu!}
+                          alt={t("altDocument", { titre: f.titre[locale] })}
+                          fill
+                          quality={60}
+                          sizes="22rem"
+                          draggable={false}
+                          className="pointer-events-none object-cover object-top"
+                        />
+                      </motion.div>
+                    </motion.div>
                   )}
-                </p>
-                <p className="text-sm text-ink-soft md:col-span-4">{f.institution[locale]}</p>
-                <p className="label text-sage md:col-span-2 md:text-right">{f.type[locale]}</p>
-              </div>
+                </AnimatePresence>
+              )}
             </li>
           );
         })}

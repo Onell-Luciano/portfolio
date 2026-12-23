@@ -188,7 +188,7 @@ export function Header({ entete }: { entete?: string }) {
                     aria-current={l === locale ? "true" : undefined}
                     aria-label={NOMS_LANGUES[l]}
                     title={NOMS_LANGUES[l]}
-                    className={`group/langue flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors duration-300 ${l === locale ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}
+                    className={`group/langue relative flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] pointer-coarse:px-3 duration-300 ${l === locale ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}
                   >
                     <Drapeau
                       langue={l}
