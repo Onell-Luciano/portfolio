@@ -82,7 +82,7 @@ export interface Formation {
   titre: Texte;
   institution: Texte;
   type: Texte;
-  certificat?: string; // chemin du PDF dans /public
+  apercu?: string; // aperçu réduit du document (/public/formation), montré au survol ; l'original reste hors du site
 }
 
 /*  Profil  */
@@ -1716,7 +1716,7 @@ export const formations: Formation[] = [
       en: "Online Professional English Network (OPEN) · U.S. Department of State, FHI 360",
     },
     type: { fr: "Certificat · Anglais", en: "Certificate · English" },
-    certificat: "/formation/English for Business and Entrepreneurship MOOC.pdf",
+    apercu: "/formation/open-business.webp",
   },
   {
     id: "openTourism",
@@ -1730,7 +1730,7 @@ export const formations: Formation[] = [
       en: "Online Professional English Network (OPEN) · U.S. Department of State, FHI 360",
     },
     type: { fr: "Certificat · Anglais", en: "Certificate · English" },
-    certificat: "/formation/English for Tourism Professionals MOOC.pdf",
+    apercu: "/formation/open-tourism.webp",
   },
   {
     id: "solaire",
@@ -1744,7 +1744,7 @@ export const formations: Formation[] = [
       en: "University of Fianarantsoa · Expert'Izy programme of the TADY project (Malagasy diaspora), with AFD and FianaraLab",
     },
     type: { fr: "Énergie solaire", en: "Solar energy" },
-    certificat: "/formation/Solar_technology.jpg",
+    apercu: "/formation/technologie-solaire.webp",
   },
   {
     id: "iot",
@@ -1768,7 +1768,7 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique, Tanambao Fianarantsoa",
     },
     type: { fr: "Diplôme", en: "Degree" },
-    certificat: "/formation/Licence_O'Nell.jpg",
+    apercu: "/formation/licence.webp",
   },
   {
     id: "unitarPolicy",
@@ -1779,7 +1779,7 @@ export const formations: Formation[] = [
       en: "UNITAR, Geneva · Competitiveness and structural transformation",
     },
     type: { fr: "International", en: "International" },
-    certificat: "/formation/Green Industrial Policy.pdf",
+    apercu: "/formation/unitar-green-industrial-policy.webp",
   },
   {
     id: "unitarEconomies",
@@ -1790,7 +1790,7 @@ export const formations: Formation[] = [
       en: "UNITAR, Geneva · Inclusive and sustainable economic transformation",
     },
     type: { fr: "International", en: "International" },
-    certificat: "/formation/Reshape our economy.pdf",
+    apercu: "/formation/unitar-reshape-economies.webp",
   },
   {
     id: "huawei",
@@ -1821,7 +1821,7 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique Tanambao, Fianarantsoa · Power BI, DAX and low-code ML",
     },
     type: { fr: "Formation", en: "Training" },
-    certificat: "/formation/Data_analysis_certificate.jpg",
+    apercu: "/formation/power-bi.webp",
   },
   {
     id: "bac",
@@ -1835,7 +1835,7 @@ export const formations: Formation[] = [
       en: "University of Fianarantsoa · With honours (Bien)",
     },
     type: { fr: "Diplôme", en: "Degree" },
-    certificat: "/formation/BACCALAURÉAT.jpg",
+    apercu: "/formation/baccalaureat.webp",
   },
 ];
 

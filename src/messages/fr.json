@@ -91,7 +91,7 @@
     "seeProject": "Voir le projet",
     "indice": "Défilez pour faire tourner",
     "index": "Index des expériences",
-    "voirCertificat": "Voir le document"
+    "hintDocument": "Survolez une formation marquée <point></point> pour voir son document."
   },
   "contact": {
     "title": "Écrivez-moi.",

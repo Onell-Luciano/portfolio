@@ -91,7 +91,7 @@
     "seeProject": "See project",
     "indice": "Scroll to spin",
     "index": "Experience index",
-    "voirCertificat": "View document"
+    "hintDocument": "Hover an entry marked <point></point> to see its document."
   },
   "contact": {
     "title": "Write to me.",
