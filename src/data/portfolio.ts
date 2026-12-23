@@ -82,6 +82,7 @@ export interface Formation {
   titre: Texte;
   institution: Texte;
   type: Texte;
+  certificat?: string; // chemin du PDF dans /public
 }
 
 /*  Profil  */
@@ -1704,6 +1705,48 @@ export const formations: Formation[] = [
     type: { fr: "Master · M2 à venir", en: "Master's · Year 2 next" },
   },
   {
+    id: "openBusiness",
+    periode: { fr: "Déc. 2026", en: "Dec. 2026" },
+    titre: {
+      fr: "English for Business and Entrepreneurship MOOC",
+      en: "English for Business and Entrepreneurship MOOC",
+    },
+    institution: {
+      fr: "Online Professional English Network (OPEN) · Département d'État des États-Unis, FHI 360",
+      en: "Online Professional English Network (OPEN) · U.S. Department of State, FHI 360",
+    },
+    type: { fr: "Certificat · Anglais", en: "Certificate · English" },
+    certificat: "/formation/English for Business and Entrepreneurship MOOC.pdf",
+  },
+  {
+    id: "openTourism",
+    periode: { fr: "Déc. 2026", en: "Dec. 2026" },
+    titre: {
+      fr: "English for Tourism Professionals MOOC",
+      en: "English for Tourism Professionals MOOC",
+    },
+    institution: {
+      fr: "Online Professional English Network (OPEN) · Département d'État des États-Unis, FHI 360",
+      en: "Online Professional English Network (OPEN) · U.S. Department of State, FHI 360",
+    },
+    type: { fr: "Certificat · Anglais", en: "Certificate · English" },
+    certificat: "/formation/English for Tourism Professionals MOOC.pdf",
+  },
+  {
+    id: "solaire",
+    periode: { fr: "24 – 28 août 2026", en: "24 – 28 Aug. 2026" },
+    titre: {
+      fr: "Formation des formateurs en technologie solaire",
+      en: "Train-the-Trainer in Solar Technology",
+    },
+    institution: {
+      fr: "Université de Fianarantsoa · Dispositif Expert'Izy du projet TADY (diaspora malagasy), avec l'AFD et FianaraLab",
+      en: "University of Fianarantsoa · Expert'Izy programme of the TADY project (Malagasy diaspora), with AFD and FianaraLab",
+    },
+    type: { fr: "Énergie solaire", en: "Solar energy" },
+    certificat: "/formation/Solar_technology.jpg",
+  },
+  {
     id: "iot",
     periode: { fr: "Avr. 2026", en: "Apr. 2026" },
     titre: { fr: "Créer des solutions IoT utiles et connectées", en: "Creating Useful Connected IoT Solutions" },
@@ -1725,6 +1768,7 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique, Tanambao Fianarantsoa",
     },
     type: { fr: "Diplôme", en: "Degree" },
+    certificat: "/formation/Licence_O'Nell.jpg",
   },
   {
     id: "unitarPolicy",
@@ -1735,6 +1779,7 @@ export const formations: Formation[] = [
       en: "UNITAR, Geneva · Competitiveness and structural transformation",
     },
     type: { fr: "International", en: "International" },
+    certificat: "/formation/Green Industrial Policy.pdf",
   },
   {
     id: "unitarEconomies",
@@ -1745,6 +1790,7 @@ export const formations: Formation[] = [
       en: "UNITAR, Geneva · Inclusive and sustainable economic transformation",
     },
     type: { fr: "International", en: "International" },
+    certificat: "/formation/Reshape our economy.pdf",
   },
   {
     id: "huawei",
@@ -1775,6 +1821,21 @@ export const formations: Formation[] = [
       en: "École Nationale d'Informatique Tanambao, Fianarantsoa · Power BI, DAX and low-code ML",
     },
     type: { fr: "Formation", en: "Training" },
+    certificat: "/formation/Data_analysis_certificate.jpg",
+  },
+  {
+    id: "bac",
+    periode: { fr: "Session 2022", en: "2022 session" },
+    titre: {
+      fr: "Baccalauréat de l'enseignement général · Série S, option D",
+      en: "General Baccalaureate · Science track (S), option D",
+    },
+    institution: {
+      fr: "Université de Fianarantsoa · Mention Bien",
+      en: "University of Fianarantsoa · With honours (Bien)",
+    },
+    type: { fr: "Diplôme", en: "Degree" },
+    certificat: "/formation/BACCALAURÉAT.jpg",
   },
 ];
 
