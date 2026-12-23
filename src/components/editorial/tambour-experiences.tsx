@@ -172,7 +172,7 @@ export function TambourExperiences() {
                   <p className={`label ${e.enCours ? "text-accent-ink" : "text-ink-soft"}`}>
                     {pad(actif + 1)} / {pad(N)} — {e.periode[locale]}
                   </p>
-                  <h4 className="mt-3 font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
+                  <h4 className="mt-3 font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.015em]">
                     {nomCourt(e.role[locale])}
                   </h4>
                   {e.role[locale].includes(" · ") && (

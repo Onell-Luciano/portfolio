@@ -40,7 +40,7 @@ export function PortraitProfil() {
         <p className="label text-sage">{t("eyebrow")}</p>
         <h2
           id="profile-title"
-          className="mt-5 max-w-[15ch] font-serif text-[clamp(2.5rem,5.5vw,5.75rem)] font-light leading-[0.98] tracking-[-0.035em]"
+          className="mt-5 max-w-[15ch] font-serif titre-display text-[clamp(2.5rem,5.5vw,5.75rem)] font-light leading-[0.98] tracking-[-0.02em]"
         >
           {t("title")}
         </h2>

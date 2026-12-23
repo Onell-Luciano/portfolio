@@ -36,7 +36,7 @@ export function Methode() {
         {chiffres.map((c, i) => (
           <div key={c.label} className={`flex flex-col md:col-span-2 ${i === 0 ? "md:col-start-3" : ""}`}>
             <dt className="label order-2 mt-3 text-ink-soft">{c.label}</dt>
-            <dd className="order-1 font-serif text-[clamp(2.75rem,5.5vw,5.5rem)] font-light leading-none tracking-[-0.04em] tabular-nums">
+            <dd className="order-1 font-serif titre-display text-[clamp(2.75rem,5.5vw,5.5rem)] font-light leading-none tracking-[-0.02em] tabular-nums">
               {c.valeur}
             </dd>
           </div>

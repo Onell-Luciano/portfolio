@@ -32,7 +32,7 @@ export function PlanVisite() {
       <header className="grid gap-y-5 md:grid-cols-12 md:items-end md:gap-x-8">
         <p className="label text-sage md:col-span-2 md:pb-[1.2vw]">{t("billet")}</p>
         <div className="md:col-span-10">
-          <h2 id="visite-title" className="font-serif text-[clamp(2.25rem,5.5vw,6rem)] font-light leading-[0.95] tracking-[-0.03em]">
+          <h2 id="visite-title" className="font-serif titre-display text-[clamp(2.25rem,5.5vw,6rem)] font-light leading-[0.95] tracking-[-0.015em]">
             <RevealMask as="span" className="block">
               {t("titre")}
             </RevealMask>

@@ -103,7 +103,7 @@ export default async function ProjetPage({ params }: Props) {
           <p className="label reveal-css mt-14 text-sage" style={reveal(0)}>
             N° {pad(projet.numero)} {t("of")} {pad(projets.length)} — {projet.categorie[l]} · {projet.annee}
           </p>
-          <h1 className="mt-6 max-w-[18ch] font-serif text-[clamp(2.75rem,7.5vw,9rem)] font-light leading-[0.92] tracking-[-0.04em]">
+          <h1 className="mt-6 max-w-[18ch] font-serif titre-display text-[clamp(2.75rem,7.5vw,9rem)] font-light leading-[0.92] tracking-[-0.02em]">
             <ViewTransition name={`titre-${projet.id}`} share="morph" default="none">
               <span className="inline-block">
                 {projet.titre[l]}
@@ -238,7 +238,7 @@ export default async function ProjetPage({ params }: Props) {
           <Link
             href={`/projets/${suivant.id}`}
             transitionTypes={["nav-forward"]}
-            className="group mt-8 flex items-baseline gap-6 font-serif text-[clamp(2.25rem,6.5vw,7rem)] font-light leading-[0.95] tracking-[-0.035em]"
+            className="group mt-8 flex items-baseline gap-6 font-serif titre-display text-[clamp(2.25rem,6.5vw,7rem)] font-light leading-[0.95] tracking-[-0.02em]"
           >
             <span className="label shrink-0 tabular-nums text-ink-soft">{pad(suivant.numero)}</span>
             <RevealMask as="span" className="block transition-colors duration-200 group-hover:text-accent group-focus-visible:text-accent">

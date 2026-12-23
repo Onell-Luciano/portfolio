@@ -94,7 +94,7 @@ export function Contact() {
 
       <a
         href={`mailto:${profil.email}`}
-        className="group mt-16 block font-serif text-[clamp(2.1rem,9vw,10rem)] font-light leading-[0.95] tracking-[-0.04em] transition-colors duration-200 hover:text-accent focus-visible:text-accent md:mt-24"
+        className="group mt-16 block font-serif titre-display text-[clamp(2.1rem,9vw,10rem)] font-light leading-[0.95] tracking-[-0.02em] transition-colors duration-200 hover:text-accent focus-visible:text-accent md:mt-24"
       >
         <span className="sr-only">{t("write")} : </span>
         <RevealMask as="span" className="block">

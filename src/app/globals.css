@@ -484,6 +484,15 @@ html.vt-theme::view-transition-new(root) {
   font-optical-sizing: auto;
 }
 
+/* Grands titres en Fraunces. En « auto », l'optical size suit la taille du
+   texte et, au-delà de ~70 px, bascule sur la coupe display (opsz 144) aux
+   déliés quasi invisibles : la barre du « e » disparaît et « me » se lit « mc ».
+   On plafonne à 60 : toujours contrasté et élégant, mais lisible d'un coup d'œil. */
+.titre-display {
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 60;
+}
+
 /* ──────────────────────────────────────────────────────────────
    Animation signature — version CSS pour le hero.
    Elle joue dès le premier rendu, sans attendre l'hydratation

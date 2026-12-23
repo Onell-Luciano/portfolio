@@ -4,8 +4,8 @@ import { ETAPES } from "@/lib/visite";
 import { RevealMask } from "./reveal-mask";
 
 const TAILLES = {
-  lg: "text-[clamp(2.75rem,8vw,9rem)] leading-[0.9] tracking-[-0.035em]",
-  md: "text-[clamp(2.25rem,5.5vw,6rem)] leading-[0.95] tracking-[-0.03em]",
+  lg: "text-[clamp(2.75rem,8vw,9rem)] leading-[0.9] tracking-[-0.02em]",
+  md: "text-[clamp(2.25rem,5.5vw,6rem)] leading-[0.95] tracking-[-0.015em]",
 };
 
 /** Titre de section : l'étape de la visite en marge (« Étape 03 / 07 · Tous les projets »), titre qui porte une idée. */
@@ -33,7 +33,7 @@ export function SectionHeading({
         </span>
         {label}
       </p>
-      <h2 id={id} className={`font-serif font-light md:col-span-10 ${TAILLES[taille]}`}>
+      <h2 id={id} className={`font-serif titre-display font-light md:col-span-10 ${TAILLES[taille]}`}>
         <RevealMask as="span" className="block">
           {title}
         </RevealMask>

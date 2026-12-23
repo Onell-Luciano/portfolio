@@ -55,7 +55,7 @@ export function EtudesDeCas() {
             <p className="label text-sage">
               N° {pad(p.numero)} — {p.annee}
             </p>
-            <h3 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3.75rem)] font-light leading-[1] tracking-[-0.03em]">
+            <h3 className="mt-4 font-serif titre-display text-[clamp(2rem,3.6vw,3.75rem)] font-light leading-[1] tracking-[-0.015em]">
               <ViewTransition name={`titre-${p.id}`} share="morph" default="none">
                 <Link
                   href={`/projets/${p.id}`}
