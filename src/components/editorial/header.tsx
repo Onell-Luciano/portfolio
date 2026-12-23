@@ -11,6 +11,10 @@ import { ETAPES, type Etape } from "@/lib/visite";
 import { ProfilAltitude } from "./profil-altitude";
 import { EASE_SIGNATURE } from "./reveal-mask";
 import { ThemeToggle } from "./theme-toggle";
+import { Drapeau } from "./drapeau";
+
+// Chaque langue dans sa propre langue : on la reconnaît même sans lire l'autre.
+const NOMS_LANGUES: Record<string, string> = { en: "English", fr: "Français" };
 
 // Les sections de l'accueil sont les étapes de la visite guidée (lib/visite.ts).
 export const SECTIONS = ETAPES;
@@ -182,8 +186,14 @@ export function Header({ entete }: { entete?: string }) {
                     // Pas de préchargement : inutile ici, et sur une page 404 la requête boucle en redirections.
                     prefetch={false}
                     aria-current={l === locale ? "true" : undefined}
-                    className={`rounded-full px-2.5 py-1.5 transition-colors duration-300 ${l === locale ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}
+                    aria-label={NOMS_LANGUES[l]}
+                    title={NOMS_LANGUES[l]}
+                    className={`group/langue flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors duration-300 ${l === locale ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}
                   >
+                    <Drapeau
+                      langue={l}
+                      className={`transition-opacity duration-300 ${l === locale ? "" : "opacity-60 group-hover/langue:opacity-100"}`}
+                    />
                     {l.toUpperCase()}
                   </Link>
                 </span>
